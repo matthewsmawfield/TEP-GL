@@ -116,7 +116,7 @@
     "B0_required_halo_convention": 374080.7639182239,
     "B0_required_ambient_convention": 0.001193582680512924,
     "B0_required_selfconsistent_halo": 5269.781853696927,
-    "margin_selfconsistent": 0.014744443348350534,
+    "margin_selfconsistent": 0.016433317811675112,
     "kap_dis_sc_at_bullet_galaxy": 1.1135568255898157e-05,
     "kap_dis_sc_peak": 5.475619596442072e-05,
     "nested_gated_selfconsistent": {
@@ -136,49 +136,126 @@
       }
     },
     "unstretched_temporal_depth_channel": {
-      "metric": "g_tilde_mn = g_mn - (A^2(phi) - 1) U_m U_n (space unstretched; clock rate A(phi) along temporal flow)",
+      "metric": "g_tilde_mn = -A_loc^2 U_m U_n + A_loc^-2 A_sp^2 Pi_mn (canonical sigma=1 reciprocal light-cone metric; F_TT = A_loc^2/A_sp, M_lens/M_dyn = 1)",
       "kinetic_sector": "selected two-branch P_,X = k sqrt(xi) + 2 xi, k = 16.03 (zero free parameters)",
       "c_GW_equals_c_gamma": true,
       "negative_moat_present": false,
-      "kap_u_min_across_field": 0.004557269900992576,
+      "kap_u_min_across_field": 0.009114539801985152,
       "bullet_half_peak_x_mpc": 0.3520833333333333,
       "bullet_half_peak_y_mpc": 0.0,
       "sightlines": {
         "bullet_galaxy_peak": {
           "kappa_bar": 0.24131798447446434,
-          "kappa_temporal_1x": 0.06548531606549364,
-          "kappa_temporal_2x": 0.13097063213098728,
-          "kappa_total_1x": 0.30680330053995797,
-          "kappa_total_2x": 0.37228861660545165
+          "kappa_temporal_1x": 0.13097063213098728,
+          "kappa_temporal_2x": 0.26194126426197456,
+          "kappa_total_1x": 0.37228861660545165,
+          "kappa_total_2x": 0.5032592487364389
         },
         "bullet_gas_peak": {
           "kappa_bar": 0.1615821485156956,
-          "kappa_temporal_1x": 0.061034091126814474,
-          "kappa_temporal_2x": 0.12206818225362895,
-          "kappa_total_1x": 0.2226162396425101,
-          "kappa_total_2x": 0.28365033076932455
+          "kappa_temporal_1x": 0.12206818225362895,
+          "kappa_temporal_2x": 0.2441363645072579,
+          "kappa_total_1x": 0.28365033076932455,
+          "kappa_total_2x": 0.4057185130229535
         },
         "empty_midpoint": {
           "kappa_bar": 0.08437005657692996,
-          "kappa_temporal_1x": 0.03830089100349964,
-          "kappa_temporal_2x": 0.07660178200699928,
-          "kappa_total_1x": 0.1226709475804296,
-          "kappa_total_2x": 0.16097183858392924
+          "kappa_temporal_1x": 0.07660178200699928,
+          "kappa_temporal_2x": 0.15320356401399857,
+          "kappa_total_1x": 0.16097183858392924,
+          "kappa_total_2x": 0.2375736205909285
         },
         "main_galaxy_peak": {
           "kappa_bar": 0.4384409024026784,
-          "kappa_temporal_1x": 0.1111817877803545,
-          "kappa_temporal_2x": 0.222363575560709,
-          "kappa_total_1x": 0.5496226901830329,
-          "kappa_total_2x": 0.6608044779633874
+          "kappa_temporal_1x": 0.222363575560709,
+          "kappa_temporal_2x": 0.444727151121418,
+          "kappa_total_1x": 0.6608044779633874,
+          "kappa_total_2x": 0.8831680535240964
         },
         "main_gas_peak": {
           "kappa_bar": 0.2609700587955476,
-          "kappa_temporal_1x": 0.08042137007899487,
-          "kappa_temporal_2x": 0.16084274015798974,
-          "kappa_total_1x": 0.34139142887454244,
-          "kappa_total_2x": 0.4218127989535373
+          "kappa_temporal_1x": 0.16084274015798974,
+          "kappa_temporal_2x": 0.3216854803159795,
+          "kappa_total_1x": 0.4218127989535373,
+          "kappa_total_2x": 0.5826555391115271
         }
+      },
+      "morphology_and_contrast": {
+        "galaxy_to_saddle_ratio_1x": 2.3127561931358804,
+        "galaxy_to_saddle_ratio_2x": 2.1183296675980166,
+        "galaxy_to_gas_ratio_1x": 1.312491388942575,
+        "galaxy_to_gas_ratio_2x": 1.2404148013525995,
+        "saddle_dip_below_linear_interp_2x": 0.21691526028876768
+      },
+      "bullet_subcluster_aperture_profile": [
+        {
+          "R_aperture_kpc": 60.0,
+          "mean_kappa_bar": 0.13209639879542495,
+          "mean_kappa_total_1x": 0.22320843897351134,
+          "mean_kappa_total_2x": 0.3143204791515977,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 1.136819036592084,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.3156098675860773
+        },
+        {
+          "R_aperture_kpc": 100.0,
+          "mean_kappa_bar": 0.08654930002735009,
+          "mean_kappa_total_1x": 0.15845675586525046,
+          "mean_kappa_total_2x": 0.2303642117031508,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.9392983949710754,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.6682311087590995
+        },
+        {
+          "R_aperture_kpc": 150.0,
+          "mean_kappa_bar": 0.0585047591009294,
+          "mean_kappa_total_1x": 0.11714141104505689,
+          "mean_kappa_total_2x": 0.17577806298918439,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.7158008092187605,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 1.2047673024657088
+        },
+        {
+          "R_aperture_kpc": 250.0,
+          "mean_kappa_bar": 0.04269516274307412,
+          "mean_kappa_total_1x": 0.09213925848158001,
+          "mean_kappa_total_2x": 0.1415833542200859,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.45295949856263873,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 2.1220831078674194
+        }
+      ],
+      "gas_dominant_surface_density_control": {
+        "kappa_bar_at_bullet_gas": 0.4313649657376792,
+        "kappa_bar_at_bullet_galaxy": 0.15981142430969691,
+        "baryonic_gr_peaks_on_gas": true,
+        "kappa_tep_sigma1_plus_envelope_at_gas": 0.9587703633728607,
+        "kappa_tep_sigma1_plus_envelope_at_galaxy": 1.2593135468861023,
+        "tep_peak_relocated_to_galaxies": true,
+        "tep_bullet_half_peak_x_mpc": 0.3520833333333333
+      },
+      "mistele_2024_kids1000_weak_lensing_benchmark": {
+        "status": "provenance_locked_rank_one_mass_covariance",
+        "validation_output": "results/step_02c_mistele_covariance_validation.json",
+        "legacy_hardcoded_block_superseded": true,
+        "n_radial_points_total": 40,
+        "radial_range_kpc": [
+          62.71,
+          993.86
+        ],
+        "radial_range_display": "50-1000",
+        "proper_log10_mb_msun": [
+          10.1,
+          10.66,
+          10.96,
+          11.29
+        ],
+        "chi2_total_2x_inhomogeneous_closure": 34.45695165252466,
+        "chi2_per_dof_2x_inhomogeneous_closure": 0.8614237913131164,
+        "chi2_total_1x_prescribed_background": 116.57379302277681,
+        "chi2_per_dof_1x_prescribed_background": 2.91434482556942,
+        "chi2_total_gr_baryons_only": 1708.4414263419171,
+        "chi2_per_dof_gr_baryons_only": 42.71103565854793,
+        "delta_chi2_2x_minus_1x": -82.11684137025216,
+        "delta_chi2_1x_minus_2x_exclusion": 82.11684137025216,
+        "delta_chi2_2x_minus_gr": -1673.9844746893925,
+        "covariance_note": "one common rank-one covariance across all four mass bins and all radial points, with vector sigma_logM dV_model/dlog10 M_b evaluated by centered finite difference"
       }
     },
     "kap_dis_halo_peak_position_mpc": [
@@ -186,10 +263,10 @@
       0.0
     ],
     "morphology_note": "sigma is largest for rays crossing the well close to its axis ((n.du)^2 maximal at small impact), so a scalar well produces a positive convergence core ON the well surrounded by a compensating negative moat -- a compensated kernel whose signed area integrates near zero, structurally unlike a mass-sheet peak.  Peak position and moat morphology are the falsifiable signatures of the channel.",
-    "B0_max_GW170817_halo": 77.7,
+    "B0_max_GW170817_halo": 86.6,
     "B0_max_drift_ambient": 3.115e-11,
     "signature_wall_ambient": 6.444,
-    "margin_halo": 0.0002077091566702041,
+    "margin_halo": 0.00023150081039433298,
     "margin_ambient": 2.6097898795426357e-08,
     "B0_peak_migrates_to_galaxies": 1e-08
   },

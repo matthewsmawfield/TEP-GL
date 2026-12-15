@@ -40,13 +40,15 @@
 │   ├── steps/
 │   │   ├── step_01_amplitude_ledger.py     # temporal-composite amplitude
 │   │   │                                   # ledger (Boxes 3.2, 3.3, 5.1–5.3)
-│   │   ├── step_02_bullet_cluster_raytrace.py  # Bullet Cluster unstretched-space ray-tracing
-│   │   └── step_02b_bullet_plummer_scan.py     # Plummer gas-smoothing robustness scan
+│   │   ├── step_02_bullet_disformal_raytrace.py  # Bullet Cluster unstretched-space ray-tracing
+│   │   ├── step_02b_bullet_stress_test.py        # Bullet component-model stress test
+│   │   └── step_02c_mistele_covariance_validation.py  # provenance-locked KiDS covariance validation
 │   └── utils/
 ├── results/
 │   ├── step_01_amplitude_ledger.json       # machine-readable ledger output
-│   ├── step_02_bullet_cluster_raytrace.json
-│   └── step_02b_bullet_plummer_scan.json
+│   ├── step_02_bullet_disformal_raytrace.json
+│   ├── step_02b_bullet_stress_test.json
+│   └── step_02c_mistele_covariance_validation.json
 ├── requirements.txt           # Python dependencies
 ├── CITATION.cff               # Citation metadata
 └── README.md                  # Repository documentation</code></pre>
@@ -64,6 +66,17 @@
         archived at <code>results/step_01_amplitude_ledger.json</code>.
     </p>
 
+    <p>
+        The KiDS-1000 weak-lensing closure quoted in §6.9 is reproduced by
+        <code>scripts/steps/step_02c_mistele_covariance_validation.py</code>. The step parses the
+        full machine-readable Mistele et al. Table 1 circular velocities and Table 2 properly averaged baryonic
+        masses under embedded SHA-256 provenance locks, verifies the archived Brouwer et al. ESD
+        release, constructs the diagonal published error covariance plus the coherent rank-one
+        \(0.1\) dex mass-scale covariance, and archives the complete point-by-point validation at
+        <code>results/step_02c_mistele_covariance_validation.json</code>. The validated rows span
+        \(50\text{--}1000\,\mathrm{kpc}\); the legacy hard-coded Step 02 benchmark is superseded.
+    </p>
+
     <h3>Data Provenance</h3>
     <p>
         This is a theoretical framework paper. Primary data references:
@@ -71,6 +84,7 @@
     <ul>
         <li><strong>GW170817:</strong> LIGO/Virgo gravitational wave and EM counterpart data (public)</li>
         <li><strong>Dark matter phenomenology:</strong> Established lensing results from the literature (fully cited)</li>
+        <li><strong>KiDS-1000 weak lensing:</strong> Archived Mistele et al. (2024) ASCII tables and arXiv source bundles, together with the Brouwer et al. (2021) ESD release, are stored under <code>data/external/</code> and SHA-256-locked by Step 02c</li>
         <li><strong>SPARC database:</strong> For TEP-UCD cross-paper validation</li>
     </ul>
 

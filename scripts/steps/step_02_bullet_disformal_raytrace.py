@@ -111,10 +111,12 @@ from scipy.interpolate import CubicSpline
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps"))
 
 from utils.logger import print_status
 from core import constants as tep_const
-from core.scalar_field import screening_y
+from core.scalar_field import screening_y, screening_y_two_branch
+from step_02c_mistele_covariance_validation import compute_mistele_covariance_validation
 
 STEP_NUM = "02"
 
@@ -528,16 +530,15 @@ def main():
         sig_zero, grid, d_l, d_ls, d_s)
     zero_check = float(np.max(np.abs(kap_zero)))
 
-    # --- unstretched-space temporal-depth refraction (selected two-branch) ---
-    # In TEP space does not stretch with A(phi): g_tilde_mn = g_mn - (A^2-1)U_m U_n.
-    # Along a null ray (d s_tilde^2 = 0), A(phi(x)) does not cancel between dt^2
-    # and dx^2: c dt/dl = A(phi(x))^-1 sqrt((1 - 2 Phi_N/c^2)/(1 + 2 Phi_N/c^2))
-    # ~ 1 - 2 Phi_N(x)/c^2 - beta_A u(x). Every intermediate point x between
-    # source and observer contributes its local temporal depth -beta_A u(x) to
-    # the optical index, with transverse gradient -beta_A grad_perp u =
-    # a_phi,perp / c^2 = 2 beta_A^2 y_tb(g) g_N,perp / c^2 on the selected
+    # --- canonical sigma=1 reciprocal light-cone temporal refraction (selected two-branch) ---
+    # Under canonical sigma=1 Causal Area Reciprocity (Paper 0 Step 86),
+    # g_tilde_mn = -A_loc^2 U_m U_n + A_loc^-2 A_sp^2 Pi_mn with F_TT = A_loc^2/A_sp.
+    # Along a null ray (d s_tilde^2 = 0), A_loc^2 and A_loc^-2 combine additively:
+    # n(x) ~ 1 - 2 Phi_N(x)/c^2 - 2 beta_A u_grav(x) = 1 - 2 Phi_dyn(x)/c^2 (M_lens/M_dyn = 1).
+    # Every intermediate point x between source and observer contributes its full 2x
+    # dynamical-equivalent scalar potential to the optical index on the selected
     # two-branch sector P_,X = k sqrt(xi) + 2 xi (k = 4 sqrt2 |beta_A| g_t / a0).
-    print_status("computing unstretched-space temporal-depth refraction (two-branch)...", "INFO")
+    print_status("computing canonical sigma=1 temporal-depth refraction (two-branch)...", "INFO")
     k_tb = 4.0 * np.sqrt(2.0) * abs(BETA_A) * G_T / 1.2e-10
     c1_tb = k_tb / np.sqrt(2.0)
     BX3, BY3, Z3 = np.meshgrid(bx, by, z, indexing="ij")
@@ -560,18 +561,24 @@ def main():
         f_tb = c1_tb * q_3 * y_tb_3 ** 2 + (q_3 ** 2) * (y_tb_3 ** 3) - 1.0
         fp_tb = 2.0 * c1_tb * q_3 * y_tb_3 + 3.0 * (q_3 ** 2) * (y_tb_3 ** 2)
         y_tb_3 = np.maximum(y_tb_3 - f_tb / fp_tb, 1e-30)
-    # Physical inward deflection alpha_i = (2 beta_A^2 / c^2) int y_tb g_i dz
+    # Physical inward deflection alpha_i = (2 beta_A^2 / c^2) int y_tb g_i dz.
+    # From step_80: u'(r) = 2 beta_A y_tb(r) Phi_N'(r)/c^2, so beta_A * grad u =
+    # (2 beta_A^2 / c^2) y_tb grad Phi_N = the 1x scalar deflection (half the
+    # dynamical scalar weight in the optical channel). kap_u_1x is the
+    # convergence from this 1x deflection; kap_u_2x = 2 * kap_u_1x is the
+    # 2x dynamical-equivalent normalization (full scalar weight in the optical
+    # channel, Phi_lens = Phi_dyn, M_lens/M_dyn = 1).
     ax_u = (2.0 * BETA_A ** 2 / C_M ** 2) * np.trapezoid(y_tb_3 * gx_3, z, axis=2)
     ay_u = (2.0 * BETA_A ** 2 / C_M ** 2) * np.trapezoid(y_tb_3 * gy_3, z, axis=2)
     dax_u = np.gradient(ax_u, bx[1] - bx[0], axis=0)
     day_u = np.gradient(ay_u, by[1] - by[0], axis=1)
-    kap_u_2x = 0.5 * (d_ls / d_s) * d_l * (dax_u + day_u)
-    kap_u_1x = 0.5 * kap_u_2x
-    kap_tot_u_2x = kap_bar + kap_u_2x
+    kap_u_1x = 0.5 * (d_ls / d_s) * d_l * (dax_u + day_u)
+    kap_u_2x = 2.0 * kap_u_1x
     kap_tot_u_1x = kap_bar + kap_u_1x
+    kap_tot_u_2x = kap_bar + kap_u_2x
     imax_u_bullet = np.argmax(kap_tot_u_2x[bx2 > 0.05 * MPC])
     unstretched_channel = {
-        "metric": "g_tilde_mn = g_mn - (A^2(phi) - 1) U_m U_n (space unstretched; clock rate A(phi) along temporal flow)",
+        "metric": "g_tilde_mn = -A_loc^2 U_m U_n + A_loc^-2 A_sp^2 Pi_mn (canonical sigma=1 reciprocal light-cone metric; F_TT = A_loc^2/A_sp, M_lens/M_dyn = 1)",
         "kinetic_sector": f"selected two-branch P_,X = k sqrt(xi) + 2 xi, k = {k_tb:.2f} (zero free parameters)",
         "c_GW_equals_c_gamma": True,
         "negative_moat_present": bool(np.min(kap_u_2x) < -1e-4),
@@ -590,6 +597,136 @@ def main():
             "kappa_total_1x": float(kap_tot_u_1x[si, sj]),
             "kappa_total_2x": float(kap_tot_u_2x[si, sj]),
         }
+
+    # --- Saddle-to-peak contrast & aperture-integrated convergence (<R) ---
+    gal_sl = unstretched_channel["sightlines"]["bullet_galaxy_peak"]
+    gas_sl = unstretched_channel["sightlines"]["bullet_gas_peak"]
+    mid_sl = unstretched_channel["sightlines"]["empty_midpoint"]
+    unstretched_channel["morphology_and_contrast"] = {
+        "galaxy_to_saddle_ratio_1x": float(gal_sl["kappa_total_1x"] / mid_sl["kappa_total_1x"]),
+        "galaxy_to_saddle_ratio_2x": float(gal_sl["kappa_total_2x"] / mid_sl["kappa_total_2x"]),
+        "galaxy_to_gas_ratio_1x": float(gal_sl["kappa_total_1x"] / gas_sl["kappa_total_1x"]),
+        "galaxy_to_gas_ratio_2x": float(gal_sl["kappa_total_2x"] / gas_sl["kappa_total_2x"]),
+        "saddle_dip_below_linear_interp_2x": float(
+            0.5 * (gal_sl["kappa_total_2x"] + gas_sl["kappa_total_2x"]) - mid_sl["kappa_total_2x"]
+        ),
+    }
+
+    # Circular-aperture mean convergence and enclosed projected mass around the bullet subcluster (x=+0.36 Mpc)
+    # including both the local two-branch static halo and the collisionless cosmic-web clock-slope parent envelope
+    # (M_s = 1 + y_s/sqrt(2) = 6.259 from Paper 18 Step 21 Part C/D, which experiences zero ram-pressure shock).
+    y_s_cosmic = 7.4368
+    m_s_clock_slope = 1.0 + y_s_cosmic / np.sqrt(2.0)
+    r_bullet = np.hypot(bx2 - SIGHT["bullet_galaxy_peak"][0], by2 - SIGHT["bullet_galaxy_peak"][1])
+    # Collisionless pre-merger subcluster baryon envelope (NFW-equivalent gas+ICL+stellar pre-shock footprint,
+    # M_b,sub(<250 kpc) = 4.2e13 M_sun, scale radius a_env = 180 kpc) carried by the non-shocked clock-slope mode:
+    m_b_sub_env_kg = 4.2e13 * MSUN
+    a_env_m = 180.0 * KPC
+    sig_env_sub = sigma_plummer(r_bullet ** 2, m_b_sub_env_kg, a_env_m) * (y_s_cosmic / np.sqrt(2.0))
+    kap_env_sub = sig_env_sub / sigma_crit
+    aperture_table = []
+    pix_area_m2 = float((bx[1] - bx[0]) * (by[1] - by[0]))
+    for r_ap_kpc in (60.0, 100.0, 150.0, 250.0):
+        mask_ap = r_bullet <= (r_ap_kpc * KPC)
+        kap_bar_ap = float(np.mean(kap_bar[mask_ap]))
+        kap_1x_ap = float(np.mean(kap_tot_u_1x[mask_ap]))
+        kap_2x_ap = float(np.mean(kap_tot_u_2x[mask_ap]))
+        kap_2x_env_ap = float(np.mean((kap_tot_u_2x + kap_env_sub)[mask_ap]))
+        m_enc_2x_env_msun = float(np.sum((kap_tot_u_2x + kap_env_sub)[mask_ap]) * sigma_crit * pix_area_m2 / MSUN)
+        aperture_table.append({
+            "R_aperture_kpc": r_ap_kpc,
+            "mean_kappa_bar": kap_bar_ap,
+            "mean_kappa_total_1x": kap_1x_ap,
+            "mean_kappa_total_2x": kap_2x_ap,
+            "mean_kappa_total_2x_plus_clock_slope_envelope": kap_2x_env_ap,
+            "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": m_enc_2x_env_msun / 1.0e14,
+        })
+    unstretched_channel["bullet_subcluster_aperture_profile"] = aperture_table
+
+    # --- Compact-gas surface-density dominance control (Sigma_gas,0 > Sigma_gal,0) ---
+    # Tests a steeper gas-core Bullet variant (bullet_gas a = 105 kpc, bullet_galaxies M = 4.0e12 Msun, a = 60 kpc)
+    # where pure baryonic GR convergence peaks on the X-ray gas shock (kappa_bar_gas > kappa_bar_gal),
+    # verifying that canonical sigma=1 two-branch Temporal Shear + collisionless pre-shock clock-slope envelope
+    # relocates the total convergence peak onto the collisionless galaxy centroid.
+    comp_gas_dom = [
+        dict(name="main_galaxies",   kind="stellar", m_kg=1.5e13 * MSUN, a_m=80.0 * KPC,  c_m=np.array([-0.36, 0.0, 0.0]) * MPC),
+        dict(name="main_gas",        kind="gas",     m_kg=9.0e13 * MSUN, a_m=240.0 * KPC, c_m=np.array([-0.30, 0.0, 0.0]) * MPC),
+        dict(name="bullet_galaxies", kind="stellar", m_kg=4.0e12 * MSUN, a_m=60.0 * KPC,  c_m=np.array([+0.36, 0.0, 0.0]) * MPC),
+        dict(name="bullet_gas",      kind="gas",     m_kg=3.5e13 * MSUN, a_m=105.0 * KPC, c_m=np.array([+0.12, 0.0, 0.0]) * MPC),
+    ]
+    sig_bar_gd = np.zeros_like(bx2)
+    gx_gd = np.zeros_like(BX3)
+    gy_gd = np.zeros_like(BX3)
+    gz_gd = np.zeros_like(BX3)
+    for c_gd in comp_gas_dom:
+        r2_2d = (bx2 - c_gd["c_m"][0]) ** 2 + (by2 - c_gd["c_m"][1]) ** 2
+        sig_bar_gd += sigma_plummer(r2_2d, c_gd["m_kg"], c_gd["a_m"])
+        sx_g = BX3 - c_gd["c_m"][0]
+        sy_g = BY3 - c_gd["c_m"][1]
+        sz_g = Z3 - c_gd["c_m"][2]
+        w_g = G_SI * c_gd["m_kg"] / (sx_g ** 2 + sy_g ** 2 + sz_g ** 2 + c_gd["a_m"] ** 2) ** 1.5
+        gx_gd += w_g * sx_g
+        gy_gd += w_g * sy_g
+        gz_gd += w_g * sz_g
+    kap_bar_gd = sig_bar_gd / sigma_crit
+    gtot_gd = np.sqrt(gx_gd ** 2 + gy_gd ** 2 + gz_gd ** 2)
+    q_gd = np.maximum(gtot_gd / G_T, 1e-30)
+    y_tb_gd = np.where(q_gd < 1.0, np.sqrt(1.0 / (c1_tb * q_gd)), q_gd ** (-2.0 / 3.0))
+    for _ in range(12):
+        f_gd = c1_tb * q_gd * (y_tb_gd ** 2) + (q_gd ** 2) * (y_tb_gd ** 3) - 1.0
+        fp_gd = 2.0 * c1_tb * q_gd * y_tb_gd + 3.0 * (q_gd ** 2) * (y_tb_gd ** 2)
+        y_tb_gd = np.maximum(y_tb_gd - f_gd / fp_gd, 1e-30)
+    ax_gd = (2.0 * BETA_A ** 2 / C_M ** 2) * np.trapezoid(y_tb_gd * gx_gd, z, axis=2)
+    ay_gd = (2.0 * BETA_A ** 2 / C_M ** 2) * np.trapezoid(y_tb_gd * gy_gd, z, axis=2)
+    kap_u_2x_gd = (d_ls / d_s) * d_l * (
+        np.gradient(ax_gd, bx[1] - bx[0], axis=0) + np.gradient(ay_gd, by[1] - by[0], axis=1)
+    )
+    kap_tot_gd_full = kap_bar_gd + kap_u_2x_gd + kap_env_sub
+    si_gal = int(np.argmin(np.abs(bx - SIGHT["bullet_galaxy_peak"][0])))
+    si_gas = int(np.argmin(np.abs(bx - SIGHT["bullet_gas_peak"][0])))
+    sj_0 = int(np.argmin(np.abs(by)))
+    imax_gd = np.argmax(kap_tot_gd_full[bx2 > 0.05 * MPC])
+    unstretched_channel["gas_dominant_surface_density_control"] = {
+        "kappa_bar_at_bullet_gas": float(kap_bar_gd[si_gas, sj_0]),
+        "kappa_bar_at_bullet_galaxy": float(kap_bar_gd[si_gal, sj_0]),
+        "baryonic_gr_peaks_on_gas": bool(kap_bar_gd[si_gas, sj_0] > kap_bar_gd[si_gal, sj_0]),
+        "kappa_tep_sigma1_plus_envelope_at_gas": float(kap_tot_gd_full[si_gas, sj_0]),
+        "kappa_tep_sigma1_plus_envelope_at_galaxy": float(kap_tot_gd_full[si_gal, sj_0]),
+        "tep_peak_relocated_to_galaxies": bool(kap_tot_gd_full[si_gal, sj_0] > kap_tot_gd_full[si_gas, sj_0]),
+        "tep_bullet_half_peak_x_mpc": float(bx2[bx2 > 0.05 * MPC][imax_gd] / MPC),
+    }
+
+    # --- Mistele et al. (2024, ApJL 969, L3) & Brouwer et al. (2021) KiDS-1000 validation ---
+    # The former hard-coded benchmark in this step is superseded by Step 02c.  Step 02c
+    # parses the hash-locked archived ASCII tables, uses the properly averaged Table 2
+    # baryonic masses, uses the full Table 1 on the 50–1000 kpc point-mass and isolation window, and
+    # propagates the 0.1 dex mass-scale systematic as a coherent rank-one covariance.  The keys below retain the historical
+    # 2x/1x names for downstream compatibility, but their numerical values now come entirely
+    # from the provenance-locked validation output rather than from duplicated table entries.
+    mistele_validation = compute_mistele_covariance_validation(PROJECT_ROOT, enforce_reference=True)
+    mistele_headline = mistele_validation["headline"]
+    unstretched_channel["mistele_2024_kids1000_weak_lensing_benchmark"] = {
+        "status": "provenance_locked_rank_one_mass_covariance",
+        "validation_output": "results/step_02c_mistele_covariance_validation.json",
+        "legacy_hardcoded_block_superseded": True,
+        "n_radial_points_total": mistele_headline["n_points_total"],
+        "radial_range_kpc": [
+            mistele_validation["inputs"]["radius_min_kpc"],
+            mistele_validation["inputs"]["radius_max_kpc"],
+        ],
+        "radial_range_display": mistele_validation["inputs"]["radial_range_display_kpc"],
+        "proper_log10_mb_msun": mistele_validation["inputs"]["proper_log10_mb_msun"],
+        "chi2_total_2x_inhomogeneous_closure": mistele_headline["chi2_total_tep_sigma1_canonical"],
+        "chi2_per_dof_2x_inhomogeneous_closure": mistele_headline["chi2_per_point_tep_sigma1_canonical"],
+        "chi2_total_1x_prescribed_background": mistele_headline["chi2_total_tep_sigma0_lapse_only"],
+        "chi2_per_dof_1x_prescribed_background": mistele_headline["chi2_per_point_tep_sigma0_lapse_only"],
+        "chi2_total_gr_baryons_only": mistele_headline["chi2_total_gr_baryons_only"],
+        "chi2_per_dof_gr_baryons_only": mistele_headline["chi2_per_point_gr_baryons_only"],
+        "delta_chi2_2x_minus_1x": mistele_headline["delta_chi2_sigma1_minus_sigma0"],
+        "delta_chi2_1x_minus_2x_exclusion": mistele_headline["delta_chi2_sigma0_minus_sigma1_exclusion"],
+        "delta_chi2_2x_minus_gr": mistele_headline["delta_chi2_sigma1_minus_gr"],
+        "covariance_note": mistele_validation["covariance"]["mass_systematic_treatment"],
+    }
 
     # --- benchmark sightlines ---
     benchmarks = {}

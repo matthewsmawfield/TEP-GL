@@ -1,0 +1,1351 @@
+{
+  "step": "step_02c_mistele_covariance_validation",
+  "status": "success",
+  "supersedes": {
+    "legacy_location": "scripts/steps/step_02_bullet_disformal_raytrace.py:mistele_2024_kids1000_weak_lensing_benchmark",
+    "legacy_defects": [
+      "mass-bin centers or rounded means were used instead of the properly averaged Table 2 masses",
+      "the 0.1 dex mass-scale systematic was added as independent diagonal noise rather than a coherent rank-one model covariance",
+      "the previous update used the five-row ASCII preview instead of the full machine-readable table"
+    ]
+  },
+  "inputs": {
+    "velocity_table": "Mistele et al. (2024) Table 1, full machine-readable apjlad54b0t1_mrt.txt",
+    "mass_table": "Mistele et al. (2024) Table 2, archived ASCII portion apjlad54b0t2_ascii.txt",
+    "mass_bin_edges_log10_msun": [
+      9.0,
+      10.5,
+      10.8,
+      11.1,
+      11.5
+    ],
+    "proper_log10_mb_msun": [
+      10.1,
+      10.66,
+      10.96,
+      11.29
+    ],
+    "n_mass_bins": 4,
+    "n_radial_bins_per_mass_bin": 10,
+    "n_points_total": 40,
+    "log10_radius_kpc": [
+      1.7973368007753499,
+      1.9306434410421642,
+      2.064008486531724,
+      2.197335703130062,
+      2.330657234711394,
+      2.463997445885867,
+      2.597322146658843,
+      2.7306611729611654,
+      2.8639946044038416,
+      2.9973252118523988
+    ],
+    "radius_min_kpc": 62.71,
+    "radius_max_kpc": 993.86,
+    "radial_range_display_kpc": "50-1000",
+    "radial_range_note": "50 < R < 1000 kpc follows Mistele et al.'s point-mass and isolation window. The selected tabulated bin centers run from 62.71 to 993.86 kpc."
+  },
+  "radial_sensitivity": {
+    "primary_50_to_1000_kpc": {
+      "n_points": 40,
+      "radius_kpc": [
+        62.71,
+        85.24,
+        115.88,
+        157.52,
+        214.12,
+        291.07,
+        395.66,
+        537.85,
+        731.13,
+        993.86
+      ],
+      "models": {
+        "tep_sigma1_canonical": {
+          "chi2_common_scale": 34.45695165252466,
+          "chi2_independent_mass_bins": 35.594090846917766
+        },
+        "tep_sigma0_lapse_only": {
+          "chi2_common_scale": 116.57379302277681,
+          "chi2_independent_mass_bins": 207.74657827200343
+        },
+        "gr_baryons_only": {
+          "chi2_common_scale": 1708.4414263419171,
+          "chi2_independent_mass_bins": 2388.3549088768045
+        }
+      }
+    },
+    "all_tabulated_below_1000_kpc": {
+      "n_points": 48,
+      "radius_kpc": [
+        33.94,
+        46.13,
+        62.71,
+        85.24,
+        115.88,
+        157.52,
+        214.12,
+        291.07,
+        395.66,
+        537.85,
+        731.13,
+        993.86
+      ],
+      "models": {
+        "tep_sigma1_canonical": {
+          "chi2_common_scale": 91.37509253931998,
+          "chi2_independent_mass_bins": 89.52971396748487
+        },
+        "tep_sigma0_lapse_only": {
+          "chi2_common_scale": 242.37521969596835,
+          "chi2_independent_mass_bins": 306.2614839171935
+        },
+        "gr_baryons_only": {
+          "chi2_common_scale": 2245.7590139452027,
+          "chi2_independent_mass_bins": 2719.864785000187
+        }
+      }
+    },
+    "legacy_ascii_preview": {
+      "n_points": 20,
+      "radius_kpc": [
+        33.884415613920254,
+        45.708818961487495,
+        63.09573444801933,
+        85.11380382023764,
+        114.81536214968828
+      ],
+      "models": {
+        "tep_sigma1_canonical": {
+          "chi2_common_scale": 38.7410025403318,
+          "chi2_independent_mass_bins": 37.94148448732872
+        },
+        "tep_sigma0_lapse_only": {
+          "chi2_common_scale": 82.03138488564483,
+          "chi2_independent_mass_bins": 102.26270475189607
+        },
+        "gr_baryons_only": {
+          "chi2_common_scale": 422.51360740742984,
+          "chi2_independent_mass_bins": 600.8266858180424
+        }
+      }
+    }
+  },
+  "model": {
+    "two_branch_c1": 11.334880544021928,
+    "G_T_m_s2": 3.4004641632065783e-10,
+    "a0_benchmark_m_s2": 1.2e-10,
+    "scalar_weight_sigma1": 2.0,
+    "scalar_weight_sigma0": 1.0,
+    "free_parameters_per_halo": 0
+  },
+  "covariance": {
+    "diagonal_terms": "published statistical and deprojection-systematic velocity variances",
+    "mass_systematic_dex": 0.1,
+    "mass_systematic_treatment": "one common rank-one covariance across all four mass bins and all radial points, with vector sigma_logM dV_model/dlog10 M_b evaluated by centered finite difference",
+    "derivative_step_dex": 0.0001,
+    "radial_covariance_note": "No unpublished Mistele radial covariance is fabricated. The archived Brouwer ESD covariance is provenance-locked but is not a substitute for the circular-velocity covariance."
+  },
+  "models": {
+    "tep_sigma1_canonical": {
+      "label": "canonical sigma=1 reciprocal light-cone closure (2x optical weight)",
+      "scalar_weight": 2.0,
+      "chi2_total": 34.45695165252466,
+      "chi2_per_point": 0.8614237913131164,
+      "reference_chi2_total": 34.457,
+      "reference_abs_error": 4.83474753423252e-05,
+      "reference_match": true,
+      "covariance_min_eigenvalue_km2_s2": 103.08522717854198,
+      "covariance_max_eigenvalue_km2_s2": 5605.300998073162
+    },
+    "tep_sigma0_lapse_only": {
+      "label": "minimal lapse-only sigma=0 diagnostic (1x optical weight)",
+      "scalar_weight": 1.0,
+      "chi2_total": 116.57379302277681,
+      "chi2_per_point": 2.91434482556942,
+      "reference_chi2_total": 116.574,
+      "reference_abs_error": 0.00020697722318629985,
+      "reference_match": true,
+      "covariance_min_eigenvalue_km2_s2": 102.94066103631216,
+      "covariance_max_eigenvalue_km2_s2": 3388.329957258207
+    },
+    "gr_baryons_only": {
+      "label": "General Relativity with baryons only (no temporal refraction)",
+      "scalar_weight": 0.0,
+      "chi2_total": 1708.4414263419171,
+      "chi2_per_point": 42.71103565854793,
+      "reference_chi2_total": 1708.441,
+      "reference_abs_error": 0.000426341917091122,
+      "reference_match": true,
+      "covariance_min_eigenvalue_km2_s2": 102.4769826848944,
+      "covariance_max_eigenvalue_km2_s2": 1343.4177104570185
+    }
+  },
+  "headline": {
+    "n_points_total": 40,
+    "chi2_total_tep_sigma1_canonical": 34.45695165252466,
+    "chi2_per_point_tep_sigma1_canonical": 0.8614237913131164,
+    "chi2_total_tep_sigma0_lapse_only": 116.57379302277681,
+    "chi2_per_point_tep_sigma0_lapse_only": 2.91434482556942,
+    "chi2_total_gr_baryons_only": 1708.4414263419171,
+    "chi2_per_point_gr_baryons_only": 42.71103565854793,
+    "delta_chi2_sigma1_minus_sigma0": -82.11684137025216,
+    "delta_chi2_sigma0_minus_sigma1_exclusion": 82.11684137025216,
+    "delta_chi2_sigma1_minus_gr": -1673.9844746893925
+  },
+  "regression": {
+    "reference_tolerance": 0.0005,
+    "all_reference_values_match": true
+  },
+  "provenance": {
+    "mistele_table1_mrt": {
+      "path": "data/external/mistele2024_arxiv/apjlad54b0t1_mrt.txt",
+      "expected_sha256": "2d2f446b70fbc74d8fa6fe66b51f69ac7615dcec1214a4f75bb62f900c947c71",
+      "exists": true,
+      "actual_sha256": "2d2f446b70fbc74d8fa6fe66b51f69ac7615dcec1214a4f75bb62f900c947c71",
+      "size_bytes": 10463,
+      "sha256_match": true
+    },
+    "mistele_table1_ascii": {
+      "path": "data/external/mistele2024_arxiv/apjlad54b0t1_ascii.txt",
+      "expected_sha256": "dc4f0650c9be84445e6950f7d83a71364ffb07b6951aaac43e676fb1de59fb65",
+      "exists": true,
+      "actual_sha256": "dc4f0650c9be84445e6950f7d83a71364ffb07b6951aaac43e676fb1de59fb65",
+      "size_bytes": 1645,
+      "sha256_match": true
+    },
+    "mistele_table2_ascii": {
+      "path": "data/external/mistele2024_arxiv/apjlad54b0t2_ascii.txt",
+      "expected_sha256": "36d7e8a647af4f7fb7ff63474eb33bbc8aa42524fb02b445aa35eec298af5614",
+      "exists": true,
+      "actual_sha256": "36d7e8a647af4f7fb7ff63474eb33bbc8aa42524fb02b445aa35eec298af5614",
+      "size_bytes": 1688,
+      "sha256_match": true
+    },
+    "mistele_rar_eprint": {
+      "path": "data/external/mistele2024_arxiv/2310.15248.eprint",
+      "expected_sha256": "439fb0ad375d3658d8efd46873be95b6cb8ae6aa0b4a80b564fe6e0d4ac64c25",
+      "exists": true,
+      "actual_sha256": "439fb0ad375d3658d8efd46873be95b6cb8ae6aa0b4a80b564fe6e0d4ac64c25",
+      "size_bytes": 630142,
+      "sha256_match": true
+    },
+    "mistele_btfr_eprint": {
+      "path": "data/external/mistele2024_arxiv/2406.09685.eprint",
+      "expected_sha256": "4a3ae0518cefddcb2aae64bed7c4fdf0eff1f8d6bcccbb8a55327081f87959e0",
+      "exists": true,
+      "actual_sha256": "4a3ae0518cefddcb2aae64bed7c4fdf0eff1f8d6bcccbb8a55327081f87959e0",
+      "size_bytes": 298321,
+      "sha256_match": true
+    },
+    "mistele_rar_source": {
+      "path": "data/external/mistele2024_arxiv/src/lensing-RAR.tex",
+      "expected_sha256": "561822fdde5a3c6d37dfdb85d75d358e9ea3c68cb27c0ef63b81413ecc6aa6b0",
+      "exists": true,
+      "actual_sha256": "561822fdde5a3c6d37dfdb85d75d358e9ea3c68cb27c0ef63b81413ecc6aa6b0",
+      "size_bytes": 123992,
+      "sha256_match": true
+    },
+    "mistele_btfr_source": {
+      "path": "data/external/mistele2024_arxiv/src2406/lensing-BTFR.tex",
+      "expected_sha256": "727bfc7e3723f4d616b014a4ef009e17604e0d24fab8017c00a4b739a8836a55",
+      "exists": true,
+      "actual_sha256": "727bfc7e3723f4d616b014a4ef009e17604e0d24fab8017c00a4b739a8836a55",
+      "size_bytes": 49366,
+      "sha256_match": true
+    },
+    "brouwer_rar_tar": {
+      "path": "data/external/brouwer2021_rar/brouwer2021_rar.tar",
+      "expected_sha256": "73adc2d4e848fa0a6a43187f7b5447e749b92eaec4a795b9902b0beaf8a78733",
+      "exists": true,
+      "actual_sha256": "73adc2d4e848fa0a6a43187f7b5447e749b92eaec4a795b9902b0beaf8a78733",
+      "size_bytes": 2430464,
+      "sha256_match": true
+    },
+    "brouwer_readme": {
+      "path": "data/external/brouwer2021_rar/brouwer2021_rar_README.txt",
+      "expected_sha256": "b3680580696c5dbf5671c700d5e8f90fbfd1dc614fa7e3e07b2f66d1624e8645",
+      "exists": true,
+      "actual_sha256": "b3680580696c5dbf5671c700d5e8f90fbfd1dc614fa7e3e07b2f66d1624e8645",
+      "size_bytes": 5464,
+      "sha256_match": true
+    },
+    "brouwer_fig3_massbin1": {
+      "path": "data/external/brouwer2021_rar/extracted/Fig-3_Lensing-rotation-curves_Massbin-1.txt",
+      "expected_sha256": "cd8171d248a5c660701c2fcfb5f39eea01ae57b5b9ec2bae233e5aef77e7d78e",
+      "exists": true,
+      "actual_sha256": "cd8171d248a5c660701c2fcfb5f39eea01ae57b5b9ec2bae233e5aef77e7d78e",
+      "size_bytes": 1760,
+      "sha256_match": true
+    },
+    "brouwer_fig3_massbin2": {
+      "path": "data/external/brouwer2021_rar/extracted/Fig-3_Lensing-rotation-curves_Massbin-2.txt",
+      "expected_sha256": "279d82e4faee34041221b617f0ce9cfc97966c431616c94608b0983e60421ae7",
+      "exists": true,
+      "actual_sha256": "279d82e4faee34041221b617f0ce9cfc97966c431616c94608b0983e60421ae7",
+      "size_bytes": 1762,
+      "sha256_match": true
+    },
+    "brouwer_fig3_massbin3": {
+      "path": "data/external/brouwer2021_rar/extracted/Fig-3_Lensing-rotation-curves_Massbin-3.txt",
+      "expected_sha256": "88eca49e85504c1eb6ce11e09edcdda37c0903dd678f2207ed4bca4fa31f7a22",
+      "exists": true,
+      "actual_sha256": "88eca49e85504c1eb6ce11e09edcdda37c0903dd678f2207ed4bca4fa31f7a22",
+      "size_bytes": 1760,
+      "sha256_match": true
+    },
+    "brouwer_fig3_massbin4": {
+      "path": "data/external/brouwer2021_rar/extracted/Fig-3_Lensing-rotation-curves_Massbin-4.txt",
+      "expected_sha256": "05853565ae193347adff22f8aec58c50f80b2e22866fb9c532137c6f198a79e1",
+      "exists": true,
+      "actual_sha256": "05853565ae193347adff22f8aec58c50f80b2e22866fb9c532137c6f198a79e1",
+      "size_bytes": 1765,
+      "sha256_match": true
+    },
+    "brouwer_fig3_covariance": {
+      "path": "data/external/brouwer2021_rar/extracted/Fig-3_Lensing-rotation-curves_Massbins_covmatrix.txt",
+      "expected_sha256": "e2568b34578a4752c4cdc25c23cd38c896ac1c5e0477cce3fe8d7b32e4954445",
+      "exists": true,
+      "actual_sha256": "e2568b34578a4752c4cdc25c23cd38c896ac1c5e0477cce3fe8d7b32e4954445",
+      "size_bytes": 631774,
+      "sha256_match": true
+    }
+  },
+  "brouwer_archive_crosscheck": {
+    "massbin_profiles": [
+      {
+        "bin": 1,
+        "n_rows": 15,
+        "radius_min_mpc": 0.03539,
+        "radius_max_mpc": 2.6035
+      },
+      {
+        "bin": 2,
+        "n_rows": 15,
+        "radius_min_mpc": 0.03539,
+        "radius_max_mpc": 2.6035
+      },
+      {
+        "bin": 3,
+        "n_rows": 15,
+        "radius_min_mpc": 0.03539,
+        "radius_max_mpc": 2.6035
+      },
+      {
+        "bin": 4,
+        "n_rows": 15,
+        "radius_min_mpc": 0.03539,
+        "radius_max_mpc": 2.6035
+      }
+    ],
+    "covariance_shape": [
+      3600,
+      7
+    ],
+    "n_positive_diagonal_entries": 60,
+    "use_in_chi2": false,
+    "note": "Brouwer et al. Fig. 3 ESD products and their covariance are provenance-locked as the underlying KiDS release. They are not substituted for the unpublished Mistele et al. circular-velocity covariance; the chi-squared covariance here is the published diagonal velocity covariance plus the coherent rank-one mass-scale covariance."
+  },
+  "points": [
+    {
+      "mass_bin_index": 1,
+      "radial_index": 1,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 1.7973368007753499,
+      "radius_kpc": 62.71,
+      "v_observed_km_s": 129.48,
+      "v_statistical_error_km_s": 20.53,
+      "v_deprojection_systematic_error_km_s": 5.03,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 122.5414370382903,
+        "tep_sigma0_lapse_only": 89.10626869963409,
+        "gr_baryons_only": 29.384527420625865
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 6.9385629617096924,
+        "tep_sigma0_lapse_only": 40.373731300365904,
+        "gr_baryons_only": 100.09547257937413
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 7.456514021413341,
+        "tep_sigma0_lapse_only": 5.685011647024396,
+        "gr_baryons_only": 3.3830187476340257
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 2,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 1.9306434410421642,
+      "radius_kpc": 85.24,
+      "v_observed_km_s": 134.24,
+      "v_statistical_error_km_s": 19.29,
+      "v_deprojection_systematic_error_km_s": 2.23,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 121.61396173051891,
+        "tep_sigma0_lapse_only": 87.82136803386096,
+        "gr_baryons_only": 25.20376318896845
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 12.6260382694811,
+        "tep_sigma0_lapse_only": 46.418631966139046,
+        "gr_baryons_only": 109.03623681103156
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 7.299005143927673,
+        "tep_sigma0_lapse_only": 5.4701633183285026,
+        "gr_baryons_only": 2.901690476717178
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 3,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.064008486531724,
+      "radius_kpc": 115.88,
+      "v_observed_km_s": 137.72,
+      "v_statistical_error_km_s": 18.55,
+      "v_deprojection_systematic_error_km_s": 1.88,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 120.92683328709082,
+        "tep_sigma0_lapse_only": 86.86359041858867,
+        "gr_baryons_only": 21.616375088640666
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 16.793166712909184,
+        "tep_sigma0_lapse_only": 50.85640958141133,
+        "gr_baryons_only": 116.10362491135933
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 7.181811808472105,
+        "tep_sigma0_lapse_only": 5.308725634115774,
+        "gr_baryons_only": 2.488677157675312
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 4,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.197335703130062,
+      "radius_kpc": 157.52,
+      "v_observed_km_s": 153.61,
+      "v_statistical_error_km_s": 16.51,
+      "v_deprojection_systematic_error_km_s": 3.43,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 120.41901161213892,
+        "tep_sigma0_lapse_only": 86.15243769821299,
+        "gr_baryons_only": 18.54040681982177
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 33.1909883878611,
+        "tep_sigma0_lapse_only": 67.45756230178702,
+        "gr_baryons_only": 135.06959318017823
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 7.094921057756665,
+        "tep_sigma0_lapse_only": 5.188121804259538,
+        "gr_baryons_only": 2.1345432227786176
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 5,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.330657234711394,
+      "radius_kpc": 214.12,
+      "v_observed_km_s": 129.24,
+      "v_statistical_error_km_s": 19.63,
+      "v_deprojection_systematic_error_km_s": 7.02,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 120.04407434987182,
+        "tep_sigma0_lapse_only": 85.62552553038783,
+        "gr_baryons_only": 15.902246954208783
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 9.195925650128189,
+        "tep_sigma0_lapse_only": 43.614474469612176,
+        "gr_baryons_only": 113.33775304579123
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 7.03061324228571,
+        "tep_sigma0_lapse_only": 5.09834834460321,
+        "gr_baryons_only": 1.8308138431333276
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 6,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.463997445885867,
+      "radius_kpc": 291.07,
+      "v_observed_km_s": 132.43,
+      "v_statistical_error_km_s": 19.22,
+      "v_deprojection_systematic_error_km_s": 1.81,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 119.76746512733092,
+        "tep_sigma0_lapse_only": 85.23577019930806,
+        "gr_baryons_only": 13.63918398996356
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 12.662534872669085,
+        "tep_sigma0_lapse_only": 47.19422980069194,
+        "gr_baryons_only": 118.79081601003645
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 6.983085483426521,
+        "tep_sigma0_lapse_only": 5.0317116521725325,
+        "gr_baryons_only": 1.5702690902594796
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 7,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.597322146658843,
+      "radius_kpc": 395.66,
+      "v_observed_km_s": 121.39,
+      "v_statistical_error_km_s": 21.12,
+      "v_deprojection_systematic_error_km_s": 6.56,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 119.56359492549362,
+        "tep_sigma0_lapse_only": 84.9479414801959,
+        "gr_baryons_only": 11.698388433371896
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 1.8264050745063827,
+        "tep_sigma0_lapse_only": 36.44205851980411,
+        "gr_baryons_only": 109.6916115666281
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 6.948009525537202,
+        "tep_sigma0_lapse_only": 4.982373228401116,
+        "gr_baryons_only": 1.3468267439078474
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 8,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.7306611729611654,
+      "radius_kpc": 537.85,
+      "v_observed_km_s": 133.65,
+      "v_statistical_error_km_s": 19.38,
+      "v_deprojection_systematic_error_km_s": 2.91,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 119.41338054127107,
+        "tep_sigma0_lapse_only": 84.73555470160775,
+        "gr_baryons_only": 10.033594016298727
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 14.236619458728939,
+        "tep_sigma0_lapse_only": 48.91444529839225,
+        "gr_baryons_only": 123.61640598370128
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 6.922139737056909,
+        "tep_sigma0_lapse_only": 4.945896194648469,
+        "gr_baryons_only": 1.1551602031030228
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 9,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.8639946044038416,
+      "radius_kpc": 731.13,
+      "v_observed_km_s": 150.06,
+      "v_statistical_error_km_s": 17.52,
+      "v_deprojection_systematic_error_km_s": 5.14,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 119.30276124107829,
+        "tep_sigma0_lapse_only": 84.57898126081311,
+        "gr_baryons_only": 8.605771463861622
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 30.757238758921716,
+        "tep_sigma0_lapse_only": 65.4810187391869,
+        "gr_baryons_only": 141.45422853613837
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 6.903075180481721,
+        "tep_sigma0_lapse_only": 4.918966331885599,
+        "gr_baryons_only": 0.9907760565059931
+      }
+    },
+    {
+      "mass_bin_index": 1,
+      "radial_index": 10,
+      "log10_mb_msun": 10.1,
+      "log10_radius_kpc": 2.9973252118523988,
+      "radius_kpc": 993.86,
+      "v_observed_km_s": 118.75,
+      "v_statistical_error_km_s": 22.63,
+      "v_deprojection_systematic_error_km_s": 12.11,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 119.22132101818978,
+        "tep_sigma0_lapse_only": 84.46361607084104,
+        "gr_baryons_only": 7.381158052948917
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -0.47132101818978356,
+        "tep_sigma0_lapse_only": 34.28638392915896,
+        "gr_baryons_only": 111.36884194705108
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 6.889031956923475,
+        "tep_sigma0_lapse_only": 4.899102967542035,
+        "gr_baryons_only": 0.8497872269628282
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 1,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 1.7973368007753499,
+      "radius_kpc": 62.71,
+      "v_observed_km_s": 161.44,
+      "v_statistical_error_km_s": 20.97,
+      "v_deprojection_systematic_error_km_s": 4.78,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 173.46855769922135,
+        "tep_sigma0_lapse_only": 128.89208589806006,
+        "gr_baryons_only": 55.99106271591651
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -12.028557699221352,
+        "tep_sigma0_lapse_only": 32.54791410193994,
+        "gr_baryons_only": 105.44893728408348
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.017925021391761,
+        "tep_sigma0_lapse_only": 8.814325789728628,
+        "gr_baryons_only": 6.446209331752328
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 2,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 1.9306434410421642,
+      "radius_kpc": 85.24,
+      "v_observed_km_s": 164.37,
+      "v_statistical_error_km_s": 19.91,
+      "v_deprojection_systematic_error_km_s": 2.66,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 171.0822760633021,
+        "tep_sigma0_lapse_only": 125.64936280065272,
+        "gr_baryons_only": 48.0247807014275
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -6.712276063302085,
+        "tep_sigma0_lapse_only": 38.72063719934728,
+        "gr_baryons_only": 116.3452192985725
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 10.61830262398189,
+        "tep_sigma0_lapse_only": 8.28549821172686,
+        "gr_baryons_only": 5.529057219071376
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 3,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.064008486531724,
+      "radius_kpc": 115.88,
+      "v_observed_km_s": 195.99,
+      "v_statistical_error_km_s": 16.34,
+      "v_deprojection_systematic_error_km_s": 0.74,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 169.30459199655988,
+        "tep_sigma0_lapse_only": 123.20834234151923,
+        "gr_baryons_only": 41.18915359616412
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 26.68540800344013,
+        "tep_sigma0_lapse_only": 72.78165765848078,
+        "gr_baryons_only": 154.8008464038359
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 10.318313447314154,
+        "tep_sigma0_lapse_only": 7.882014852121699,
+        "gr_baryons_only": 4.742076563641007
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 4,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.197335703130062,
+      "radius_kpc": 157.52,
+      "v_observed_km_s": 182.84,
+      "v_statistical_error_km_s": 17.37,
+      "v_deprojection_systematic_error_km_s": 5.2,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 167.9852687924851,
+        "tep_sigma0_lapse_only": 121.38187531233757,
+        "gr_baryons_only": 35.32801689022829
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 14.854731207514902,
+        "tep_sigma0_lapse_only": 61.45812468766243,
+        "gr_baryons_only": 147.5119831097717
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 10.094370587680146,
+        "tep_sigma0_lapse_only": 7.5768922680410355,
+        "gr_baryons_only": 4.067288261801139
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 5,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.330657234711394,
+      "radius_kpc": 214.12,
+      "v_observed_km_s": 200.63,
+      "v_statistical_error_km_s": 15.75,
+      "v_deprojection_systematic_error_km_s": 1.82,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 167.00809154983168,
+        "tep_sigma0_lapse_only": 120.02053933056014,
+        "gr_baryons_only": 30.301106898595545
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 33.62190845016832,
+        "tep_sigma0_lapse_only": 80.60946066943985,
+        "gr_baryons_only": 170.32889310140445
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.927770518942225,
+        "tep_sigma0_lapse_only": 7.347595495424741,
+        "gr_baryons_only": 3.4885438599943086
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 6,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.463997445885867,
+      "radius_kpc": 291.07,
+      "v_observed_km_s": 169.03,
+      "v_statistical_error_km_s": 18.72,
+      "v_deprojection_systematic_error_km_s": 7.81,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 166.28546873700304,
+        "tep_sigma0_lapse_only": 119.00899453440095,
+        "gr_baryons_only": 25.988929317948806
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 2.744531262996958,
+        "tep_sigma0_lapse_only": 50.021005465599046,
+        "gr_baryons_only": 143.04107068205118
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.804161054617566,
+        "tep_sigma0_lapse_only": 7.17614091554708,
+        "gr_baryons_only": 2.992086068120514
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 7,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.597322146658843,
+      "radius_kpc": 395.66,
+      "v_observed_km_s": 180.77,
+      "v_statistical_error_km_s": 17.6,
+      "v_deprojection_systematic_error_km_s": 4.37,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 165.7519284925723,
+        "tep_sigma0_lapse_only": 118.25942338453154,
+        "gr_baryons_only": 22.290819623265772
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 15.01807150742772,
+        "tep_sigma0_lapse_only": 62.510576615468466,
+        "gr_baryons_only": 158.47918037673423
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.712669435060661,
+        "tep_sigma0_lapse_only": 7.048483494365598,
+        "gr_baryons_only": 2.5663254544205927
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 8,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.7306611729611654,
+      "radius_kpc": 537.85,
+      "v_observed_km_s": 158.57,
+      "v_statistical_error_km_s": 20.21,
+      "v_deprojection_systematic_error_km_s": 8.73,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 165.35829141181927,
+        "tep_sigma0_lapse_only": 117.70489824338313,
+        "gr_baryons_only": 19.118619258048323
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -6.788291411819273,
+        "tep_sigma0_lapse_only": 40.865101756616866,
+        "gr_baryons_only": 139.45138074195168
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.645044151099569,
+        "tep_sigma0_lapse_only": 6.953704882455725,
+        "gr_baryons_only": 2.201112389967008
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 9,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.8639946044038416,
+      "radius_kpc": 731.13,
+      "v_observed_km_s": 157.88,
+      "v_statistical_error_km_s": 20.54,
+      "v_deprojection_systematic_error_km_s": 5.26,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 165.06813066141905,
+        "tep_sigma0_lapse_only": 117.29531285372367,
+        "gr_baryons_only": 16.397959472157396
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -7.188130661419052,
+        "tep_sigma0_lapse_only": 40.58468714627632,
+        "gr_baryons_only": 141.4820405278426
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.595127619007826,
+        "tep_sigma0_lapse_only": 6.8835113682155225,
+        "gr_baryons_only": 1.8878848559715777
+      }
+    },
+    {
+      "mass_bin_index": 2,
+      "radial_index": 10,
+      "log10_mb_msun": 10.66,
+      "log10_radius_kpc": 2.9973252118523988,
+      "radius_kpc": 993.86,
+      "v_observed_km_s": 141.44,
+      "v_statistical_error_km_s": 23.4,
+      "v_deprojection_systematic_error_km_s": 8.69,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 164.85435423293592,
+        "tep_sigma0_lapse_only": 116.99309479392117,
+        "gr_baryons_only": 14.064506722972258
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -23.41435423293592,
+        "tep_sigma0_lapse_only": 24.446905206078824,
+        "gr_baryons_only": 127.37549327702774
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 9.558314367993148,
+        "tep_sigma0_lapse_only": 6.831614736228175,
+        "gr_baryons_only": 1.6192361796054655
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 1,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 1.7973368007753499,
+      "radius_kpc": 62.71,
+      "v_observed_km_s": 204.22,
+      "v_statistical_error_km_s": 14.36,
+      "v_deprojection_systematic_error_km_s": 6.86,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 210.51804694554954,
+        "tep_sigma0_lapse_only": 159.01728468873463,
+        "gr_baryons_only": 79.08947824955942
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -6.298046945549544,
+        "tep_sigma0_lapse_only": 45.202715311265365,
+        "gr_baryons_only": 125.13052175044058
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 13.81558865318766,
+        "tep_sigma0_lapse_only": 11.409391743669062,
+        "gr_baryons_only": 9.10551270158777
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 2,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 1.9306434410421642,
+      "radius_kpc": 85.24,
+      "v_observed_km_s": 202.28,
+      "v_statistical_error_km_s": 14.07,
+      "v_deprojection_systematic_error_km_s": 4.89,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 206.5849270747674,
+        "tep_sigma0_lapse_only": 153.75168993770953,
+        "gr_baryons_only": 67.8368058130407
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -4.304927074767392,
+        "tep_sigma0_lapse_only": 48.52831006229047,
+        "gr_baryons_only": 134.44319418695932
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 13.164345203065864,
+        "tep_sigma0_lapse_only": 10.5669108763351,
+        "gr_baryons_only": 7.810000908307302
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 3,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.064008486531724,
+      "radius_kpc": 115.88,
+      "v_observed_km_s": 211.54,
+      "v_statistical_error_km_s": 13.16,
+      "v_deprojection_systematic_error_km_s": 0.22,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 203.64181064312083,
+        "tep_sigma0_lapse_only": 149.758208602375,
+        "gr_baryons_only": 58.18122588581521
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 7.898189356879158,
+        "tep_sigma0_lapse_only": 61.781791397625,
+        "gr_baryons_only": 153.35877411418477
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 12.672016338157732,
+        "tep_sigma0_lapse_only": 9.916889514684613,
+        "gr_baryons_only": 6.698361185620172
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 4,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.197335703130062,
+      "radius_kpc": 157.52,
+      "v_observed_km_s": 199.42,
+      "v_statistical_error_km_s": 13.79,
+      "v_deprojection_systematic_error_km_s": 3.39,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 201.44999511980114,
+        "tep_sigma0_lapse_only": 146.75204450329807,
+        "gr_baryons_only": 49.90215023451431
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -2.029995119801157,
+        "tep_sigma0_lapse_only": 52.66795549670192,
+        "gr_baryons_only": 149.51784976548566
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 12.302454721549339,
+        "tep_sigma0_lapse_only": 9.420744889297339,
+        "gr_baryons_only": 5.745197374594113
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 5,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.330657234711394,
+      "radius_kpc": 214.12,
+      "v_observed_km_s": 186.23,
+      "v_statistical_error_km_s": 14.66,
+      "v_deprojection_systematic_error_km_s": 4.47,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 199.82230190491117,
+        "tep_sigma0_lapse_only": 144.50072068693459,
+        "gr_baryons_only": 42.80145113789379
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -13.592301904911182,
+        "tep_sigma0_lapse_only": 41.729279313065405,
+        "gr_baryons_only": 143.4285488621062
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 12.026346946626632,
+        "tep_sigma0_lapse_only": 9.045093318007957,
+        "gr_baryons_only": 4.927699178303158
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 6,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.463997445885867,
+      "radius_kpc": 291.07,
+      "v_observed_km_s": 218.5,
+      "v_statistical_error_km_s": 12.49,
+      "v_deprojection_systematic_error_km_s": 7.13,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 198.61621420798087,
+        "tep_sigma0_lapse_only": 142.82165363173152,
+        "gr_baryons_only": 36.71033840614975
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 19.883785792019125,
+        "tep_sigma0_lapse_only": 75.67834636826848,
+        "gr_baryons_only": 181.78966159385024
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.820819456815457,
+        "tep_sigma0_lapse_only": 8.762537629749545,
+        "gr_baryons_only": 4.2264339079629565
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 7,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.597322146658843,
+      "radius_kpc": 395.66,
+      "v_observed_km_s": 223.62,
+      "v_statistical_error_km_s": 12.26,
+      "v_deprojection_systematic_error_km_s": 5.77,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 197.72437446872073,
+        "tep_sigma0_lapse_only": 141.57389497014083,
+        "gr_baryons_only": 31.48661961827657
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 25.89562553127928,
+        "tep_sigma0_lapse_only": 82.04610502985918,
+        "gr_baryons_only": 192.13338038172344
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.668319721579223,
+        "tep_sigma0_lapse_only": 8.551192268527075,
+        "gr_baryons_only": 3.625031056088801
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 8,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.7306611729611654,
+      "radius_kpc": 537.85,
+      "v_observed_km_s": 231.32,
+      "v_statistical_error_km_s": 11.93,
+      "v_deprojection_systematic_error_km_s": 5.14,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 197.06565076778176,
+        "tep_sigma0_lapse_only": 140.64882187735137,
+        "gr_baryons_only": 27.005767503340902
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 34.25434923221823,
+        "tep_sigma0_lapse_only": 90.67117812264863,
+        "gr_baryons_only": 204.3142324966591
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.555392198360437,
+        "tep_sigma0_lapse_only": 8.393728220283947,
+        "gr_baryons_only": 3.109153890763494
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 9,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.8639946044038416,
+      "radius_kpc": 731.13,
+      "v_observed_km_s": 214.62,
+      "v_statistical_error_km_s": 13.01,
+      "v_deprojection_systematic_error_km_s": 11.59,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 196.5796813162648,
+        "tep_sigma0_lapse_only": 139.96442999099733,
+        "gr_baryons_only": 23.162733409624668
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 18.040318683735194,
+        "tep_sigma0_lapse_only": 74.65557000900267,
+        "gr_baryons_only": 191.45726659037533
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.471921367672167,
+        "tep_sigma0_lapse_only": 8.276798965312082,
+        "gr_baryons_only": 2.6667082389852936
+      }
+    },
+    {
+      "mass_bin_index": 3,
+      "radial_index": 10,
+      "log10_mb_msun": 10.96,
+      "log10_radius_kpc": 2.9973252118523988,
+      "radius_kpc": 993.86,
+      "v_observed_km_s": 201.41,
+      "v_statistical_error_km_s": 14.15,
+      "v_deprojection_systematic_error_km_s": 17.72,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 196.22142033814558,
+        "tep_sigma0_lapse_only": 139.4588278580978,
+        "gr_baryons_only": 19.86664379279747
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 5.188579661854419,
+        "tep_sigma0_lapse_only": 61.95117214190219,
+        "gr_baryons_only": 181.54335620720252
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 11.410298695963661,
+        "tep_sigma0_lapse_only": 8.19017581439141,
+        "gr_baryons_only": 2.2872318973021777
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 1,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 1.7973368007753499,
+      "radius_kpc": 62.71,
+      "v_observed_km_s": 266.03,
+      "v_statistical_error_km_s": 10.58,
+      "v_deprojection_systematic_error_km_s": 2.78,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 262.66905879542793,
+        "tep_sigma0_lapse_only": 202.9387820760235,
+        "gr_baryons_only": 115.64282983619664
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 3.3609412045720433,
+        "tep_sigma0_lapse_only": 63.09121792397647,
+        "gr_baryons_only": 150.38717016380332
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 18.028632965695124,
+        "tep_sigma0_lapse_only": 15.46086440428951,
+        "gr_baryons_only": 13.313872833997209
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 2,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 1.9306434410421642,
+      "radius_kpc": 85.24,
+      "v_observed_km_s": 267.8,
+      "v_statistical_error_km_s": 10.21,
+      "v_deprojection_systematic_error_km_s": 1.68,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 255.90545887193383,
+        "tep_sigma0_lapse_only": 194.06976415106448,
+        "gr_baryons_only": 99.18942904788074
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 11.89454112806618,
+        "tep_sigma0_lapse_only": 73.73023584893554,
+        "gr_baryons_only": 168.61057095211928
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 16.927124438510077,
+        "tep_sigma0_lapse_only": 14.078565194253656,
+        "gr_baryons_only": 11.419605060616789
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 3,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.064008486531724,
+      "radius_kpc": 115.88,
+      "v_observed_km_s": 242.28,
+      "v_statistical_error_km_s": 11.02,
+      "v_deprojection_systematic_error_km_s": 4.53,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 250.81129985815275,
+        "tep_sigma0_lapse_only": 187.27443431346478,
+        "gr_baryons_only": 85.07126047214918
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": -8.53129985815275,
+        "tep_sigma0_lapse_only": 55.00556568653522,
+        "gr_baryons_only": 157.2087395278508
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 16.086013759803564,
+        "tep_sigma0_lapse_only": 12.996323279963917,
+        "gr_baryons_only": 9.794190831875937
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 4,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.197335703130062,
+      "radius_kpc": 157.52,
+      "v_observed_km_s": 254.93,
+      "v_statistical_error_km_s": 10.33,
+      "v_deprojection_systematic_error_km_s": 2.36,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 246.99801607440267,
+        "tep_sigma0_lapse_only": 182.11538338320122,
+        "gr_baryons_only": 72.96578502921665
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 7.931983925597336,
+        "tep_sigma0_lapse_only": 72.81461661679879,
+        "gr_baryons_only": 181.96421497078336
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 15.449524040619167,
+        "tep_sigma0_lapse_only": 12.159737757599487,
+        "gr_baryons_only": 8.400496463885077
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 5,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.330657234711394,
+      "radius_kpc": 214.12,
+      "v_observed_km_s": 259.31,
+      "v_statistical_error_km_s": 10.09,
+      "v_deprojection_systematic_error_km_s": 4.97,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 244.15487451837103,
+        "tep_sigma0_lapse_only": 178.2249600949841,
+        "gr_baryons_only": 62.583304887452705
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 15.155125481628971,
+        "tep_sigma0_lapse_only": 81.08503990501589,
+        "gr_baryons_only": 196.7266951125473
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 14.970953585688562,
+        "tep_sigma0_lapse_only": 11.519583444254522,
+        "gr_baryons_only": 7.205169261105482
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 6,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.463997445885867,
+      "radius_kpc": 291.07,
+      "v_observed_km_s": 267.81,
+      "v_statistical_error_km_s": 9.78,
+      "v_deprojection_systematic_error_km_s": 2.48,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 242.0417220514319,
+        "tep_sigma0_lapse_only": 175.30746927883834,
+        "gr_baryons_only": 53.67701888405388
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 25.768277948568112,
+        "tep_sigma0_lapse_only": 92.50253072116166,
+        "gr_baryons_only": 214.1329811159461
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 14.612958061704262,
+        "tep_sigma0_lapse_only": 11.033923805314316,
+        "gr_baryons_only": 6.179795189574122
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 7,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.597322146658843,
+      "radius_kpc": 395.66,
+      "v_observed_km_s": 256.99,
+      "v_statistical_error_km_s": 10.21,
+      "v_deprojection_systematic_error_km_s": 6.72,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 240.4755322294804,
+        "tep_sigma0_lapse_only": 173.13011384786734,
+        "gr_baryons_only": 46.03901650664501
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 16.514467770519616,
+        "tep_sigma0_lapse_only": 83.85988615213267,
+        "gr_baryons_only": 210.950983493355
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 14.346325226497925,
+        "tep_sigma0_lapse_only": 10.668182010221017,
+        "gr_baryons_only": 5.300437666914348
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 8,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.7306611729611654,
+      "radius_kpc": 537.85,
+      "v_observed_km_s": 267.75,
+      "v_statistical_error_km_s": 9.86,
+      "v_deprojection_systematic_error_km_s": 6.16,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 239.3167078544539,
+        "tep_sigma0_lapse_only": 171.51053458993007,
+        "gr_baryons_only": 39.48721682206998
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 28.43329214554609,
+        "tep_sigma0_lapse_only": 96.23946541006993,
+        "gr_baryons_only": 228.26278317793003
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 14.148316761648516,
+        "tep_sigma0_lapse_only": 10.394238380015963,
+        "gr_baryons_only": 4.546133850951151
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 9,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.8639946044038416,
+      "radius_kpc": 731.13,
+      "v_observed_km_s": 253.18,
+      "v_statistical_error_km_s": 10.56,
+      "v_deprojection_systematic_error_km_s": 15.99,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 238.46067683336142,
+        "tep_sigma0_lapse_only": 170.3093320705195,
+        "gr_baryons_only": 33.86802008957915
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 14.719323166638588,
+        "tep_sigma0_lapse_only": 82.8706679294805,
+        "gr_baryons_only": 219.31197991042086
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 14.001643728889235,
+        "tep_sigma0_lapse_only": 10.189986595349865,
+        "gr_baryons_only": 3.8991999179778247
+      }
+    },
+    {
+      "mass_bin_index": 4,
+      "radial_index": 10,
+      "log10_mb_msun": 11.29,
+      "log10_radius_kpc": 2.9973252118523988,
+      "radius_kpc": 993.86,
+      "v_observed_km_s": 253.44,
+      "v_statistical_error_km_s": 10.76,
+      "v_deprojection_systematic_error_km_s": 20.25,
+      "predictions_km_s": {
+        "tep_sigma1_canonical": 237.82899004675096,
+        "tep_sigma0_lapse_only": 169.42025696931796,
+        "gr_baryons_only": 29.048553086890642
+      },
+      "residuals_observed_minus_model_km_s": {
+        "tep_sigma1_canonical": 15.611009953249038,
+        "tep_sigma0_lapse_only": 84.01974303068204,
+        "gr_baryons_only": 224.39144691310935
+      },
+      "rank_one_mass_covariance_vector_km_s": {
+        "tep_sigma1_canonical": 13.893188041109283,
+        "tep_sigma0_lapse_only": 10.038206555705642,
+        "gr_baryons_only": 3.344338272928127
+      }
+    }
+  ]
+}

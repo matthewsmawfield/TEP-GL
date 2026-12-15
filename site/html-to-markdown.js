@@ -279,7 +279,7 @@ class HTMLToMarkdownConverter {
                 .replace(/\s+/g, '-')
                 .replace(/[()]/g, '');
             
-            // Write to file with new naming format: D4-TEP-GL-v0.9-Tortola.md
+            // Write to file with new naming format: D4-TEP-GL-v0.11-Tortola.md
             const outputPath = path.join(__dirname, '..', `D4-TEP-GL-${versionClean}.md`);
             fs.writeFileSync(outputPath, markdown, 'utf8');
 

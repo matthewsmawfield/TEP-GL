@@ -39,7 +39,12 @@ site/dist/
 *.temp
 
 # Data & Large Results
-data/
+/data/*
+!/data/external/
+/data/external/*
+!/data/external/mistele2024_arxiv/
+/data/external/mistele2024_arxiv/*
+!/data/external/mistele2024_arxiv/apjlad54b0t1_mrt.txt
 # results/
 # logs/
 
@@ -60,3 +65,7 @@ results/**/*.hdf5
 
 .devin/
 manuscripts/
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

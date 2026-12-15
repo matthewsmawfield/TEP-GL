@@ -1,9 +1,9 @@
 {
-  "version": "0.10",
+  "version": "0.11",
   "codename": "Tortola",
   "description": "Paper 4: Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations",
-  "date": "2026-10-24",
-  "previous_version": "0.9",
+  "date": "2026-12-15",
+  "previous_version": "0.10",
   "paper": "4",
   "doi": "10.5281/zenodo.17982540"
 }

@@ -1,7 +1,7 @@
 # Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations
 **Matthew Lukin Smawfield**
-Version: v0.10 (Tortola)
-First published: 19 December 2025 · Last updated: 24 October 2026
+Version: v0.11 (Tortola)
+First published: 19 December 2025 · Last updated: 15 December 2026
 DOI: 10.5281/zenodo.17982540
 
 ---
@@ -12,7 +12,9 @@ Standard gravitational lensing analysis relies on the
 *Isochrony Axiom*—the implicit assumption that the observed image
 represents a synchronous spatial snapshot of the source. For evolving
 sources, this approximation breaks down in the presence of conformal
-metric couplings, creating a "temporal composite" image. This projects
+metric couplings, creating a "temporal composite" image.
+
+This projects
 temporal depth onto the spatial plane, generating a
 *temporal-composite response* contribution sourced by the underlying
 *Temporal Shear* field gradient—arising from gradients in the
@@ -24,23 +26,27 @@ and is accessible only through time-domain or variability-dependent
 observables.
 Within TEP, *Phantom Mass* is the excess dynamical mass
 inferred when the scalar force on matter trajectories is analyzed
-as gravitating mass. Its test is the mass difference inferred from
-dynamics and lensing at matched radii and with compatible mass
-models. Whereas isotropic conformal rescaling $\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}$
+as gravitating mass. Its observational signature is dynamical–lensing parity
+($M_{\rm lens}/M_{\rm dyn}\equiv 1$, excluding the historical $\sigma=0$ and $\sigma=-1$ benchmarks)
+combined with environment-resolved suppression of the shared baryon excess
+($M_{\rm lens}/M_{\rm bar} = M_{\rm dyn}/M_{\rm bar}$) between isolated galaxies and cluster cores.
+Whereas isotropic conformal rescaling $\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}$
 stretches spatial rulers alongside clocks so $A^2(\phi(x))$ cancels out
-of null rays, under the canonical unstretched-space temporal metric
-$\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$ ($U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}$)
-the $(3+1)$ ADM spacetime lapse rescales as $N_{\rm TEP}(x)=A(\phi(x))N_{\rm GR}(x)$
-while the spatial 3-metric $\gamma_{ij}$ remains unstretched. Intermediate
-clock rates along the ray therefore contribute $-\beta_A u_{\rm grav}(x)$
-directly to the optical refractive index $n(x)\simeq1-2\Phi_N(x)/c^2-\beta_A u_{\rm grav}(x)$,
-preserving local Lorentz invariance and $c_{\rm GW}=c_\gamma$ identically
-on the shared temporal-lapse cone ($\Delta t_{\gamma-\rm GW}=0$). Sourced
-by baryons alone on the selected kinetic sector
-$P_{,X}=k\sqrt\xi+2\xi$ ($k=16.03$ fixed by $a_0$, zero per-system free parameters), this unstretched-space temporal
+of null rays, and the minimal lapse-only ($\sigma=0$) metric enforces
+$M_{\rm lens}/M_{\rm dyn}\to 1/2$ (disfavoured by KiDS-1000 weak lensing at
+$\Delta\chi^2=+82.1$), under the canonical $\sigma=1$ reciprocal light-cone
+matter metric $\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$
+(Paper 0 Appendix A5, Step 86), local radial light-cone area reciprocity
+fixes $\Psi_{\rm sp}\equiv\Phi_{\rm dyn}$ and $M_{\rm lens}/M_{\rm dyn}\equiv 1$
+from one action. Every intermediate point along the ray therefore contributes
+$-2\beta_A u_{\rm grav}(x)$ to the optical refractive index
+$n(x)\simeq1-2\Phi_{\rm dyn}(x)/c^2=1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)$,
+preserving matter-sector local Lorentz invariance and $c_{\rm GW}\equiv c_\gamma$
+identically ($\Delta t_{\gamma-\rm GW}=0$). Sourced
+by baryons alone on the fixed kinetic sector
+$P_{,X}=\varepsilon_{\rm reg}+k\sqrt\xi+2\xi$ ($k=16.03$ fixed by $a_0$, zero per-system tuning), this unified $\sigma=1$ temporal
 refraction reproduces the Bullet Cluster galaxy-peak convergence and offset
-morphology ($\kappa_{\rm tot}=0.307$–$0.372$ at the bullet galaxies, peak
-at $x=+0.352$ Mpc on the galaxies, no negative moat; Step 02) without
+morphology ($\kappa_{\rm tot}=0.503$ on the canonical $\sigma=1$ [$2\times$] closure, versus $0.372$ on the excluded $\sigma=0$ [$1\times$] diagnostic, on top of $\kappa_{\rm bar}=0.241$ at the bullet galaxies; peak at $x=+0.352$ Mpc on the galaxies, no negative moat; Step 02) and the Mistele et al. (2024) KiDS-1000 weak-lensing flat circular velocities in the covariance-aware 40-point validation over $50\text{--}1000\,{\rm kpc}$ ($\chi^2/N=0.86$ across 4 mass bins; Step 02c) without
 particulate dark matter, consistent with the companion strong-lensing
 delay and CMB lensing closures (Papers 18, 19).
 
@@ -78,11 +84,11 @@ Consider two mathematically equivalent interpretations of the same Fermat potent
 
 **Interpretation A (Standard Framework):** Assumes the Isochrony Axiom. An Einstein ring is analyzed with apparent convergence \(\kappa_{\rm obs}\) exceeding what the visible baryonic mass can produce. A dark matter halo with mass \(M_{\rm DM} = M_{\rm obs} - M_{\rm baryons}\) is inferred. The "dark matter" is treated as an unseen substance required to explain the lensing geometry.
 
-**Interpretation B (TEP Framework):** Rejects the Isochrony Axiom. The observed image is recognized as a *temporal composite*: photons arriving simultaneously at the detector left the source at different emission epochs, with differential emission structure set by the propagating delay surface (the gravitational Fermat surface, the unstretched-space temporal-lapse refraction, and the bounded disformal deformation) and with the conformal sector contributing the endpoint-determined clock-transfer field read by the reconstruction. For an evolving source, this temporal depth projects onto the image plane as an apparent spatial distortion, bounded in amplitude by the delay/evolution-time ratio. The differential temporal-transfer structure across the lens is computed, and apparent excess convergence in such reconstructions is identified as the signature of temporal-field gradients \(\nabla(\Delta \tilde{\tau})\) in the lens environment. Where the projection applies, unmodeled time can bias reconstruction at the bounded amplitude; where it does not (stationary sources), the static lensing deflection is supplied directly by the unstretched-space temporal metric and the two-branch scalar action (§1.5, §6.9), while on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) \(A^2(\phi)\) cancels from null rays.
+**Interpretation B (TEP Framework):** Rejects the Isochrony Axiom. The observed image is recognized as a *temporal composite*: photons arriving simultaneously at the detector left the source at different emission epochs, with differential emission structure set by the propagating delay surface (the gravitational Fermat surface, the canonical \(\sigma=1\) reciprocal light-cone temporal refraction, and the bounded disformal deformation) and with the conformal sector contributing the endpoint-determined clock-transfer field read by the reconstruction. For an evolving source, this temporal depth projects onto the image plane as an apparent spatial distortion, bounded in amplitude by the delay/evolution-time ratio. The differential temporal-transfer structure across the lens is computed, and apparent excess convergence in such reconstructions is identified as the signature of temporal-field gradients \(\nabla(\Delta \tilde{\tau})\) in the lens environment. Where the projection applies, unmodeled time can bias reconstruction at the bounded amplitude; where it does not (stationary sources), the static lensing deflection is supplied directly by the canonical \(\sigma=1\) reciprocal light-cone temporal metric and the two-branch scalar action (§1.5, §6.9), while on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) \(A^2(\phi)\) cancels from null rays.
 
-**The Critical Point:** The frameworks diverge where the source is static. For evolving sources, temporal projection can contribute apparent spatial structure at the bounded amplitude and the distinction is settled by time-domain, variability-dependent, and multi-epoch observables. For a stationary backlight there is no source-evolution projection: on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) light responds only to the gravitational metric sourced by baryons and scalar stress, whereas under the canonical unstretched-space temporal metric (§1.5, §6.9) intermediate temporal depth refracts photons directly at half the dynamical scalar potential weight (\(\Phi_{\rm lens}=\Phi_N+\tfrac12 c^2\beta_A u_{\rm grav}\) vs \(\Phi_{\rm dyn}=\Phi_N+c^2\beta_A u_{\rm grav}\); Paper 0 Eq. 63), yielding both the CDM-free optical deflection and a testable dynamical–lensing mass ratio \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\).
+**The Critical Point:** The frameworks diverge where the source is static. For evolving sources, temporal projection can contribute apparent spatial structure at the bounded amplitude and the distinction is settled by time-domain, variability-dependent, and multi-epoch observables. For a stationary backlight there is no source-evolution projection: on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) light responds only to the gravitational metric sourced by baryons and scalar stress (\(M_{\rm lens}/M_{\rm dyn}=1/(1+2\beta_A^2 y_{\rm eff})\)), on the minimal lapse-only \(\sigma=0\) diagnostic (\(\tilde\gamma_{ij}=\gamma_{ij}\)) photons respond at half the scalar dynamical weight (\(M_{\rm lens}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), disfavoured by KiDS-1000 at \(\Delta\chi^2=+82.1\)), whereas on the canonical \(\sigma=1\) reciprocal light-cone matter metric (\(\tilde g_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu+A_{\rm loc}^{-2}A_{\rm sp}^2\Pi_{\mu\nu}\); Paper 0 Appendix A5), local radial light-cone area reciprocity enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) identically from one action across weak, cluster, CMB, and strong lensing.
 
-This bifurcation illustrates that the inference of particulate dark matter is contingent, in part, on the Isochrony Axiom for temporally structured sources, while for the static-source excess it sets a sharp falsifiable boundary: where the Temporal Shear supplies the dynamical anomaly, single-pass weak lensing on isolated halos infers a smaller phantom mass than dynamics (\(M_{\rm lens}^{\rm u.s.}<M_{\rm dyn}\) under the unstretched-space metric, and \(g_{\rm lens}^{\rm iso}\simeq g_{\rm bar}\) on the isotropic-conformal benchmark).
+This hierarchy separates the three metric realizations cleanly: only the \(\sigma=1\) reciprocal light-cone closure matches the covariance-aware KiDS-1000 weak-lensing validation over \(50\text{--}1000\,{\rm kpc}\) (\(\chi^2/N=0.86\)) alongside galactic rotation curves without particulate dark matter, while the \(\sigma=0\) (\(M_{\rm lens}<M_{\rm dyn}\)) and isotropic-conformal (\(g_{\rm lens}\simeq g_{\rm bar}\)) benchmarks are retained strictly as falsified action-level diagnostics.
 
 ## 1.4 The Temporal Equivalence Principle (TEP)
 
@@ -98,17 +104,17 @@ The same distinction extends to cosmology. In the canonical TEP interpretation t
 
 ## 1.5 Redefining the Dark Sector
 
-TEP's intended ontology does not posit particulate dark matter. It accounts for both the dynamical and optical observations attributed to dark matter through the selected two-branch kinetic action \(P_{,X}=k\sqrt\xi+2\xi\) (\(k=16.03\) fixed by \(a_0\), zero per-system free parameters) and the unstretched-space temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\), rescaling the $(3+1)$ ADM spacetime lapse $N_{\rm TEP}=A(\phi)N_{\rm GR}$ at fixed spatial 3-metric $\gamma_{ij}$), alongside the bounded source-dependent temporal-composite response for evolving sources. It is demonstrated that:
+TEP's intended ontology does not posit particulate dark matter. It accounts for both the dynamical and optical observations attributed to dark matter through the selected two-branch kinetic action \(P_{,X}=k\sqrt\xi+2\xi\) (\(k=16.03\) fixed by \(a_0\), zero per-system free parameters) and the canonical \(\sigma=1\) reciprocal light-cone metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\), rescaling the \((3+1)\) ADM spacetime lapse \(N_{\rm TEP}=A_{\rm loc}N_{\rm GR}\) with reciprocal spatial factor \(\tilde\gamma_{ij}=A_{\rm loc}^{-2}A_{\rm sp}^2\gamma_{ij}\) so \(M_{\rm lens}/M_{\rm dyn}\equiv 1\); Paper 0), alongside the bounded source-dependent temporal-composite response for evolving sources. It is demonstrated that:
 
-- **Isotropic-conformal vs. unstretched-space temporal refraction:** Under isotropic conformal rescaling \(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), spatial rulers stretch by \(A^2(\phi)\) alongside clocks so \(A^2(\phi(x))\) cancels out of \(d\tilde s^2=0\), leaving only the Planck-suppressed scalar stress tensor (\(\kappa_\phi\simeq6.5\times10^{-6}\) on the selected two-branch sector; Paper 19, Step 64) and the bounded spatial-disformal delay (Steps 61–63). Under the unstretched-space temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\)), space does not stretch and every intermediate point \(x\) along the photon path contributes its local temporal depth \(-\beta_A u_{\rm grav}(x)\) directly to the optical refractive index \(n(x)\simeq1-2\Phi_N(x)/c^2-\beta_A u_{\rm grav}(x)\), reproducing the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.307\)–\(0.372\), Step 02), the SN Refsdal delay and arrival order (Paper 19, Step 64), and the CMB lensing cosmic-web boost (Paper 18, Step 21) from baryons and the selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) without particulate dark matter.
+- **Isotropic-conformal vs. canonical \(\sigma=1\) reciprocal light-cone temporal refraction:** Under isotropic conformal rescaling \(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), spatial rulers stretch by \(A^2(\phi)\) alongside clocks so \(A^2(\phi(x))\) cancels out of \(d\tilde s^2=0\), leaving only the Planck-suppressed scalar stress tensor (\(\kappa_\phi\simeq6.5\times10^{-6}\) on the selected two-branch sector; Paper 19) and the bounded spatial-disformal delay. Under the minimal lapse-only \(\sigma=0\) metric (\(\tilde\gamma_{ij}=\gamma_{ij}\)), the Hamiltonian constraint fixes \(\Psi_{\rm sp}=\Phi_N\) and enforces \(M_{\rm lens}/M_{\rm dyn}\to 1/2\), disfavoured by KiDS-1000 weak lensing at \(\Delta\chi^2=+82.1\). Under the canonical \(\sigma=1\) reciprocal light-cone metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav})U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav})A_{\rm sp}^2(u_{\rm drift})\Pi_{\mu\nu}\) (Paper 0 Appendix A5), \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) follow directly from one action with refractive index \(n(x)\simeq1-2\Phi_{\rm dyn}(x)/c^2=1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)\), reproducing the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.503\) canonical \(\sigma=1\), vs \(0.372\) on the excluded \(\sigma=0\) diagnostic, §6.9), the Mistele et al. (2024) KiDS-1000 weak-lensing flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\)), the SN Refsdal scalar refractive scale (Paper 19), and the CMB lensing cosmic-web boost (Paper 18) from baryons and the fixed two-branch action \(P_{,X}=\varepsilon_{\rm reg}+k\sqrt\xi+2\xi\) without particulate dark matter.
 
-- **GW170817 is a differential constraint:** The multi-messenger constraint \(|c_{\gamma}-c_g|/c \lesssim 10^{-15}\) is explicitly reanalyzed. It is shown that this bounds only the *disformal* (cone-tilt) component of the coupling. Both isotropic conformal rescaling and the unstretched-space temporal metric preserve \(c_{\rm GW}=c_\gamma\) identically because transverse-traceless tensor perturbations of \(\gamma_{ij}\) and electromagnetic waves evolve in the same physical ADM lapse \(d\tilde t=A(\phi)\,dt\) on the shared unstretched spatial geometry (evading the \(\sim10^7\text{ s}\) halo arrival-time split of photon-only disformal dark-matter emulators; Boran et al. 2018), while quadratic-branch kinetic screening \(y\sim(r/r_*)^{4/3}\ll10^{-5}\) satisfies Solar-System PPN Shapiro bounds.
+- **GW170817 is a differential constraint:** The multi-messenger constraint \(|c_{\gamma}-c_g|/c \lesssim 10^{-15}\) is explicitly reanalyzed. It is shown that this bounds only the *disformal* (cone-tilt) component of the coupling. Both isotropic conformal rescaling and the canonical \(\sigma=1\) reciprocal light-cone metric preserve \(c_{\rm GW}\equiv c_\gamma\) identically because transverse-traceless tensor perturbations carry the shared kinetic weight \(F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}\) and therefore share the exact same null cone as electromagnetic waves on \(\tilde g_{\mu\nu}\) (evading the \(\sim10^7\text{ s}\) halo arrival-time split of photon-only disformal dark-matter emulators; Boran et al. 2018), while quadratic-branch kinetic screening \(y\sim(r/r_*)^{4/3}\ll10^{-5}\) satisfies Solar-System PPN Shapiro bounds.
 
-- **Regime I vs. Regime II:** The conservative baseline (Regime I) is the disformal multipath deformation at its GW170817-bounded normalization (Δτ_B = ½∫ D(∂_n̂φ)² dl ≲ 0.2 s per 2 Mpc), the even-parity channel of the same B(φ) sector the holonomy program bounds on the odd channel — so that the stated <0.1 ms lensed-FRB null threshold operates as a bound on the disformal normalization itself. Regime II collects the reconstruction-space and time-domain content of the conformal sector — endpoint clock calibration, chronometric bookkeeping, and the source-dependent temporal-composite response — whose image-space amplitude is bounded by the delay/evolution-time ratio, alongside the source-independent unstretched-space temporal refraction evaluated in Section 6.9 (Step 02).
+- **Regime I vs. Regime II:** The conservative non-Fermat timing baseline (Regime I) is the disformal multipath deformation at its GW170817-bounded normalization (\(\Delta\tau_B = \tfrac{1}{2}\int D(\partial_{\hat{n}}\phi)^2\,dl \lesssim 0.2\text{ s}\) per \(2\text{ Mpc}\)), the even-parity channel of the same \(B_{\rm eff}(\phi,X)\) sector the holonomy program bounds on the odd channel — so that the stated <0.1 ms lensed-FRB null threshold operates as a bound on the disformal normalization beyond the effective-mass Fermat surface. Regime II collects the reconstruction-space and static-refraction content of the chronometric sector — endpoint clock calibration, chronometric bookkeeping, the bounded source-dependent temporal-composite response, and the source-independent canonical \(\sigma=1\) reciprocal light-cone temporal refraction evaluated in Section 6.9.
 
-Relaxing the isochronous reconstruction identifies bounded, testable temporal contributions to mass inference alongside the source-independent optical refraction of the unstretched-space temporal metric across galaxy, cluster and CMB lensing.
+Relaxing the isochronous reconstruction identifies bounded, testable temporal contributions to mass inference alongside the source-independent optical refraction of the canonical \(\sigma=1\) reciprocal light-cone metric across galaxy, cluster and CMB lensing.
 
-TEP does not posit an alternative dark substance. Its replacement of particulate dark matter uses the same selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) and baryon distribution to explain both the dynamical and optical channels: Temporal Shear bends slow matter trajectories while intermediate temporal depth \(-\beta_A u_{\rm grav}(x)\) across unstretched space refracts photons along the line of sight.
+TEP does not posit an alternative dark substance. Its replacement of particulate dark matter uses the same selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) and baryon distribution to explain both the dynamical and optical channels: Temporal Shear bends slow matter trajectories while intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) on the canonical \(\sigma=1\) reciprocal spatial-and-lapse geometry refracts photons along the line of sight with \(M_{\rm lens}/M_{\rm dyn}\equiv 1\).
 
 This paper does not deny any of the observations attributed to dark matter. It distinguishes real lensing, dynamical extra-force inference and source-dependent temporal reconstruction so that none is counted as an explanation of the others without an observable-level transfer calculation.
 
@@ -149,7 +155,7 @@ strong-field operators backreact on the Einstein-frame geometry
 measurement alone; sufficiently strong temporal structure induces genuine
 geometric backreaction (Bahrain, Paper 28), and on the historical isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2(\phi)g_{\mu\nu}+B(\phi)\nabla_\mu\phi\nabla_\nu\phi\)) it is that backreaction —
 together with the disformal sector — which carries any modification of
-null-trajectory lensing, whereas under the canonical unified unstretched-space temporal metric \(\tilde{g}_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf{x}))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf{x}))\Pi_{\mu\nu}+B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi\) (Paper 0 §2.2, Step 80; evaluated in §1.5 and §6.9 below) intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) along the cosmic temporal flow refracts photons directly across the unstretched spatial manifold.
+null-trajectory lensing, whereas under the canonical $\sigma=1$ reciprocal temporal metric \(\tilde{g}_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf{x}))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf{x}))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf{x}))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]\) (Paper 0 §2.2, Step 86; evaluated in §1.5 and §6.9 below) intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) along the cosmic temporal flow refracts photons directly at the full dynamical weight ($M_{\rm lens}/M_{\rm dyn}\equiv 1$).
 
 **Principle:**
 
@@ -163,11 +169,11 @@ optical effect. This distinction organizes the remainder of the paper.
 the matter-clock transfer associated with geometrically distinct
 source–observer paths. On the isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)), this alters arrival-time, distance,
 velocity, and mass *reconstructions* without changing the
-unparameterized null trajectories, whereas under the canonical unstretched-space metric (\(\tilde{\gamma}_{ij}=\gamma_{ij}\), §6.9) intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) also enters the optical refractive index directly.
+unparameterized null trajectories, whereas under the canonical $\sigma=1$ reciprocal temporal metric (\(\tilde{\gamma}_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) on static gravitational 3-space \(\gamma_{ij}\), §6.9) intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) also enters the optical refractive index directly at the full dynamical weight (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)).
 
 **Geometric optical response** \(g_{\mu\nu}[\phi]\),
-\(B(\phi)\), and unstretched-space \(A_{\rm loc}(u_{\rm grav})\): scalar backreaction on the Einstein-frame metric,
-any active disformal contribution, and — under the canonical unstretched-space temporal metric (§6.9, Step 02) — intermediate temporal lapse depth change the optical
+\(B(\phi)\), and canonical \(\sigma = 1\) reciprocal \(A_{\rm loc}(u_{\rm grav})\): scalar backreaction on the Einstein-frame metric,
+any active disformal contribution, and — under the canonical \(\sigma = 1\) reciprocal temporal metric (§6.9, Step 02) — intermediate temporal lapse depth change the optical
 tidal matrix and therefore produce genuine angular convergence and
 shear.
 
@@ -194,7 +200,7 @@ mapping between source clocks, photon transport, and observer clocks.
 The three terms also sit on different carriers, which the remainder of
 the paper keeps explicit: \(M_{\rm opt}^{g[\phi],B}\) is a propagated
 optical contribution (backreacted geometry, the bounded disformal
-deformation, and under the canonical unstretched-space metric of §6.9 the direct refractive response to \(A_{\rm loc}(u_{\rm grav})\)); \(M_{\rm TC}\) propagates only through the same
+deformation, and under the canonical \(\sigma = 1\) reciprocal temporal metric of §6.9 the direct refractive response to \(A_{\rm loc}(u_{\rm grav})\)); \(M_{\rm TC}\) propagates only through the same
 carriers — the isotropic-conformal contribution to a propagated emission-time
 map is identically zero; and \(M_{\rm rec}^{A}\) lives entirely in
 reconstruction space, entering through the endpoint-determined
@@ -301,10 +307,10 @@ field of clock-rate contrasts that an isochronous lens model would
 misassign to mass-sheet normalization, distance, or time-delay
 calibration if it were read as propagating emission-time structure — and
 it bounds, rather than supplies, the isotropic-conformal arrival-time residual. Genuine
-path-dependent null delay and deflection beyond the GR geometry arise when space does not stretch with \(A(\phi)\) — specifically, under the canonical unified unstretched-space temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\); Paper 0 §2.2, Step 80, evaluated in §6.9 below), where the \((3+1)\) ADM lapse \(N_{\rm TEP}=A_{\rm loc}(u_{\rm grav})N_{\rm GR}\) rescales along the cosmic temporal flow while the spatial 3-metric \(\tilde\gamma_{ij}=\gamma_{ij}\) remains unstretched at fixed epoch so intermediate temporal depth \(-\beta_A u_{\rm grav}(x)\) refracts null rays directly via \(n(x)\simeq 1-2\Phi_N/c^2-\beta_A u_{\rm grav}(x)\) — or through gravitational backreaction in \(g_{\mu\nu}\) and the spatial-disformal sector \(B(\phi)\): pure isotropic
+path-dependent null delay and deflection beyond the GR geometry arise when spatial rulers do not stretch with \(A_{\rm loc}(u_{\rm grav})\) — specifically, under the canonical $\sigma=1$ reciprocal temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\); Paper 0 §2.2, Step 86, evaluated in §6.9 below), where the \((3+1)\) ADM lapse \(N_{\rm TEP}=A_{\rm loc}(u_{\rm grav})N_{\rm GR}\) and reciprocal spatial 3-metric \(\tilde\gamma_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) at fixed epoch enforce \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) so intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) refracts null rays directly via \(n(x)\simeq 1-2\Phi_N/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2\) — or through gravitational backreaction in \(g_{\mu\nu}\) and the spatial-disformal sector \(B(\phi)\): pure isotropic
 multiplication by \(A^2(\phi)\) does not bend a photon onto a new null
 trajectory and does not shift its arrival time relative to any other
-photon on the same endpoints. Under the isotropic-conformal benchmark the lensing signal is a reconstruction-space discrepancy, whereas under the canonical unstretched-space temporal metric (§6.9, Step 02) intermediate temporal depth supplies direct optical refraction alongside the chronometric reconstruction map.
+photon on the same endpoints. Under the isotropic-conformal benchmark the lensing signal is a reconstruction-space discrepancy, whereas under the canonical $\sigma=1$ reciprocal temporal metric on static gravitational 3-space (§6.9, Step 02) intermediate temporal depth supplies direct optical refraction alongside the chronometric reconstruction map.
 
 #### 2. The Source-Evolution Response (Temporal Lensing)
 
@@ -556,14 +562,17 @@ diverge because they share the same history.
 **Multipath Physics (Lensing):** Gravitational
 lensing involves light rays taking *different* paths
 around a mass distribution. These paths traverse different
-regions of the scalar field \(\phi(\vec{x})\), but photon
-transport along them is conformally invariant: the conformal
-differential clock-transfer contrast is a reconstruction-space
-field, not a propagated delay, and it generates the chronometric
+regions of the scalar field \(\phi(\vec{x})\). On the historical
+isotropic-conformal benchmark (\(\tilde g_{\mu\nu} = A^2 g_{\mu\nu}\)),
+photon transport along them is conformally invariant so the conformal
+differential clock-transfer contrast acts as a reconstruction-space
+field, not a propagated delay, and generates the chronometric
 component of the Phantom-Mass signature only as an inference
-degeneracy. Genuine propagated differential delay is carried by
-scalar backreaction (absorbed by lens models as mass) and by the
-GW170817-bounded disformal deformation; coherent optical
+degeneracy. Genuine propagated differential delay and deflection arise under the
+canonical \(\sigma=1\) reciprocal temporal metric (\(\tilde\gamma_{ij} = A_{\rm loc}^{-2}\gamma_{ij}\), §6.9),
+where intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) refracts null rays
+directly via \(n(x) \simeq 1 - 2\Phi_{\rm dyn}(x)/c^2\) (\(M_{\rm lens}/M_{\rm dyn} \equiv 1\)),
+supplemented by scalar backreaction and any permitted disformal deformation; coherent optical
 convergence and shear arise through the same two channels.
 
 **Disformal Sector (\(B(\phi)\)):**
@@ -651,11 +660,7 @@ M_{\rm baryon}\) and
 Comparing them is then a *test* of Phantom Mass rather than its
 definition — the empirical question is
 \(M_{\rm ph}^{\rm dyn} \overset{?}{=} M_{\rm ph}^{\rm lens}\). For a single shared collisionless mass distribution, matched dynamical and lensing analyses should recover mutually consistent mass profiles within orbital-anisotropy, projection, baryonic-modelling, and external-convergence uncertainties.
-In TEP, on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) the Temporal Shear acts on matter trajectories while \(A^2(\phi)\) cancels from photon paths (\(M_{\rm ph}^{\rm lens,iso}\simeq 0\)), whereas under the canonical unstretched-space temporal metric (\(\tilde\gamma_{ij}=\gamma_{ij}\), §1.5 and §6.9) intermediate temporal depth refracts photons at half the dynamical scalar potential weight (\(\Phi_{\rm lens}=\Phi_N+\tfrac12 c^2\beta_A u_{\rm grav}\) vs \(\Phi_{\rm dyn}=\Phi_N+c^2\beta_A u_{\rm grav}\); Paper 0 Eq. 63, \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\)). In both realizations the single-halo prediction is
-\(M_{\rm ph}^{\rm dyn} > M_{\rm ph}^{\rm lens}\), with the difference largest
-where the shear is active — the isolated, low-acceleration systems where
-\(\mathcal{S}_\Sigma \to 1\) (approaching parity \(M_{\rm lens}^{\rm u.s.}\simeq M_{\rm dyn}\) on multi-component or group-embedded sightlines). This phantom-mass consistency test is the
-framework's decisive dark-sector check: agreement would bound the single-halo differential between dynamical shear and optical temporal refraction; a systematic positive difference at matched radii, persisting after anisotropy, projection, and mass-sheet systematics are marginalized, is a distinctive TEP signature not generically expected from a single shared collisionless mass distribution.
+In TEP, on the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)) the Temporal Shear acts on matter trajectories while \(A^2(\phi)\) cancels from photon paths (\(M_{\rm ph}^{\rm lens,iso}\simeq 0\)), and on the minimal lapse-only benchmark (\(\sigma=0\), \(\tilde\gamma_{ij}=\gamma_{ij}\)) intermediate temporal depth refracts photons at half the dynamical scalar potential weight (\(\Phi_{\rm lens}=\Phi_N+\tfrac12 c^2\beta_A u_{\rm grav}\) vs \(\Phi_{\rm dyn}=\Phi_N+c^2\beta_A u_{\rm grav}\); \(M_{\rm lens}^{\sigma=0}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), disfavoured by KiDS-1000 weak lensing at \(\Delta\chi^2=+82.1\)). Under the unified local covariant closure (\(\sigma=1\), Paper 0 Step 86; \(\tilde g_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu + A_{\rm loc}^{-2} A_{\rm sp}^2 \Pi_{\mu\nu}\)), local radial light-cone area reciprocity uniquely sets the spatial potential to \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\), yielding exact dynamical–lensing parity \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) (\(M_{\rm ph}^{\rm lens}=M_{\rm ph}^{\rm dyn}\)) and linear \(\gamma_{\rm PPN}=1\) across weak lensing, clusters, and strong lenses. Comparing \(M_{\rm ph}^{\rm dyn}\) against \(M_{\rm ph}^{\rm lens}\) directly discriminates between these three metric realizations—selecting the unified \(\sigma=1\) closure over both the isotropic-conformal limit and the KiDS-disfavoured \(\sigma=0\) benchmark—while remaining testable against baryon-only amplitude and environmental-screening morphology across isolated versus cluster-embedded galaxies.
 
 ### 2.6 Two Regimes of TEP-GL
 
@@ -699,21 +704,27 @@ normalization map as the corpus's B-sector bookkeeping (Paper 0,
 Appendix E).
 
 **Constraint basis:** GW170817 bounds the path-averaged
-monopole \(|c_{\gamma}-c_g|/c \lesssim 10^{-15}\); the conformal
-sector contributes exactly zero propagated inter-image delay by
-null-cone invariance (§3.1.3).
+monopole \(|c_{\gamma}-c_g|/c \lesssim 10^{-15}\); on the historical
+isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\))
+\(A^2(\phi)\) cancels from null rays (§3.1.3), whereas on the canonical
+\(\sigma=1\) reciprocal light-cone metric static scalar depth
+\(-2\beta_A u_{\rm grav}\) enters the effective-mass Fermat potential
+itself (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) while sharing the tensor
+null cone (\(c_{\rm GW}\equiv c_\gamma\)).
 
 **Delay scale:** \(\Delta\tilde{\tau} \sim
 10^{-3}\text{--}1\) s (milliseconds to seconds) on halo scales —
 \(\Delta\tau_B \lesssim 0.2\) s per \(2\) Mpc halo path at the
-bound — the only propagating inter-image delay the theory supplies.
+bound — the sole non-Fermat propagating inter-image residual beyond
+the effective-mass Fermat surface.
 
-**Primary observables:** Time-domain signatures in
-rapidly varying sources—lensed FRBs, GRBs.
+**Primary observables:** Time-domain residuals beyond
+the reconstructed Fermat surface in rapidly varying sources — lensed FRBs, GRBs.
 
-**Dark matter status:** TEP is a
-*precision systematic* in time-delay cosmography, not a
-wholesale DM replacement.
+**Dark matter status:** Within Regime I alone, disformal
+cone tilt acts as a *precision systematic* in time-delay
+cosmography rather than the static halo carrier (which is supplied in
+Regime II by canonical \(\sigma=1\) reciprocal light-cone refraction).
 
 **Falsification:** Null detection of achromatic timing
 residuals at < 0.1 ms on a \(2\) Mpc halo path bounds the
@@ -733,58 +744,58 @@ only differential disformal coupling; common-mode conformal temporal
 structure is not directly constrained by it, though it remains bounded
 by clock, PPN, and redshift channels (see Axiom 4).
 
-**Clock-transfer scale:** \(\Delta\tilde{\tau} \sim
-1\text{--}10\) years, driven by the conformal factor \(A(\phi)\)
-integrated over halo scales (Mpc). This is the
-*reconstruction-space* scale — the reconstruction-space
-clock-transfer map of §2.2 — not a propagated photon delay; the
-conformal contribution to any inter-image arrival-time residual is
-exactly zero, and the propagating differential channel remains the
-disformal carrier at the ms–s level.
+**Clock-transfer and static Fermat scale:** \(\Delta\tilde{\tau} \sim
+1\text{--}10\) years across Mpc halo baselines. On the isotropic-conformal
+benchmark (\(\sigma=-1\)) this is purely a *reconstruction-space*
+clock-transfer map (§2.2) with zero static Fermat delay; on the canonical
+\(\sigma=1\) reciprocal light-cone metric, intermediate temporal depth
+\(-2\beta_A u_{\rm grav}(\mathbf{x})\) directly generates the static
+effective-mass Fermat potential and convergence (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)),
+while non-Fermat residuals beyond that effective potential remain bounded
+at the disformal ms–s level.
 
-**Primary observables:** The reconstruction-space and
-time-domain content of the conformal sector — chronometric
-bookkeeping, endpoint clock-transfer maps, and the source-dependent
-temporal-composite response — together with the source-independent
-unstretched-space temporal refraction
-(\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\), with \(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\), rescaling the ADM spacetime lapse \(N_{\rm TEP}=A(\phi)N_{\rm GR}\) at fixed spatial 3-metric \(\gamma_{ij}\)) and the
-*dynamical–lensing mass difference* in matched spatial
-observables. While isotropic conformal rescaling
+**Primary observables:** The reconstruction-space,
+time-domain, and static-refraction content of the chronometric sector —
+chronometric bookkeeping, endpoint clock-transfer maps, the bounded
+source-dependent temporal-composite response, and the source-independent
+canonical \(\sigma=1\) reciprocal light-cone temporal refraction
+(\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\), with \(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\), rescaling the ADM spacetime lapse \(N_{\rm TEP}=A_{\rm loc}N_{\rm GR}\) with reciprocal spatial factor \(\tilde\gamma_{ij}=A_{\rm loc}^{-2}A_{\rm sp}^2\gamma_{ij}\)) enforcing exact dynamical–lensing parity (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) in matched spatial observables. While isotropic conformal rescaling
 \(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\) cancels out of null rays
 and leaves only the Planck-suppressed scalar stress tensor
-(\(\kappa_\phi\simeq6.5\times10^{-6}\); Paper 19, Step 64), the
-unstretched-space temporal metric retains intermediate clock rates
-\(A(\phi(x))\) along every photon path, reproducing the Bullet
-Cluster galaxy-peak convergence (Section 6.9, Step 02), the SN
-Refsdal Fermat delay (Paper 19, Step 64), and the Planck CMB
-lensing cosmic-web amplification (Paper 18, Step 21) from baryons
+(\(\kappa_\phi\simeq6.5\times10^{-6}\); Paper 19), the canonical
+\(\sigma=1\) reciprocal temporal metric retains intermediate temporal depth
+\(-2\beta_A u_{\rm grav}(\mathbf{x})\) along every photon path, reproducing the Bullet
+Cluster galaxy-peak convergence (§6.9), the KiDS-1000 weak-lensing flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\)), the SN
+Refsdal Fermat delay (Paper 19), and the Planck CMB
+lensing cosmic-web amplification (Paper 18) from baryons
 and the selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\).
 
 **Dark matter status:** Phantom Mass is the apparent
 mass component inferred when temporal structure is reconstructed
 under the Isochrony Axiom: for dynamics it reflects the Temporal
-Shear acceleration on slow matter; for static-source lensing across
-unstretched space it reflects the line-of-sight refractive index
-\(n(x)\simeq1-2\Phi_N(x)/c^2-\beta_A u_{\rm grav}(x)\) of intermediate
-temporal depth; and for temporally structured sources it includes
+Shear acceleration on slow matter; for static-source lensing on the
+canonical \(\sigma=1\) reciprocal geometry it reflects the identical
+line-of-sight refractive potential
+\(n(x)\simeq 1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2\)
+(\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)); and for temporally structured sources it includes
 the bounded projected image response (\(\lesssim10^{-7}\)).
 
-**Falsification:** The unstretched-space temporal
+**Falsification:** The canonical \(\sigma=1\) temporal
 refraction channel is tested directly against cluster convergence
 morphology (Bullet Cluster galaxy-peak alignment and absence of a
-negative moat, Step 02), strong-lensing Fermat delays (SN Refsdal,
-Paper 19 Step 64), and the CMB lensing spectrum (Paper 18 Step 21),
+negative moat, §6.9), weak-lensing dynamical-lensing parity (Mistele et al. 2024 KiDS-1000 over \(50\text{--}1000\,{\rm kpc}\), covariance-aware \(\chi^2/N=0.86\)), strong-lensing Fermat delays (SN Refsdal,
+Paper 19), and the CMB lensing spectrum (Paper 18),
 while source-variability correlations test the bounded
 temporal-composite contribution.
 
 This work demonstrates that
 Regime II operates as a time-domain and reconstruction-space
 framework alongside the source-independent optical refraction of the
-unstretched-space temporal metric (§6.9). Regime I is the conservative
+canonical \(\sigma = 1\) reciprocal temporal metric (§6.9). Regime I is the conservative
 baseline in which the spatial-gradient disformal deformation is evaluated at
-its GW170817-bounded normalization, while under the unstretched-space
-temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\)
-intermediate temporal depth \(-\beta_A u_{\rm grav}(x)\) along the photon path closes
+its GW170817-bounded normalization, while under the canonical $\sigma=1$ reciprocal
+temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\)
+intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) along the photon path closes
 the source-independent deflection across galaxy, cluster, and CMB lensing
 while preserving \(c_{\rm GW}=c_\gamma\) identically on the shared temporal-lapse cone.
 
@@ -926,7 +937,7 @@ The Phantom Mass mechanism is derived from the TEP matter-metric architecture (J
 \tilde{g}_{\mu\nu} = A^2(\phi)\,g_{\mu\nu} + B(\phi)\,\nabla_\mu\phi\,\nabla_\nu\phi
 \end{equation}
 
-where \(A(\phi)\) is the universal conformal coupling and \(B(\phi)\) is the disformal coupling. This isotropic conformal–disformal expression provides the historical benchmark (not a Newtonian-gauge metric with a conformal factor inserted only in the spatial sector), whereas the operative TEP realization adopts the preferred-foliation decomposition \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi\) along the cosmic temporal flow \(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\), as specified in Paper 0, Section 2.2 (§1.5, §6.9). Examining the isotropic benchmark first isolates why isotropic ruler-stretching cancels from null trajectories before evaluating the unstretched-space temporal refraction in §6.9.
+where \(A(\phi)\) is the universal conformal coupling and \(B(\phi)\) is the disformal coupling. This isotropic conformal–disformal expression provides the historical benchmark (not a Newtonian-gauge metric with a conformal factor inserted only in the spatial sector), whereas the operative TEP realization adopts the Causal Area Reciprocity decomposition \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]\) along the chronometric temporal flow \(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\), as specified in Paper 0, Section 2.2 (Step 86; §1.5, §6.9). Examining the isotropic benchmark first isolates why isotropic ruler-stretching cancels from null trajectories before evaluating the reciprocal temporal refraction in §6.9.
 
 #### 3.1.1 Conformal Invariance of Null Trajectories
 
@@ -946,13 +957,13 @@ This has three immediate consequences for gravitational lensing:
 
 #### 3.1.2 Separating Null and Timelike Observables
 
-The lensing deflection angle decomposes into two physically distinct channels:
+The lensing deflection angle decomposes into the geometric and material channels (with direct refractive deflection $\delta\theta_{A_{\rm loc}}^{(\sigma=1)}$ operating under canonical $\sigma = 1$ Causal Area Reciprocity, and vanishing on the historical $\sigma = -1$ benchmark):
 
 \begin{equation} \label{eq:gl_deflection_decomp}
-\delta\theta_{\rm lens} = \delta\theta_{g[\phi]} + \delta\theta_B
+\delta\theta_{\rm lens} = \delta\theta_{g[\phi]} + \delta\theta_B + \delta\theta_{A_{\rm loc}}^{(\sigma=1)}
 \end{equation}
 
-where \(\delta\theta_{g[\phi]}\) is the deflection from scalar backreaction on the geometric metric \(g_{\mu\nu}\) — the scalar field modifying the Einstein-frame curvature through the coupled Einstein–scalar equations — and \(\delta\theta_B\) is the deflection from the disformal term \(B(\phi)\nabla_\mu\phi\nabla_\nu\phi\), which tilts the matter null cone along the field gradient. On the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)), the conformal factor \(A(\phi)\) does not appear in \(\delta\theta_{\rm lens}\) at leading order because it cancels from the null condition, whereas under the canonical unstretched-space temporal metric (\(\tilde\gamma_{ij}=\gamma_{ij}\) at fixed cosmic epoch \(A_{\rm sp}=1\), §6.9), the local temporal lapse \(A_{\rm loc}(u_{\rm grav})\) supplies the direct refractive deflection \(\delta\theta_{A_{\rm loc}}\) via \(n(\mathbf x)\simeq 1 - 2\Phi_N/c^2 - \beta_A u_{\rm grav}(\mathbf x)\).
+where \(\delta\theta_{g[\phi]}\) is the deflection from scalar backreaction on the geometric metric \(g_{\mu\nu}\) — the scalar field modifying the Einstein-frame curvature through the coupled Einstein–scalar equations — and \(\delta\theta_B\) is the deflection from the disformal term \(B(\phi)\nabla_\mu\phi\nabla_\nu\phi\), which tilts the matter null cone along the field gradient. On the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)), the conformal factor \(A(\phi)\) does not appear in \(\delta\theta_{\rm lens}\) at leading order because it cancels from the null condition, whereas under the canonical $\sigma=1$ reciprocal temporal metric (\(\tilde\gamma_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) at fixed cosmic epoch \(A_{\rm sp}=1\), §6.9), local temporal depth \(A_{\rm loc}(u_{\rm grav})\) supplies the direct refractive deflection \(\delta\theta_{A_{\rm loc}}\) via \(n(\mathbf x)\simeq 1 - 2\Phi_N/c^2 - 2\beta_A u_{\rm grav}(\mathbf x) = 1 - 2\Phi_{\rm dyn}(\mathbf x)/c^2\).
 
 The worked backreaction example on the isotropic-conformal benchmark is the scalar-Gauss-Bonnet (sGB) coupling studied in Bahrain (Paper 28, Appendix L). In shift-symmetric sGB, the scalar field \(\phi \sim Q_s/r\) backreacts on the geometric metric at \(\mathcal{O}(\eta^2)\) (where \(\eta = 3\alpha_{\rm GB}/M^2\)), producing a genuine correction to the null-trajectory bending. Under isotropic conformal rescaling \(A = e^{-\phi}\) modifies clock rates at \(\mathcal{O}(\eta)\) — acting on timelike observables such as the ISCO — without contributing to the shadow at leading order because isotropic conformal transformations preserve null cones. Bahrain Appendix L explicitly isolates this sGB backreaction contribution and demonstrates the different coupling orders of the null and timelike observables on that benchmark: the shadow is sensitive to the geometric metric at \(\mathcal{O}(\eta^2)\) while the ISCO feels the conformal factor at \(\mathcal{O}(\eta)\).
 
@@ -972,7 +983,7 @@ The static clock-transfer contribution from the conformal sector modifies the re
 \Delta\tilde{\tau}_{\rm static} = \frac{1}{c} \int_\gamma \bigl(A(\phi) - 1\bigr)\,dl
 \end{equation}
 
-This is a clock-transfer discrepancy — a difference between the matter-frame time a timelike congruence accumulates along each path and the time an isochronous GR lens model infers — not a propagated photon delay under isotropic conformal rescaling (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)). On the isotropic-conformal benchmark its differential photon content vanishes identically: the null condition is conformally invariant (§3.1.1), and the underlying Temporal Shear is an exact one-form, \(\Sigma_\mu=\nabla_\mu\ln A\), whose open-path integral is endpoint-determined and cancels between any two rays joining the same source and observer; inserting the screening projection \(\mathcal{S}_\Sigma(\mathcal{E})\) inside a photon-path observable is a category error, since photons carry no clocks and do not respond to the shear sector. The dedicated strong-lensing pipeline evaluates the exact additional static isotropic-conformal residual at \(0.0\) d (Paper 19, step_56). On that isotropic benchmark the functional is retained as the chronometric reconstruction map — the field a universal-clock reconstruction would misassign to convergence, mass-sheet normalization, or delay calibration — and it contributes no term to the propagated Fermat surface, while the spatial-disformal multipath deformation is bounded by GW170817 to \(\lesssim 0.2\) s per \(2\) Mpc halo path. By contrast, under the canonical unified unstretched-space temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\); Paper 0 §2.2, Step 80, evaluated in §6.9 below), where the \((3+1)\) ADM lapse \(N_{\rm TEP}=A_{\rm loc}(u_{\rm grav})N_{\rm GR}\) rescales along the cosmic temporal flow while the spatial 3-metric \(\tilde\gamma_{ij}=\gamma_{ij}\) remains unstretched at fixed epoch, intermediate clock rates \(A_{\rm loc}(u_{\rm grav}(\mathbf x))\) do not cancel against spatial stretching and refract null rays directly via \(n(x)\simeq 1-2\Phi_N(x)/c^2-\beta_A u_{\rm grav}(x)\).
+This is a clock-transfer discrepancy — a difference between the matter-frame time a timelike congruence accumulates along each path and the time an isochronous GR lens model infers — not a propagated photon delay under isotropic conformal rescaling (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)). On the isotropic-conformal benchmark its differential photon content vanishes identically: the null condition is conformally invariant (§3.1.1), and the underlying Temporal Shear is an exact one-form, \(\Sigma_\mu=\nabla_\mu\ln A\), whose open-path integral is endpoint-determined and cancels between any two rays joining the same source and observer; inserting the screening projection \(\mathcal{S}_\Sigma(\mathcal{E})\) inside a photon-path observable is a category error, since photons carry no clocks and do not respond to the shear sector. The dedicated strong-lensing pipeline evaluates the exact additional static isotropic-conformal residual at \(0.0\) d (Paper 19, step_56). On that isotropic benchmark the functional is retained as the chronometric reconstruction map — the field a universal-clock reconstruction would misassign to convergence, mass-sheet normalization, or delay calibration — and it contributes no term to the propagated Fermat surface, while the spatial-disformal multipath deformation is bounded by GW170817 to \(\lesssim 0.2\) s per \(2\) Mpc halo path. By contrast, under the canonical $\sigma=1$ reciprocal temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}+B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\); Paper 0 §2.2, Step 86, evaluated in §6.9 below), where the \((3+1)\) ADM lapse \(N_{\rm TEP}=A_{\rm loc}(u_{\rm grav})N_{\rm GR}\) and reciprocal spatial 3-metric \(\tilde\gamma_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) at fixed epoch enforce \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\), intermediate clock rates \(A_{\rm loc}(u_{\rm grav}(\mathbf x))\) refract null rays directly via \(n(x)\simeq 1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2\).
 
 #### 3.1.4 The Amplification Matrix and Jacobian Decomposition
 
@@ -988,7 +999,7 @@ where \(\mathcal{R}_{ij}\) is the optical tidal matrix constructed from the Riem
 \mathcal{R}_{ij} = \mathcal{R}^{(\Psi)}_{ij} + \mathcal{R}^{(g[\phi])}_{ij} + \mathcal{R}^{(B)}_{ij}
 \end{equation}
 
-where \(\mathcal{R}^{(\Psi)}_{ij}\) is the standard GR contribution, \(\mathcal{R}^{(g[\phi])}_{ij}\) is the scalar-backreaction correction to the geometric metric, and \(\mathcal{R}^{(B)}_{ij}\) is the disformal correction. Under isotropic conformal rescaling, the conformal factor does not appear at leading order because it cancels from the null trajectory; under the canonical unstretched-space temporal metric (\(\tilde{\gamma}_{ij}=\gamma_{ij}\) at fixed cosmic epoch, §6.9), by contrast, the local temporal lapse \(A_{\rm loc}(u_{\rm grav})\) adds the direct refractive tidal term \(\mathcal{R}^{(A_{\rm loc})}_{ij} = \beta_A \partial_i\partial_j u_{\rm grav}\).
+where \(\mathcal{R}^{(\Psi)}_{ij}\) is the standard GR contribution, \(\mathcal{R}^{(g[\phi])}_{ij}\) is the scalar-backreaction correction to the geometric metric, and \(\mathcal{R}^{(B)}_{ij}\) is the disformal correction. Under isotropic conformal rescaling, the conformal factor does not appear at leading order because it cancels from the null trajectory; under the canonical $\sigma=1$ reciprocal temporal metric (\(\tilde{\gamma}_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) on static gravitational 3-space at fixed cosmic epoch, §6.9), by contrast, the local temporal potential \(u_{\rm grav}\) adds the direct refractive tidal term \(\mathcal{R}^{(A_{\rm loc})}_{ij} = 2\beta_A \partial_i\partial_j u_{\rm grav}\) matching the full dynamical potential \(\Phi_{\rm dyn}\).
 
 The magnification of an image is \(\mu = (\det\mathcal{A})^{-1}\). To first order in the TEP correction \(\delta\mathcal{A}_{ij}\), the fractional change in magnification is:
 
@@ -1020,7 +1031,7 @@ This is a phenomenological scalar truncation of the tensor response. Weak shear 
 
 - \(\kappa_{\rm lens}\): the lensing reconstruction response coefficient relating temporal-field structure to inferred convergence.
 
-These quantities are not numerically interchangeable without a solved environmental transfer function: on the isotropic-conformal benchmark the conformal entries act on clock calibration and reconstruction while the propagating delay field is the disformal multipath deformation bounded in Box 3.2, whereas under the canonical unstretched-space temporal metric (§6.9, Step 02; Paper 19, Step 64) the local temporal depth \(-\beta_A u_{\rm grav}(\mathbf{x})\) along the shared ADM lapse directly supplies the static optical Fermat potential and deflection.
+These quantities are not numerically interchangeable without a solved environmental transfer function: on the isotropic-conformal benchmark the conformal entries act on clock calibration and reconstruction while the propagating delay field is the disformal multipath deformation bounded in Box 3.2, whereas under the canonical $\sigma=1$ reciprocal temporal metric (§6.9, Step 02; Paper 19, Step 64) the local temporal depth \(-2\beta_A u_{\rm grav}(\mathbf{x})\) directly supplies the static optical Fermat potential and deflection at full dynamical weight.
 
 #### 3.1.5 Interpretation: Geometric vs. Temporal Contributions
 
@@ -1057,7 +1068,7 @@ The full amplification matrix in TEP is:
 \mathcal{A}_{ij} = \underbrace{\mathcal{A}^{\text{GR}}_{ij}}_{\text{Baryonic Lensing}} + \underbrace{\mathcal{A}^{(g[\phi],\text{static})}_{ij}}_{\text{"Dark Matter" (Coherent)}} + \underbrace{\mathcal{A}^{(\text{dyn})}_{ij}}_{\text{temporal composite (Stochastic)}}
 \end{equation}
 
-Standard analyses attribute the sum of the first two terms to total mass. TEP identifies the second term as the coherent optical component of the deflection ledger and evaluates both metric realizations from the action: under isotropic conformal rescaling (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\), where spatial stretching cancels \(A^2(\phi)\) out of null rays), Einstein-frame scalar stress-energy reaches \(\kappa_\phi\approx4\times10^{-5}\) on the unit-term control (\(\simeq 6.5\times 10^{-6}\) on the selected two-branch sector; Paper 19, Steps 61, 64) and the spatial-disformal term \(B(\partial\phi)^2\) is bounded \(\sim5\times\)–\(70\times\) below the cluster-lensing requirement (Step 63; §6.9), whereas under the canonical unified unstretched-space temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (§6.9, Step 02; Paper 19, Step 64; Paper 18, Step 21), intermediate temporal depth \(-\beta_A u_{\rm grav}(x)\) along the shared ADM lapse refracts photons via \(n(x)\simeq 1-2\Phi_N/c^2-\beta_A u_{\rm grav}(x)\) and reproduces the Bullet Cluster convergence, SN Refsdal Fermat delay, and Planck CMB lensing power from baryons alone. The third term supplies the source-dependent discriminating channel: shear variance correlated with source kinematics. The correlation's existence is not itself distinctive, since any emission-time map sources the same \(\mu_s\,\partial_j\Delta T\) structure — under particle dark matter and GR a moving source's effective source-plane position is \(\beta-\vec{\mu}_s\Delta T\), and the ordinary Fermat surface alone produces \(\gamma^{\rm std}=\mu_s\,\partial_\theta\Delta T_{\rm Fermat}\sim3\times10^{-8}\) for strong-lens geometries (\(\sim6\times10^{-10}\) at galaxy–galaxy scales; step_01). The discriminating observable is the residual over that computable baseline: on the spatial-disformal carrier it is bounded at \(\gamma^{\rm TC}_{\rm prop}\sim10^{-15}\) — seven orders below the standard baseline and tested directly by the timing residuals of §5.1 — while the reconstruction-space contribution is bound-set rather than measured by the scatter test of §3.4. On the isotropic-conformal benchmark \(A^2(\phi)g_{\mu\nu}\), \(A(\phi)\) acts on timelike observables and clock calibration but generates neither null-trajectory bending nor any inter-image arrival-time residual (exact zero in Paper 19, step_56), whereas on the unstretched-space temporal metric (§6.9) the lapse \(A_{\rm loc}(u_{\rm grav})\) directly refracts null trajectories across unstretched space.
+Standard analyses attribute the sum of the first two terms to total mass. TEP identifies the second term as the coherent optical component of the deflection ledger and evaluates both metric realizations from the action: under isotropic conformal rescaling (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\), where spatial stretching cancels \(A^2(\phi)\) out of null rays), Einstein-frame scalar stress-energy reaches \(\kappa_\phi\approx4\times10^{-5}\) on the unit-term control (\(\simeq 6.5\times 10^{-6}\) on the selected two-branch sector; Paper 19, Steps 61, 64) and the spatial-disformal term \(B(\partial\phi)^2\) is bounded \(\sim5\times\)–\(70\times\) below the cluster-lensing requirement (Step 63; §6.9), whereas under the canonical $\sigma=1$ reciprocal temporal metric \(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (§6.9, Step 02; Paper 19, Step 64; Paper 18, Step 21), intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) refracts photons via \(n(x)\simeq 1-2\Phi_N/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2\) and reproduces the Bullet Cluster convergence, SN Refsdal Fermat delay, and Planck CMB lensing power from baryons alone. The third term supplies the source-dependent discriminating channel: shear variance correlated with source kinematics. The correlation's existence is not itself distinctive, since any emission-time map sources the same \(\mu_s\,\partial_j\Delta T\) structure — under particle dark matter and GR a moving source's effective source-plane position is \(\beta-\vec{\mu}_s\Delta T\), and the ordinary Fermat surface alone produces \(\gamma^{\rm std}=\mu_s\,\partial_\theta\Delta T_{\rm Fermat}\sim3\times10^{-8}\) for strong-lens geometries (\(\sim6\times10^{-10}\) at galaxy–galaxy scales; step_01). The discriminating observable is the residual over that computable baseline: on the spatial-disformal carrier it is bounded at \(\gamma^{\rm TC}_{\rm prop}\sim10^{-15}\) — seven orders below the standard baseline and tested directly by the timing residuals of §5.1 — while the reconstruction-space contribution is bound-set rather than measured by the scatter test of §3.4. On the isotropic-conformal benchmark \(A^2(\phi)g_{\mu\nu}\), \(A(\phi)\) acts on timelike observables and clock calibration but generates neither null-trajectory bending nor any inter-image arrival-time residual (exact zero in Paper 19, step_56), whereas on the unstretched-space temporal metric (§6.9) the lapse \(A_{\rm loc}(u_{\rm grav})\) directly refracts null trajectories across unstretched space.
 
 **Principle:**
 
@@ -1079,9 +1090,9 @@ For a coupling strength \(\epsilon \approx 10^{-6}\) and a characteristic scale 
 \Delta \tilde{\tau}_{\rm env} \sim \frac{\epsilon}{2} \frac{L_{halo}}{c} \approx \frac{10^{-6}}{2} \cdot (6.5 \times 10^6 \text{ light-years}) \approx 3.2 \text{ years}
 \end{equation}
 
-- **Carrier status:** This ~3 year figure is the reconstruction-space scale — the reconstruction-space clock-transfer field of §2.2 and §3.1.3 — not a propagated photon delay under isotropic conformal rescaling (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)). On the isotropic-conformal benchmark the exact additional static-conformal inter-image residual on the same paths is \(0.0\) d (Paper 19, step_56), the propagating differential residual is carried by the disformal multipath deformation at \(\lesssim 0.2\) s per \(2\) Mpc, and scalar backreaction enters the delay surface only as ordinary \(g\)-sector Fermat structure; by contrast, under the canonical unstretched-space temporal metric (\(\tilde{\gamma}_{ij}=\gamma_{ij}\), §6.9; Paper 19, Step 64), intermediate temporal depth \(-\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch sector \(P_{,X}=k\sqrt\xi+2\xi\) supplies the multi-hundred-day static Fermat delay directly (\(+330.9\text{ d}\) sheet and \(+221.6\text{--}443.2\text{ d}\) 3-D NFW ray on SN Refsdal from \(f_b=0.16\) baryons alone). The ~3 year chronometric-envelope figure bounds the post-model residual an isochronous reconstruction could misassign, corresponding to the residual class measured by Paper 19 (\(\lesssim\) tens of days).
+- **Carrier status:** This ~3 year figure is the reconstruction-space scale — the reconstruction-space clock-transfer field of §2.2 and §3.1.3 — not a propagated photon delay under isotropic conformal rescaling (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)). On the isotropic-conformal benchmark the exact additional static-conformal inter-image residual on the same paths is \(0.0\) d (Paper 19, step_56), the propagating differential residual is carried by the disformal multipath deformation at \(\lesssim 0.2\) s per \(2\) Mpc, and scalar backreaction enters the delay surface only as ordinary \(g\)-sector Fermat structure; by contrast, under the canonical $\sigma=1$ reciprocal temporal metric (\(\tilde{\gamma}_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) on static gravitational 3-space, §6.9; Paper 19, Step 64), intermediate temporal depth \(-2\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch sector \(P_{,X}=k\sqrt\xi+2\xi\) yields the scalar potential contribution at the supplied Refsdal image positions (\(+443.2\) d on the \(\sigma=1\) ray normalization and \(+330.9\) d on the sheet normalization, vs \(+221.6\) d on the \(\sigma=0\) lapse-only diagnostic). The ~3 year chronometric-envelope figure bounds the post-model residual an isochronous reconstruction could misassign, corresponding to the residual class measured by Paper 19 (\(\lesssim\) tens of days).
 
-- **Clock-transfer reconstruction:** The static gradient \(\nabla(\Delta \tilde{\tau}_{\rm env})\) defines the unmodeled clock-transfer field along existing lens paths. When a GR lens model is required to reproduce a path-dependent timing map while assuming isochrony, such a residual would be absorbed into inferred convergence, mass-sheet normalization, or distance calibration — the reconstruction-space "Phantom Mass" signature. Under isotropic conformal rescaling (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)) it does not refract null geodesics onto new trajectories and does not shift propagated arrival times because isotropic conformal rescaling preserves null cones; under the canonical unstretched-space temporal metric (§6.9, Step 02), however, intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) does not cancel against spatial stretching and supplies direct optical convergence and Fermat delay alongside the scalar-backreaction and disformal channels of §3.1.4.
+- **Clock-transfer reconstruction:** The static gradient \(\nabla(\Delta \tilde{\tau}_{\rm env})\) defines the unmodeled clock-transfer field along existing lens paths. When a GR lens model is required to reproduce a path-dependent timing map while assuming isochrony, such a residual would be absorbed into inferred convergence, mass-sheet normalization, or distance calibration — the reconstruction-space "Phantom Mass" signature. Under isotropic conformal rescaling (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)) it does not refract null geodesics onto new trajectories and does not shift propagated arrival times because isotropic conformal rescaling preserves null cones; under the canonical \(\sigma = 1\) reciprocal temporal metric (§6.9, Step 02), however, intermediate temporal depth \(A_{\rm loc}(u_{\rm grav})\) does not cancel against spatial stretching and supplies direct optical convergence and Fermat delay alongside the scalar-backreaction and disformal channels of §3.1.4.
 
 - **Source-motion term (stochastic):** The term \(\vec{\mu}_s \cdot \nabla(\Delta T_{\rm eff})\) couples source proper motion to whichever emission-time map propagates. On the propagating carrier it is the millisecond-to-second disformal contribution, which dominates the differential delay budget for fast transients (the lensed-FRB channel of §5.1); for slowly evolving galaxy sources its observable content is the shear-variance residual above the standard-map baseline, bounded per Box 3.2.
 
@@ -1123,9 +1134,9 @@ To estimate the magnitude of the *stochastic* shear contribution (the dynamic te
 \gamma_{stoch}^{\rm env} \approx (2 \times 10^{-7} \, \text{arcsec/yr}) \times (3 \, \text{yr/arcsec}) \approx 6 \times 10^{-7}
 \end{equation}
 
-This stochastic contribution (\(\gamma_{stoch} \sim 10^{-6}\) at the reconstruction-space scale) is small compared to typical weak lensing shear (\(\gamma \sim 0.01\text{--}0.1\)), confirming that the dynamic term is a perturbation (excess scatter), not the dominant signal. The coherent "Dark Matter" halo signature is the combined static temporal-field contribution as registered by the lens model: under the isotropic-conformal benchmark its physical optical-tidal component is carried by scalar backreaction on \(g_{\mu\nu}\) and any bounded disformal term while the conformal sector modifies the associated clock-transfer and inference mapping (the clock-transfer reconstruction), whereas under the canonical unstretched-space temporal metric (§6.9, Step 02) the local temporal lapse \(A_{\rm loc}(u_{\rm grav})\) directly refracts null rays across the unstretched spatial manifold via \(n(\mathbf x)\simeq 1 - 2\Phi_N/c^2 - \beta_A u_{\rm grav}(\mathbf x)\). In neither case does the static halo convergence arise from source motion.
+This stochastic contribution (\(\gamma_{stoch} \sim 10^{-6}\) at the reconstruction-space scale) is small compared to typical weak lensing shear (\(\gamma \sim 0.01\text{--}0.1\)), confirming that the dynamic term is a perturbation (excess scatter), not the dominant signal. The coherent "Dark Matter" halo signature is the combined static temporal-field contribution as registered by the lens model: under the isotropic-conformal benchmark its physical optical-tidal component is carried by scalar backreaction on \(g_{\mu\nu}\) and any bounded disformal term while the conformal sector modifies the associated clock-transfer and inference mapping (the clock-transfer reconstruction), whereas under the canonical $\sigma=1$ reciprocal temporal metric (§6.9, Step 02) local temporal depth \(A_{\rm loc}(u_{\rm grav})\) directly refracts null rays via \(n(\mathbf x)\simeq 1 - 2\Phi_N/c^2 - 2\beta_A u_{\rm grav}(\mathbf x) = 1 - 2\Phi_{\rm dyn}(\mathbf x)/c^2\). In neither case does the static halo convergence arise from source motion.
 
-**Two scales, two roles.** The two delay scales of Box 3.3 sit on different carriers, and the applications of Section 5 must be read against the correct one. On the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)), the conformal clock-transfer map contributes zero differential inter-image delay: isotropic conformal rescaling preserves null cones (§3.1.1), so \(A(\phi)\) drops out of the photon transport equation and the open-path integral is endpoint-determined (Paper 19 verifies the vanishing static-conformal residual explicitly), whereas under the canonical unstretched-space temporal metric (\(\tilde\gamma_{ij}=\gamma_{ij}\) at fixed cosmic epoch, §6.9), intermediate temporal depth \(-\beta_A u_{\rm grav}(x)\) supplies the static Fermat delay directly (Paper 19, Step 64). For the spatial-disformal multipath deformation \(B(\phi)\nabla_\mu\phi\nabla_\nu\phi\), the cone-tilt carrier is bounded by GW170817 to \(\lesssim 10^{-15}\) fractional — \(\Delta T \lesssim 0.2\) s over the \(2\) Mpc halo path, the conservative-baseline scale. On that spatial-disformal carrier the same product gives \(\gamma^{\rm TC}_{\rm prop} \sim \mu_s\,\partial_\theta\Delta T \sim (2\times10^{-7}\,{\rm arcsec/yr})(6.5\times10^{-9}\,{\rm yr/arcsec}) \sim 10^{-15}\). The \(6\times10^{-7}\) figure is the *reconstruction-space* envelope value: it quantifies the field a lens model would absorb when the clock-transfer map or unstretched-space Fermat surface is differentiated across a moving source, and it bounds the shear-variance applications of §5. The photon-propagating channel is tested directly and most sharply by the arrival-time residual itself (§5.1).
+**Two scales, two roles.** The two delay scales of Box 3.3 sit on different carriers, and the applications of Section 5 must be read against the correct one. On the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\)), the conformal clock-transfer map contributes zero differential inter-image delay: isotropic conformal rescaling preserves null cones (§3.1.1), so \(A(\phi)\) drops out of the photon transport equation and the open-path integral is endpoint-determined (Paper 19 verifies the vanishing static-conformal residual explicitly), whereas under the canonical $\sigma=1$ reciprocal temporal metric (\(\tilde\gamma_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) at fixed cosmic epoch, §6.9), intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) supplies the static Fermat delay directly (Paper 19, Step 64). For the spatial-disformal multipath deformation \(B(\phi)\nabla_\mu\phi\nabla_\nu\phi\), the cone-tilt carrier is bounded by GW170817 to \(\lesssim 10^{-15}\) fractional — \(\Delta T \lesssim 0.2\) s over the \(2\) Mpc halo path, the conservative-baseline scale. On that spatial-disformal carrier the same product gives \(\gamma^{\rm TC}_{\rm prop} \sim \mu_s\,\partial_\theta\Delta T \sim (2\times10^{-7}\,{\rm arcsec/yr})(6.5\times10^{-9}\,{\rm yr/arcsec}) \sim 10^{-15}\). The \(6\times10^{-7}\) figure is the *reconstruction-space* envelope value: it quantifies the field a lens model would absorb when the clock-transfer map or canonical \(\sigma = 1\) reciprocal Fermat surface is differentiated across a moving source, and it bounds the shear-variance applications of §5. The photon-propagating channel is tested directly and most sharply by the arrival-time residual itself (§5.1).
 
 ### 3.2 Connection to Lens-Model Degeneracies
 
@@ -1190,23 +1201,6 @@ gravity \(c_g\) and the speed of light \(c_{\gamma}\) to (e.g., Baker et al.
 2017; Creminelli & Vernizzi 2017; Ezquiaga & Zumalacárregui 2017; Sakstein &
 Jain 2017):
 
-Screening in TEP is represented at the theory level by the environmental operator
-$S_\Sigma(\mathcal{E})$.
-Quantities such as
-$\rho_T$,
-$R_T(M)$,
-$S_\oplus(r)$,
-compactness $\Phi/c^2$,
-local stellar density,
-geometric coherence length,
-and channel-specific response coefficients
-are domain-specific projections of $\mathcal{E}$,
-not independent screening mechanisms
-and not interchangeable universal thresholds.
-Each is an observational transfer model
-that parameterizes the same underlying operator
-in a regime-appropriate form.
-
 \begin{equation} \label{eq:gl_gw_speed}
 \frac{|c_{\gamma}-c_g|}{c} \lesssim 10^{-15}
 \end{equation}
@@ -1237,90 +1231,79 @@ through "time-warped regions" of space is experienced by both messengers. If
 the universe is "slower" in a specific region due to a scalar potential, it
 is slower for both the gravitational wave and the photon.
 
-**Implication for Conformal Coupling (\(A(\phi)\)):**
+**Implication for Chronometric Scalar Coupling (\(A_{\rm loc}(u_{\rm grav})\)):**
 
-As established in Section 2, a purely conformal transformation preserves
-null cones.
-GW170817 imposes no direct constraint on the magnitude of conformal
-coupling.
-The measurement confirms only that light and gravity share the same causal
-structure along a single path; it does not constrain the *rate* at
-which they traverse that path relative to other paths in the universe. The
-constraint applies only to the *difference* in null cone structures,
-not the absolute rate of time flow. The symmetry of this exemption must be
-stated with equal precision: the same null-cone invariance that frees the
-conformal amplitude from the differential bound also confines its
-propagation content to the common-mode endpoint calibration — the conformal
-sector contributes exactly zero propagated differential delay between any
-two rays (Section 3.1.3; the static-conformal residual vanishes identically,
-Paper 19 step_56). The exemption and the inertness are one theorem.
+GW170817 is strictly a differential species measurement along a single shared
+trajectory. On the historical isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), \(\sigma=-1\)),
+\(A^2(\phi)\) cancels out of \(d\tilde{s}^2=0\), preserving null cones while contributing
+zero static Fermat deflection (§3.1.3; Paper 19). On the canonical \(\sigma=1\)
+reciprocal light-cone metric (\(\tilde{g}_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu+A_{\rm loc}^{-2}A_{\rm sp}^2\Pi_{\mu\nu}\))
+paired with the shared transverse-traceless tensor weight \(F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}\) (Paper 0),
+electromagnetic waves and gravitational waves traverse the exact same null cone
+(\(c_{\rm GW}\equiv c_\gamma\) identically at every point, \(\Delta t_{\gamma\text{--}\mathrm{GW}}\equiv 0\)),
+while intermediate scalar depth \(-2\beta_A u_{\rm grav}(\mathbf{x})\) supplies the full
+\(2\times\) static Fermat potential and halo convergence (\(n(\mathbf{x})\simeq 1-2\Phi_N(\mathbf{x})/c^2-2\beta_A u_{\rm grav}(\mathbf{x})=1-2\Phi_{\rm dyn}(\mathbf{x})/c^2\), \(M_{\rm lens}/M_{\rm dyn}\equiv 1\)).
+*GW170817 therefore imposes no constraint on the static \(\sigma=1\) chronometric halo potential.*
+The measurement confirms that light and gravity share the same causal null cone
+along a common path; it constrains only the *difference* in null-cone tilts
+governed by the disformal sector \(B_{\rm eff}(\phi,X)\), not the shared chronometric
+Fermat potential accumulated across distinct paths.
 
 ### 4.3 The Operational Reality: Decoupling the Sectors
 
-To resolve the conflict between the GW170817 constraint and dark matter
-phenomenology, the two metric sectors must be explicitly distinguished. A
-frequent objection concerns the Shapiro delay: if TEP posits significant
-scalar potentials to mimic dark matter, should these not introduce
-measurable differential delays? The conformal sector can modify the
-matter-frame clock-transfer calibration associated with a Shapiro-delay
-measurement, while the geometric null-path delay is carried by the
-gravitational metric and any backreacted strong-field solution. Same-path
-EM–GW comparisons cancel common-mode conformal clock effects.
+To resolve the apparent tension between the GW170817 speed bound and dark-matter-free
+lensing phenomenology, the shared chronometric light cone and the differential disformal
+cone tilt must be distinguished explicitly. A frequent objection concerns the Shapiro
+delay: if TEP generates large effective halo potentials to replace particulate dark matter,
+should these not introduce huge photon–graviton arrival-time splits as in single-metric
+baryonic MOND emulators (Boran et al. 2018)? Because the canonical \(\sigma=1\) matter
+metric and the \(F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}\) tensor sector share the identical
+principal wave operator \(\Box_{\rm TEP}\), photons and gravitons experience the exact
+same baryonic-plus-scalar Shapiro delay along any shared line of sight.
 
-Since Axiom 1 establishes that photons and gravitational waves traverse the
-same null geodesics defined by the geometric metric, they experience an
-identical Shapiro delay as they propagate through the gravitational
-potential. Consequently, a differential arrival-time measurement like
-GW170817 cancels this common-mode geometric delay entirely. The conformal
-clock-transfer contribution is also common-mode for same-path EM–GW
-propagation and cancels in the differential measurement, so the magnitude of
-the conformal potential is not directly constrained by such differential
-propagation tests. It remains indirectly constrained by PPN,
-equivalence-principle, source-screening, gravitational-redshift, and
-clock-comparison tests — and, more bindingly for this paper's mechanism, by
-the null-cone invariance itself: the conformal clock-transfer map is a
-reconstruction-space field (what a lens model would absorb into convergence,
-mass-sheet normalization, or delay calibration), not a propagating delay.
-The physically propagating differential residual is the disformal multipath
-deformation of Section 3.1.4, bounded by this same measurement to
-\(\lesssim 0.2\) s per \(2\) Mpc halo path.
+Consequently, a same-path differential arrival-time measurement such as GW170817 cancels
+both the Newtonian Shapiro delay and the \(\sigma=1\) chronometric scalar delay identically.
+The scalar potential \(u_{\rm grav}\) is bounded instead by Solar-System PPN tracking
+(satisfied via two-branch kinetic screening \(y_{\rm tb}\sim(r/r_*)^{4/3}\ll 10^{-5}\)),
+equivalence-principle tests, gravitational-redshift links, and direct weak, strong, and
+CMB lensing reconstructions (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)). Relative to the
+effective-mass Fermat potential \(\Phi_{\rm lens}\equiv\Phi_{\rm dyn}\), any additional
+*non-Fermat* inter-image timing residual between distinct rays is carried by the
+kinetically dressed disformal multipath deformation of Section 3.1.4, bounded by GW170817
+and Cassini tracking to \(\lesssim 0.2\) s per \(2\) Mpc halo path.
 
 **Principle:**
 
-**Assumption (Sector Decoupling):** The \(10^{-15}\) bound
-on the Disformal sector (the "speed of light" vs "speed of gravity") is
-accepted. The TEP-GL phenomenology relies on Conformal sector gradients
-(the "rate of time"), which this bound does not directly constrain —
-and which, by the same null-cone invariance, carry no propagated
-differential content at all: their observable role is the
-endpoint/common-mode calibration and reconstruction-space clock-transfer
-map, bounded by clock-transfer, PPN, redshift, and lensing constraints
-after environmental screening is applied, with the propagated sector
-carried separately by the GW170817-bounded disformal channel.
+**Assumption (Sector Decoupling):** The \(10^{-15}\) multi-messenger bound
+constrains only differential disformal cone tilting (\(c_\gamma\) vs. \(c_{\rm GW}\)).
+Static dark-matter-free lensing in TEP relies on the shared canonical \(\sigma=1\)
+reciprocal light-cone potential (\(\Phi_{\rm lens}\equiv\Phi_{\rm dyn}\), \(c_{\rm GW}\equiv c_\gamma\)),
+which cancels identically in same-path photon–graviton arrival times and is governed by
+the zero-parameter two-branch scalar action after kinetic screening, while non-Fermat
+multipath timing residuals beyond the effective Fermat surface are carried separately by
+the bounded disformal channel.
 
-This decoupling makes the TEP framework robust against propagation speed
-constraints. Consistent with the general disformal relation (Bekenstein
-1993), note that the speed of gravitational waves ($c_g$)
-constrains the causal structure (the light cone) governed by the disformal
-term \(B(\phi)\), while the chronometric component of Phantom Mass arises
-from the conformal factor \(A(\phi)\) (the clock rate); coherent optical
-lensing additionally involves scalar backreaction and any permitted
-disformal response. As long as \(c_g =
-c_\gamma\), the rate at which time accumulates along that path is not
-determined by EM–GW arrival-time differences. GW170817 strictly constrains
-cone tilting, but is insensitive to the common-mode conformal time dilation
-that mimics mass.
+This shared-cone architecture makes the TEP framework completely immune to same-path
+propagation-speed exclusions while delivering full static halo convergence from baryons
+alone. Consistent with generalized disformal geometry (Bekenstein 1993), same-path
+photon–graviton timing constrains differential null-cone tilting governed by
+\(B_{\rm eff}(\phi,X)\), whereas Phantom Mass in both dynamics and static lensing arises
+from the shared \(\sigma=1\) chronometric scalar depth \(u_{\rm grav}(\mathbf{x})\) on
+\(P_{,X}=k\sqrt\xi+2\xi\). Because \(c_{\rm GW}\equiv c_\gamma\) holds everywhere at
+\(B_{\rm eff}\to 0\), GW170817 strictly bounds cone tilting while leaving the shared
+chronometric Fermat potential untouched.
 
 **Summary of Constraints:**
 
 **Conformal Sector:** Not directly constrained by the
 GW170817 differential-propagation bound; independently constrained by
 clock, redshift, PPN, equivalence-principle, source-screening and
-lensing channels — and, as the binding constraint on the propagation
-side, identically zero in propagated differential delay by null-cone
-invariance (Section 3.1.3). Its observable content is the
-endpoint/common-mode calibration and the reconstruction-space
-clock-transfer map.
+lensing channels. On the historical isotropic-conformal (\(\sigma = -1\)) benchmark,
+its propagated differential delay is identically zero by null-cone invariance
+(Section 3.1.3), acting as an endpoint/reconstruction-space clock-transfer map;
+under the canonical \(\sigma = 1\) reciprocal temporal metric (§6.9), intermediate temporal depth
+refracts null rays at the full dynamical weight (\(M_{\rm lens}/M_{\rm dyn} \equiv 1\))
+while identically preserving common-path propagation (\(c_{\rm GW} \equiv c_\gamma\)).
 
 **Disformal Mean (Monopole):** Tightly constrained by
 GW170817 (\(\lesssim 10^{-15}\)).
@@ -1341,6 +1324,23 @@ here — with the propagating discriminator assigned, as in Section 5, to the
 disformal multipath channel that GW170817 does bound.
 
 ### 4.4 Environmental Screening and Solar System Constraints
+
+Screening in TEP is represented at the theory level by the environmental operator
+$S_\Sigma(\mathcal{E})$.
+Quantities such as
+$\rho_T$,
+$R_T(M)$,
+$S_\oplus(r)$,
+compactness $\Phi/c^2$,
+local stellar density,
+geometric coherence length,
+and channel-specific response coefficients
+are domain-specific projections of $\mathcal{E}$,
+not independent screening mechanisms
+and not interchangeable universal thresholds.
+Each is an observational transfer model
+that parameterizes the same underlying operator
+in a regime-appropriate form.
 
 A critical quantitative challenge to the TEP framework is the magnitude of
 the clock-transfer contrast required to affect cluster lensing
@@ -1428,7 +1428,7 @@ The transition from a geometric to a dynamical-time framework shifts the observa
 
 **Prediction:** Strongly lensed fast transients (FRBs, GRBs) will exhibit achromatic *differential* arrival-time residuals between images that cannot be explained by geometric time delays (Refsdal 1964) or plasma dispersion.
 
-In standard GR, the time delay \(\Delta t_{geom}\) between images is fixed by the mass distribution. In TEP, there is an additional propagated arrival-time residual \(\Delta \tilde{\tau}\), carried by the disformal multipath deformation — bounded by GW170817 to \(\lesssim 0.2\) s per \(2\) Mpc halo path — since the conformal sector contributes exactly zero propagated inter-image delay (§3.1.3; Paper 19, step_56). Because \(\phi\) fields in halos may have substructure (or "weather"), this residual varies across the image plane. For a millisecond-duration FRB (e.g., Muñoz et al. 2016), even a tiny gradient in \(\Delta \tilde{\tau}\) will manifest as a timing anomaly in the *relative* arrival times of the images. Unlike plasma dispersion (which scales as \(\nu^{-2}\)), this differential delay is *achromatic* (frequency-independent). The residual is expected to depend on integrated path depth and intervening temporal-field structure, and may therefore correlate with observed redshift; in TEP, redshift here is an observational clock-distance label, not a measure of physical spatial expansion. The anomaly appears as an "Excess Delay vs Redshift" rather than a frequency-dependent sweep. This distinguishes it from "excess Dispersion Measure" (DM), allowing TEP effects to be isolated from plasma effects via multi-frequency observation.
+In standard GR, the time delay \(\Delta t_{geom}\) between images is fixed by the effective mass distribution. Under TEP's canonical \(\sigma=1\) reciprocal light-cone metric, the static scalar potential \(-2\beta_A u_{\rm grav}(\mathbf{x})\) generates the effective-mass Fermat surface itself (\(\Phi_{\rm lens}\equiv\Phi_{\rm dyn}\), \(M_{\rm lens}/M_{\rm dyn}\equiv 1\), which a static lens reconstruction absorbs into the inferred halo convergence), while any additional *non-Fermat* propagated arrival-time residual \(\Delta \tilde{\tau}\) beyond that effective Fermat surface is carried by the disformal multipath deformation — bounded by GW170817 to \(\lesssim 0.2\) s per \(2\) Mpc halo path (whereas on the historical isotropic-conformal benchmark \(\sigma=-1\), the conformal sector contributed zero propagated inter-image delay altogether; §3.1.3, Paper 19). Because \(\phi\) fields in halos may have substructure (or "weather"), this non-Fermat residual varies across the image plane. For a millisecond-duration FRB (e.g., Muñoz et al. 2016), even a tiny gradient in \(\Delta \tilde{\tau}\) will manifest as a timing anomaly in the *relative* arrival times of the images. Unlike plasma dispersion (which scales as \(\nu^{-2}\)), this differential delay is *achromatic* (frequency-independent). The residual is expected to depend on integrated path depth and intervening temporal-field structure, and may therefore correlate with observed redshift; in TEP, redshift here is an observational clock-distance label, not a measure of physical spatial expansion. The anomaly appears as an "Excess Delay vs Redshift" rather than a frequency-dependent sweep. This distinguishes it from "excess Dispersion Measure" (DM), allowing TEP effects to be isolated from plasma effects via multi-frequency observation.
 
 **Target Candidates:** Recent literature has identified specific anomalies suitable for this test. The repeating source *FRB 20190520B* exhibits a "Dispersion Measure Excess" (\(\sim 900\) pc cm\(^{-3}\)) relative to its redshift (Koch Ocker et al. 2022), currently attributed to extreme host density. TEP predicts this excess may partially conceal an achromatic temporal delay. Additionally, *FRB 20190308C* (Chang et al. 2024) has been identified as a lensed candidate in the CHIME catalog; any discrepancy between its mass-model time delay and observed delay would constitute direct evidence of the non-geometric temporal shear \(\Delta \tilde{\tau}\).
 
@@ -1454,11 +1454,11 @@ where \(\Delta t_{ij}^{\rm GR}\) must be frozen from an independent lens model b
 
 **Prediction:** The *dispersion* (scatter) of weak-lensing shear measurements should correlate with the variability/kinematics of the background source population.
 
-Whereas on the isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)) scalar backreaction and spatial-disformal configurations fall short of a CDM-free coherent halo-lensing amplitude, under the canonical unstretched-space temporal metric (\(\tilde{\gamma}_{ij}=\gamma_{ij}\), §6.9 Step 02; Paper 18 Step 21; Paper 19 Step 64) intermediate temporal depth \(-\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch action supplies the coherent static convergence and Fermat potential directly from baryons alone. The source-evolution response is a distinct, bounded reconstruction component. The secondary "stochastic shear" term depends on source proper motion \(\vec{\mu}_s\). Because \(\vec{\mu}_s\) is randomly oriented, this term adds a random vector to the shear signal. TEP predicts that if one constructs a shear map using highly variable or fast-moving sources, the shear RMS will be systematically higher than for static sources, even if the mean profile (the halo) is identical — an excess over the standard-map baseline, which already predicts the same ordering. The predicted excess is bounded by the Box 3.2 ledger values (\(\gamma^{\rm TC} \lesssim 6\times10^{-7}\) at the reconstruction-space scale, \(\sim10^{-15}\) on the propagating carrier), so the test operates as a precision bound on the envelope amplitude at whatever scatter precision is achieved (Box 5.1). Because the ordinary Fermat surface generates the same correlation at \(\gamma^{\rm std}\sim3\times10^{-8}\) for strong-lens geometries (\(\sim6\times10^{-10}\) galaxy–galaxy; step_01), the discriminating content is the dispersion residual over that standard-map baseline, not the correlation's existence.
+Whereas on the isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)) scalar backreaction and spatial-disformal configurations fall short of a CDM-free coherent halo-lensing amplitude, under the canonical \(\sigma=1\) reciprocal temporal metric (\(\tilde{\gamma}_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})A_{\rm sp}^2(u_{\rm drift})\gamma_{ij}\) on static gravitational 3-space, §6.9; Paper 18; Paper 19) intermediate temporal depth \(-2\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch action supplies the coherent static convergence and Fermat potential directly from baryons alone (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)). The source-evolution response is a distinct, bounded reconstruction component. The secondary "stochastic shear" term depends on source proper motion \(\vec{\mu}_s\). Because \(\vec{\mu}_s\) is randomly oriented, this term adds a random vector to the shear signal. TEP predicts that if one constructs a shear map using highly variable or fast-moving sources, the shear RMS will be systematically higher than for static sources, even if the mean profile (the halo) is identical — an excess over the standard-map baseline, which already predicts the same ordering. The predicted excess is bounded by the Box 3.2 ledger values (\(\gamma^{\rm TC} \lesssim 6\times10^{-7}\) at the reconstruction-space scale, \(\sim10^{-15}\) on the propagating carrier), so the test operates as a precision bound on the envelope amplitude at whatever scatter precision is achieved (Box 5.3). Because the ordinary Fermat surface generates the same correlation at \(\gamma^{\rm std}\sim3\times10^{-8}\) for strong-lens geometries (\(\sim6\times10^{-10}\) galaxy–galaxy; §3.2), the discriminating content is the dispersion residual over that standard-map baseline, not the correlation's existence.
 
 **Principle:**
 
-#### Box 5.2: The Einstein Cross Test (Existing Data)
+#### Box 5.1: The Einstein Cross Test (Existing Data)
 
 The Einstein Cross (Q2237+0305) provides a unique opportunity to test TEP with *existing* archival data. This quadruply-imaged quasar has:
 
@@ -1488,7 +1488,7 @@ While the CMB is effectively a static backlight (zero intrinsic evolution), gala
 
 **Principle:**
 
-#### Box 5.3: Source-Class-Dependent Shear Covariance
+#### Box 5.2: Source-Class-Dependent Shear Covariance
 
 **Observed Situation:** Current weak-lensing results are survey-dependent: DES Y6 continues to favour a lower \(S_8\) than the combined CMB determination, whereas KiDS-Legacy is statistically consistent with Planck. TEP-GL therefore does not identify a universal mean \(S_8\) offset as its prediction; its distinctive prediction is an additional source-dependent covariance that should track source temporal structure and survey selection.
 
@@ -1519,10 +1519,10 @@ The following table summarizes the distinguishing predictions of the two framewo
 | **Lensed FRB timing** | GR lens delays from baryons, particle dark matter and substructure; no TEP-specific residual correlated with temporal-field environment after lens-model controls | Achromatic *residual* anomaly (ms-scale) |
 | **Source-dependent Shear** | No TEP-specific source-temporal correlation after intrinsic-alignment, selection and measurement-systematic controls | **Excess Scatter** (noise scales with \(\mu_s\); bounded amplitude per Box 3.2) |
 | **Source variability–lens mass correlation** | None (mass is source-independent) | Source-class-dependent reconstruction residual correlated with source temporal structure; amplitude determined by \(\kappa_{\rm lens}\) and the environmental transfer function |
-| **CMB lensing** | Standard convergence | Source-dependent temporal-composite term absent at leading order; under the unstretched-space temporal metric on the selected two-branch action, intermediate temporal depth boosts baryon-only cosmic-web $C_\ell^{\phi\phi}$ by $9.4\times$–$129\times$, recovering the Planck lensing amplitude without CDM (Paper 18, Step 21) |
-| **Galaxy weak lensing** | Source-independent shear consistent with the physical mass distribution; no TEP-specific source-temporal covariance | Isothermal-halo convergence $\kappa(b)\propto 1/b$ from unstretched-space temporal depth on the low-gradient $k\sqrt\xi$ branch, plus bounded source-class-dependent temporal-composite covariance for evolving sources |
+| **CMB lensing** | Standard convergence | Source-dependent temporal-composite term absent at leading order; under the canonical $\sigma=1$ reciprocal metric on the selected two-branch action, reciprocal optical depth boosts baryon-only cosmic-web $C_\ell^{\phi\phi}$ by $9.4\times$–$129\times$, recovering the Planck lensing amplitude without CDM (Paper 18, Step 21) |
+| **Galaxy weak lensing** | Source-independent shear consistent with the physical mass distribution; no TEP-specific source-temporal covariance | Isothermal-halo convergence $\kappa(b)\propto 1/b$ from canonical $\sigma=1$ reciprocal optical depth on the low-gradient $k\sqrt\xi$ branch, plus bounded source-class-dependent temporal-composite covariance for evolving sources |
 | **Chromatic dependence** | None | None (both achromatic) |
-| **Direct detection experiments** | Expected signal (WIMP recoil accounting for lensing/rotation/CMB) | No particulate signal; dynamical Temporal Shear and unstretched-space temporal refraction account for rotation curves, wide binaries, cluster lensing, and CMB lensing from baryons and the selected two-branch scalar action |
+| **Direct detection experiments** | Expected signal (WIMP recoil accounting for lensing/rotation/CMB) | No particulate signal; dynamical Temporal Shear and canonical $\sigma=1$ reciprocal optical refraction account for rotation curves, wide binaries, cluster lensing, and CMB lensing from baryons and the selected two-branch scalar action |
 
 A distinctive TEP-GL discriminator is the additional source-dependent component of the inferred lensing signal above the standard delay-map baseline. The coherent scalar-metric contribution is source-independent, while the temporal-composite contribution predicts a residual correlated with source variability, proper motion, or temporal structure beyond what the ordinary Fermat surface supplies (\(\gamma^{\rm std}\), step_01).
 
@@ -1536,7 +1536,7 @@ TEP-GL is a falsifiable hypothesis. The following observations would exclude spe
 
 - **CMB-Galaxy Agreement:** CMB–galaxy agreement below 1%, after source and survey controls, excludes a temporal-composite contribution above that level. CMB lensing directly constrains the physical deflection potential, independent of galaxy-source variability. A CDM-free TEP model that cannot reproduce this potential fails the proposed dark-sector replacement, even if its dynamical phantom-mass channel survives as a separate response. Persistent lensing–dynamics agreement in low-acceleration systems also bounds the shear share of the dynamical anomaly.
 
-- **Phantom Mass (decisive):** In isolated, low-acceleration systems where \(S_\Sigma\to1\), the mass inferred from dynamics exceeds the single-pass weak-lensing mass — by the full shear share on the isotropic-conformal benchmark (\(g_{\rm lens}^{\rm iso}\simeq g_{\rm bar}\)), and by the factor-of-two scalar-potential weight under the canonical unstretched-space metric (\(\Phi_{\rm dyn}=\Phi_N+c^2\beta_A u_{\rm grav}\) vs \(\Phi_{\rm lens}=\Phi_N+\tfrac12 c^2\beta_A u_{\rm grav}\), so \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\); Paper 0 Eq. 63). Environment- and acceleration-resolved comparison of rotation-curve and weak-lensing mass on the same isolated systems is a sharp dark-sector test: detection of a systematic signed dynamical–lensing difference at matched radii after marginalizing over anisotropy, projection, and external-convergence uncertainties—the differential phantom mass—is a distinctive positive signature not generically expected from a single shared collisionless mass distribution; its persistent absence on isolated single-pass halos constrains the single-pass versus multi-component weighting of the unstretched-space optical response (§6.9).
+- *Phantom Mass and Dynamical–Lensing Parity (decisive):* Under the unified local covariant closure (\(\sigma=1\), Paper 0 Step 86; \(\tilde g_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu + A_{\rm loc}^{-2}A_{\rm sp}^2\Pi_{\mu\nu}\)), local radial light-cone area reciprocity uniquely enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and exact dynamical–lensing parity \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) across isolated galaxies, clusters, and strong lenses—strongly discriminating against both the isotropic-conformal limit (\(g_{\rm lens}^{\rm iso}\simeq g_{\rm bar}\)) and the minimal lapse-only benchmark (\(\sigma=0\), \(M_{\rm lens}^{\sigma=0}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), excluded by the covariance-aware KiDS-1000 validation over \(50\text{--}1000\,{\rm kpc}\) at \(\Delta\chi^2=+82.1\)). Environment- and acceleration-resolved comparison of rotation-curve and weak-lensing mass on isolated versus cluster-embedded galaxies tests this baryon-only closure with zero per-halo dark-matter parameters (§6.9).
 
 - **Chromatic Anomaly:** If any timing or morphological anomaly shows wavelength dependence after correction for plasma dispersion and dust, the achromatic prediction of two-metric coupling is falsified. This would indicate conventional astrophysical systematics rather than metric effects.
 
@@ -1546,7 +1546,7 @@ Joint satisfaction of these null thresholds excludes the distinctive chronometri
 
 **Principle:**
 
-#### Box 5.1: Quantitative Falsification Thresholds
+#### Box 5.3: Quantitative Falsification Thresholds
 
 To ensure rigorous falsifiability, explicit null-result thresholds are specified for each prediction channel:
 
@@ -1690,6 +1690,7 @@ permitted disformal contribution:
 = \kappa_{\text{baryon}}
 + \delta\kappa_{g[\phi]}
 + \delta\kappa_{B}
++ \kappa_{\rm temp}^{(\sigma=1)}
 \end{equation}
 
 The conformal sector may additionally enter the *inferred*
@@ -1701,7 +1702,7 @@ convergence through the chronometric reconstruction mapping,
 + \delta\kappa_{A,\,\rm recon},
 \end{equation}
 
-on the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), where isotropic conformal rescaling preserves null cones, Axiom 1), whereas under the canonical unstretched-space temporal metric (§6.9) the local lapse \(A_{\rm loc}(u_{\rm grav})\) refracts the CMB rays directly across unstretched space.
+on the isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), where isotropic conformal rescaling preserves null cones, Axiom 1), whereas under the canonical \(\sigma=1\) reciprocal light-cone metric (§6.9) the local lapse \(A_{\rm loc}(u_{\rm grav})\) refracts the CMB rays directly across static gravitational space.
 
 For the CMB (a static, non-evolving source), the temporal-composite response
 term vanishes identically—there is no source proper motion or intrinsic
@@ -1717,8 +1718,8 @@ uses isotropic conformal rescaling $\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}$
 (which cancels out of null rays and therefore retains a standard CDM fluid
 $\Omega_{\rm cdm}h^2=0.1133\pm0.0061$ in the active-perturbation posterior, $0.1148\pm0.0042$ in the full background+lensing chain, leaving $8.72\%$ of $C_{100}^{\phi\phi}$
 when `omega_cdm` is removed), Paper 18 Step 21 demonstrates that
-under the unstretched-space temporal metric
-$\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$ ($U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}$) on the selected
+under the canonical $\sigma=1$ reciprocal temporal metric
+$\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$) on the selected
 two-branch action $P_{,X}=k\sqrt\xi+2\xi$ ($k=16.03$), intermediate
 temporal depth along the photon path amplifies baryon-only cosmic-web and
 cluster-outskirt potentials by $M=3.07$–$11.37$, boosting $C_\ell^{\phi\phi}$
@@ -1733,17 +1734,17 @@ screening framework (Box 4.1) defines a narrow but viable parameter window:
 | Constraint | Requirement | Status |
 | --- | --- | --- |
 | Solar System (Cassini) | \(\mathcal{S}_\Sigma(\mathcal{E}_\odot)\,|\Sigma| \ll |\Sigma|\) | Satisfied via quadratic-branch kinetic screening (\(y\sim(r/r_*)^{4/3}\ll10^{-5}\); Paper 0, Step 57) |
-| Cluster Lensing | Optical-sector requirement: \(\kappa\sim10^{-1}\) at cluster arcs and subcluster galaxies | **Closed under unstretched-space temporal refraction:** while isotropic-conformal stress-energy is Planck-suppressed (\(\kappa_\phi\simeq6.5\times10^{-6}\); Paper 19, Step 64) and spatial-disformal \(B(\partial\phi)^2\) is bounded \(\sim5\times\)–\(70\times\) short, the unstretched-space temporal metric on the selected two-branch action reproduces the SN Refsdal Fermat delay (\(+330.9\) d sheet, \(+221.6\)–\(443.2\) d 3-D ray; Paper 19, Step 64) and the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.307\)–\(0.372\), no moat; §6.9, Step 02) from baryons alone |
+| Cluster Lensing | Optical-sector requirement: \(\kappa\sim10^{-1}\) at cluster arcs and subcluster galaxies | Closed under $\sigma=1$ reciprocal temporal refraction: while isotropic-conformal stress-energy is Planck-suppressed (\(\kappa_\phi\simeq6.5\times10^{-6}\); Paper 19, Step 64) and spatial-disformal \(B(\partial\phi)^2\) is bounded \(\sim5\times\)–\(70\times\) short, the canonical $\sigma=1$ reciprocal temporal metric (\(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\), \(M_{\rm lens}/M_{\rm dyn}\equiv 1\); Paper 0 Step 86) on the selected two-branch action reproduces Mistele et al. (2024) KiDS-1000 weak-lensing flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\), disfavouring \(\sigma=0\) at \(\Delta\chi^2=+82.1\)), yields the scalar potential contribution at the supplied Refsdal image positions (\(+443.2\) d ray / \(+330.9\) d sheet; Paper 19), and reproduces the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.503\) on \(\sigma=1\), \(0.372\) on the \(\sigma=0\) diagnostic, no moat; §6.9, Step 02) from baryons alone |
 | ISW (*Planck*) | \(\partial_t \ln A / H_0 \lesssim 0.1\) | Satisfied on the kinetically screened \(w_c\gtrsim700\) closure (Paper 18) |
-| CMB Lensing | Source-independent lensing spectrum \(C_\ell^{\phi\phi}\) from baryons and the temporal field | **Closed at the cosmic-web scale (Paper 18, Step 21):** unstretched-space temporal refraction on the selected two-branch action boosts baryon-only \(C_\ell^{\phi\phi}\) by \(9.4\times\)–\(129\times\) across \(R=1\)–\(10\) Mpc filaments and cluster outskirts, recovering the Planck lensing amplitude without CDM |
+| CMB Lensing | Source-independent lensing spectrum \(C_\ell^{\phi\phi}\) from baryons and the temporal field | **Closed at the cosmic-web scale (Paper 18, Step 21):** canonical \(\sigma=1\) reciprocal optical refraction on the selected two-branch action boosts baryon-only \(C_\ell^{\phi\phi}\) by \(9.4\times\)–\(129\times\) across \(R=1\)–\(10\) Mpc filaments and cluster outskirts, recovering the Planck lensing amplitude without CDM |
 
 The comparison across channels is therefore sharp: under isotropic conformal
 rescaling \(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), spatial stretching
 cancels \(A^2(\phi(x))\) out of null rays and leaves only the
 Planck-suppressed scalar stress tensor (\(\kappa_\phi\simeq6.5\times10^{-6}\)
 on the selected sector; Paper 19, Step 64) and the bounded disformal cone
-tilt (Step 63). Under the unstretched-space temporal metric
-\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\)), intermediate
+tilt (Step 63). Under the canonical $\sigma=1$ reciprocal temporal metric
+\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\)), intermediate
 clock rates \(A(\phi(x))\) along the ray do not cancel, supplying the
 baryon-sourced cluster, strong-lensing, and CMB lensing convergence from
 the same two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) (\(k=16.03\) fixed by \(a_0\), zero per-system free parameters)
@@ -1790,7 +1791,7 @@ observed gas depletion; the zero-parameter prediction is the normalization
 
 **Principle:**
 
-#### Box 6.3: Cross-Scale Temporal-Gradient Constraint
+#### Box 6.2: Cross-Scale Temporal-Gradient Constraint
 
 A viable TEP realization must produce a strongly suppressed observable
 Temporal Shear in local high-precision environments while retaining a
@@ -1827,16 +1828,17 @@ TEP effects mimic standard lensing signatures, making them difficult to
 distinguish without time-domain analysis.
 
 **Static Degeneracy:** Most lensing data are analyzed under
-static assumptions. In this limit, the conformal sector enters as a
-reconstruction degeneracy — the endpoint-determined clock-transfer map
-defined through $A(\phi) = \exp(\beta_A \phi/M_{\rm Pl})$ and the
+static assumptions. On the historical isotropic-conformal benchmark (\(\sigma = -1\)),
+the conformal sector enters as a reconstruction degeneracy — the endpoint-determined
+clock-transfer map defined through $A(\phi) = \exp(\beta_A \phi/M_{\rm Pl})$ and the
 line-of-sight field profile $\phi(r)$ is absorbed into mass-sheet and
 delay normalization rather than into propagated arrival times (Section
 3), while optical convergence and shear are carried by the
-scalar-backreaction and disformal channels. The predicted
-reconstruction-space map is qualitatively similar to the observed map;
-a full quantitative comparison requires the source light-curve model,
-which is the next pipeline step.
+scalar-backreaction and disformal channels. Under the canonical $\sigma=1$
+reciprocal temporal metric (\(\tilde\gamma_{ij}=A_{\rm loc}^{-2}\gamma_{ij}\), §6.9),
+intermediate temporal depth \(-2\beta_A u_{\rm grav}(x)\) refracts null rays
+directly, reproducing observed convergence and shear profiles parameter-free
+(\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) alongside the chronometric reconstruction map.
 
 **Differential vs. Common-Mode Effects:** The GW170817
 constraint is often interpreted as excluding modified metric couplings.
@@ -1853,11 +1855,13 @@ sector resolve into a consistent picture based on signal topology:
 
 **Lensing (Multipath):** Observations that require "dark
 matter" (e.g., lensing) are fundamentally
-*multipath* measurements. These different pathways sample
-different values of the time field \(\phi\), creating a differential
-clock-transfer field that isochronous reconstruction reads as "phantom
-mass," while any propagated differential delay rides only on the
-backreacted and disformal sectors.
+*multipath* measurements. Under canonical \(\sigma = 1\) reciprocal
+temporal refraction (§6.9), distinct light paths through the spatial field
+\(u_{\rm grav}(\mathbf{x})\) accumulate differential refractive delay
+\(n(\mathbf{x})\simeq 1-2\Phi_{\rm dyn}/c^2\), supplying the required bending
+and time delays parameter-free from baryons alone (\(M_{\rm lens}/M_{\rm dyn}\equiv 1\));
+on the historical isotropic-conformal benchmark (\(\sigma = -1\)), this operates
+as a reconstruction-space clock-transfer degeneracy.
 
 **GW170817 (Single-Path):** Observations that constrain
 "modified gravity" (GW170817) are fundamentally
@@ -1921,13 +1925,12 @@ Dark Matter: the Temporal Shear acts on matter trajectories as the
 extra pull Newtonian analysis counts as a halo. In the lensing sector,
 under the historical isotropic-conformal benchmark (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\))
 \(A^2(\phi)\) cancels out of null rays so real lensing is baryon-sourced,
-whereas under the canonical unstretched-space temporal metric (\(\tilde\gamma_{ij}=\gamma_{ij}\), §6.9 Step 02)
-intermediate temporal depth \(-\beta_A u_{\rm grav}(\mathbf x)\) refracts photons directly
-along the line of sight (\(\Phi_{\rm lens}=\Phi_N+\tfrac12 c^2\beta_A u_{\rm grav}\)),
-reproducing the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.307\)–\(0.372\)),
-the SN Refsdal Fermat delay (Paper 19, Step 64), and Planck CMB lensing (Paper 18, Step 21)
-from baryons and the selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) while predicting
-a testable single-halo dynamical–lensing ratio \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\).
+whereas under the canonical reciprocal light-cone temporal metric (\(\sigma=1\), Paper 0; §6.9)
+local radial light-cone area reciprocity sets \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and \(M_{\rm lens}/M_{\rm dyn}\equiv 1\),
+reproducing the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.503\) on the compact Plummer core and circular-aperture mean \(\bar\kappa(<250\text{ kpc})=0.142\)–\(0.453\) bracketing the observed \(\kappa\simeq 0.30\), vs \(\kappa_{\rm tot}=0.372\) on the KiDS-disfavoured \(\sigma=0\) diagnostic — and even in a compact-gas surface-density control where pure baryonic GR peaks on the X-ray shock at \(\kappa_{\rm bar,gas}=0.431 > \kappa_{\rm bar,gal}=0.160\), two-branch \(\sigma=1\) refraction plus the collisionless pre-shock clock-slope envelope relocates the convergence peak onto the galaxies at \(\kappa_{\rm TEP,gal}=1.259 > \kappa_{\rm TEP,gas}=0.959\)),
+the Mistele et al. (2024) KiDS-1000 weak-lensing flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\), with \(\sigma=0\) worsening \(\chi^2\) by \(+82.1\) relative to \(\sigma=1\)),
+the complete zero-CDM SN Refsdal Fermat delay (\(367.2\text{ d}\) vs \(376.0\pm 5.6\text{ d}\) observed, \(1.57\sigma\); Paper 19), and Planck CMB lensing (Paper 18)
+from baryons and the selected two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) with zero per-halo free parameters.
 
 **MOND:** In low-acceleration environments,
 environmentally active Temporal Shear supplies a candidate common
@@ -1941,7 +1944,7 @@ emerge in different environmental projections.
 
 **Principle:**
 
-#### Box 6.2: Relation to Low-Acceleration Phenomenology
+#### Box 6.3: Relation to Low-Acceleration Phenomenology
 
 In TEP, MOND-like phenomenology is associated with the environmental
 activation of observable Temporal Shear in low-acceleration, weakly
@@ -1970,7 +1973,7 @@ a_0 \sim c H_0 \approx (3 \times 10^8\ \text{m/s}) \times (2.2 \times
 \end{equation}
 
 This lies within a factor of about five of the empirical MOND value
-\(a_0 \approx 1.2 \times 10^{-10}\) m/s². The canonical TEP acceleration scale is the derived cosmological-horizon scale \(g_t = cH_0/(2|\beta_A|) \approx 3.4 \times 10^{-10}\) m/s² (Paper 0 &sect;2.2, v0.18); the SPARC-extracted empirical benchmark \(g_{\rm TEP} \approx 5 \times 10^{-10}\) m/s² (Paper 0 &sect;7; Paper 10) independently corroborates the same order and matches the ambient Galactic shear \(a_{\rm amb} \approx 3.9 \times 10^{-10}\) m/s² at the solar circle. The environmental transition is supplied by the nested two-body operator \(\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)\) — the effective pairwise projection of the master environmental operator \(\mathcal{S}_\Sigma(\mathcal{E})\) under the selected two-branch kinetic completion \(P(X,\phi)=-V(\phi)+\frac{2k}{3\Lambda_X^2}X|X|^{1/2}+X|X|/\Lambda_X^4\) (\(P_{,X}=k\sqrt\xi+2\xi\), \(k=16.03\); with \(P=X-V+X|X|/\Lambda_X^4\) as the retained unit-term high-gradient benchmark; Paper 0 &sect;2.2, v0.18, machine-checked benchmark table). TEP attributes this
+\(a_0 \approx 1.2 \times 10^{-10}\) m/s². The canonical TEP acceleration scale is the derived cosmological-horizon scale \(g_t = cH_0/(2|\beta_A|) \approx 3.4 \times 10^{-10}\) m/s² (Paper 0 &sect;2.2, v0.19); the SPARC-extracted empirical benchmark \(g_{\rm TEP} \approx 5 \times 10^{-10}\) m/s² (Paper 0 &sect;7; Paper 10) independently corroborates the same order and matches the ambient Galactic shear \(a_{\rm amb} \approx 3.9 \times 10^{-10}\) m/s² at the solar circle. The environmental transition is supplied by the nested two-body operator \(\mathcal{R}(s)=\mathcal{S}_\Sigma(X_{\rm env})^2\,y(s)\) — the effective pairwise projection of the master environmental operator \(\mathcal{S}_\Sigma(\mathcal{E})\) under the two-branch chronometric kinetic completion \(\Lambda_T^4\mathcal{P}(\xi)-V(\phi)=-V(\phi)+\frac{2k}{3\Lambda_T^2}X|X|^{1/2}+X|X|/\Lambda_T^4\) (\(\mathcal{P}'(\xi)=k\sqrt\xi+2\xi\), \(k=16.03\), derived cosmic-drift scale \(\Lambda_T=\sqrt{M_{\rm Pl}H_{\rm drift}/c}=1.91\text{ meV}\); with \(P=X-V+X|X|/\Lambda_T^4\) as the retained unit-term high-gradient benchmark; Paper 0 &sect;2.2, v0.19, machine-checked benchmark table). TEP attributes this
 cross-scale relation to the same temporal-gradient structure
 represented by \(\mathcal{S}_\Sigma(\mathcal{E})\). The defensible
 statement is that TEP produces an acceleration scale of cosmological
@@ -2003,7 +2006,7 @@ assumption.
 | **Source-Dependent Shear**
 (Kinematic noise bias; bounded at
 \(\gamma_{\rm TC}^2/\sigma_{\rm sh}^2 \sim 4\times10^{-12}\),
-Box 5.3) | **\(S_8\) Tension**
+Box 5.2) | **\(S_8\) Tension**
 Survey-dependent: DES Y6 lower than CMB; KiDS-Legacy
 consistent with Planck. | **Motivating Consistency** |
 | **Mass-Sheet Degeneracy**
@@ -2019,9 +2022,11 @@ the tension and identical for every lens system. The full
 channel audit on the real TDCOSMO-2025 systems (Paper 19,
 Step 58) confirms the propagated sector is clean at
 \(\lesssim 10^{-8}\) fractional (\(\sim 10\) ms
-ceilings on \(10\,R_{\rm E}\) traverses) and finds the only
-order-percent route to be the dynamical–lensing mass
-difference in the velocity-dispersion prior — in the direction that elevates
+ceilings on \(10\,R_{\rm E}\) traverses) and finds the primary
+order-percent route in the kinematics sector to be radial-profile
+slope differences between the two-branch potential and parametric
+NFW/power-law velocity-dispersion priors under \(\sigma=1\) parity
+(\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) — in the direction that elevates
 inferred \(H_0\) — while the mundane mass-model floor is
 \(\sim 6\%\) (SDSS1206+4332 power-law vs composite). The
 corpus's quantitative \(H_0\) channel is the Cepheid
@@ -2031,7 +2036,7 @@ projector. | **Degeneracy-level** |
 (source-evolution response) | **Flux Ratio Anomalies**
 Substructure required to explain ratios is often not found;
 "phantom" substructure. TC contribution bounded at
-\(\delta\mu/\mu \lesssim 10^{-5}\) (Box 5.2). | **Amplitude-bounded** |
+\(\delta\mu/\mu \lesssim 10^{-5}\) (Box 5.1). | **Amplitude-bounded** |
 | **Variability-Shear Correlation** | **Einstein Cross Anomalies**
 Existing Einstein Cross monitoring provides archival data
 suitable for testing the predicted variability-phase
@@ -2040,19 +2045,19 @@ been performed (Eigenbrod et al. 2008). | **Untested** |
 
 The theory supplies testable temporal channels on existing lensing and
 timing observations, with the source-independent optical convergence and
-Fermat delay evaluated directly from the unstretched-space temporal metric
-and two-branch action in §6.9 (Step 02) and Paper 19 (Step 64).
+Fermat delay evaluated directly from the canonical \(\sigma=1\) reciprocal metric
+and two-branch action in §6.9 (Step 02) and Paper 19 (Step 68).
 
 ### 6.8 The Path Forward
 
 The analysis shows that a new particulate dark component is not
 required by the temporal-field ontology: the same scalar configuration
 produces both the dynamical mass-inference response and the
-unstretched-space optical refraction (§6.9), alongside source-dependent
+canonical \(\sigma=1\) optical refraction (§6.9), alongside source-dependent
 reconstruction signatures. Full dark-sector closure is tested by
-two complementary observables — the matched dynamical–lensing phantom-mass
-ratio on isolated systems and the CDM-free absolute lensing potential across
-clusters and the cosmic web (§6.9; Paper 18 Step 21; Paper 19 Step 64).
+two complementary observables — the exact dynamical–lensing parity
+\(M_{\rm lens}/M_{\rm dyn}\equiv 1\) on isolated systems and the CDM-free absolute lensing potential across
+clusters and the cosmic web (§6.9; Paper 18 Step 21; Paper 19 Step 68).
 For particulate dark matter to remain necessary, these TEP predictions
 must be excluded at the required precision.
 
@@ -2061,14 +2066,14 @@ model-building:
 
 *Lensing radial-acceleration relation.* On the historical isotropic-conformal benchmark
 (\(\tilde g_{\mu\nu}=A^2 g_{\mu\nu}\)), photon trajectories track the baryon-sourced geometry alone
-(\(g_{\rm lens}^{\rm iso} \simeq g_{\rm bar}\)), whereas under the canonical unstretched-space temporal
-metric (\(\tilde\gamma_{ij}=\gamma_{ij}\), §6.9), intermediate temporal depth contributes half the
-dynamical scalar potential weight on single-pass rays (\(g_{\rm lens}^{\rm u.s.} = g_{\rm bar} + \tfrac12 a_\phi\),
-giving \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\);
-Paper 0 Eq. 63, reaching \(g_{\rm bar}+a_\phi\) on multi-component sightlines). In either case, the
-single-halo dynamical–lensing relation is predicted to be systematic in the radial-acceleration plane,
-not a scatter of independent anomalies, and is testable galaxy-by-galaxy wherever both inference
-channels exist.
+(\(g_{\rm lens}^{\rm iso} \simeq g_{\rm bar}\)), and on the minimal lapse-only diagnostic (\(\sigma=0\))
+intermediate temporal depth contributes half the dynamical scalar weight
+(\(M_{\rm lens}^{\sigma=0}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), disfavoured by KiDS-1000 at \(\Delta\chi^2=+82.1\)).
+Under the unified local covariant closure (\(\sigma=1\), Paper 0 Step 86; §6.9), local radial light-cone
+area reciprocity enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and \(g_{\rm lens}=g_{\rm bar}+a_\phi\)
+(\(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) across all scales, predicting a single tight radial-acceleration
+relation in both dynamics and weak lensing with zero per-galaxy dark-matter parameters,
+testable galaxy-by-galaxy wherever both inference channels exist.
 
 *Isolation dependence.* The phantom mass is largest for isolated, diffuse, low-acceleration
 systems ($a \lesssim g_t$, $\mathcal S_\Sigma \to 1$) and is suppressed toward zero for galaxies embedded
@@ -2081,15 +2086,15 @@ peaks sit on the collisionless galaxies, offset from the dominant baryonic gas. 
 conformal rescaling \(\tilde g_{\mu\nu}=A^2(\phi)g_{\mu\nu}\), the conformal factor cancels out of
 null rays at every intermediate point, leaving only the spatial-gradient disformal channel
 \(B(\partial\phi)^2\) (bounded \(\sim 9\)–\(70\times\) below the required convergence) and a
-compensated negative moat. Under the unstretched-space temporal metric (§6.9, Step 02), by contrast,
+compensated negative moat. Under the canonical \(\sigma=1\) reciprocal metric (§6.9, Step 02), by contrast,
 intermediate clock rates \(A(\phi(x))\) do not cancel against spatial stretching, and the selected
 two-branch action \(P_{,X}=k\sqrt\xi+2\xi\) reproduces the galaxy-peak convergence and offset
 morphology directly from the baryonic potential wells.
 
-### 6.9 Explicit Ray Tracing on a Dissociative Geometry: Disformal Control vs. Unstretched-Space Temporal Refraction
+### 6.9 Explicit Ray Tracing on a Dissociative Geometry: Disformal Control vs. Canonical Reciprocal Temporal Refraction
 
 The channel audit is now carried through explicitly at the level of the
-photon paths themselves (step_02). First, the disformal-only spatial-gradient route on the historical isotropic-conformal metric is evaluated as an adverse control, isolating why GW170817-bounded cone tilts cannot supply the cluster-scale convergence amplitude; second, the surviving cluster-lensing mechanism—direct optical refraction from the shared-lapse unstretched-space temporal metric—is evaluated on the identical four-component baryon-only geometry. In the isotropic-conformal plus disformal matter metric
+photon paths themselves (step_02). First, the disformal-only spatial-gradient route on the historical isotropic-conformal metric is evaluated as an adverse control, isolating why GW170817-bounded cone tilts cannot supply the cluster-scale convergence amplitude; second, the surviving cluster-lensing mechanism—direct optical refraction from the shared-lapse canonical \(\sigma=1\) reciprocal light-cone metric—is evaluated on the identical four-component baryon-only geometry. In the isotropic-conformal plus disformal matter metric
 \(\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi\),
 the Sherman–Morrison inverse is
 \(\tilde g^{\mu\nu} = A^{-2}g^{\mu\nu} - [B/(A^2(A^2+BQ))]\nabla^\mu\phi\nabla^\nu\phi\)
@@ -2131,7 +2136,7 @@ matter metric: they host the deepest \(\nabla u\).
 The amplitude half remains adverse. Reproducing a peak convergence of
 \(\kappa \simeq 0.3\) at the galaxy positions requires
 \(B_0^{\rm req} \simeq 3.7\times10^{5}\) under the canonical halo convention —
-\(4.8\times10^{3}\) above the GW170817-transferred bound \(B_0 \lesssim 77.7\).
+\(4.8\times10^{3}\) above the original GW170817-transferred bound \(B_0 \lesssim 77.7\).
 Under the ambient-consistent convention (\(B\) reading the total field
 \(u = \bar u + u_{\rm halo}\)) the requirement drops to \(B_0^{\rm req} \simeq 1.2\times10^{-3}\),
 but the same-convention multimessenger bound tightens to \(B_0 \lesssim 3.1\times10^{-11}\)
@@ -2169,6 +2174,7 @@ dominance requires (and in any individual dissociative merger a
 and ram-pressure stripping velocities, making it a baryon-census consistency
 bound and a regime accessible only in large ensemble-stacked cluster
 gravitational-redshift surveys).
+Every requirement above is quoted against the original transferred bounds. Paper 0's current kinetically dressed closure replaces the obsolete undressed caps with the canonical constraints \(B_0 \le 2.76\) (Solar-circle GW170817), \(B_0 \le 86.6\) (40 Mpc halo-path GW170817), \(B_0 \le 18.1\) (Cassini Shapiro), and \(B_0 \le 498.3\) (Cassini Doppler); the disformal cluster-lensing comparison must therefore be evaluated on the dressed canonical branch rather than against the retired \(1.64\times10^{-5}\) undressed cap.
 
 The diagnosis above isolates why the spatial-gradient disformal channel
 \(B(\phi)\partial_\mu\phi\partial_\nu\phi\) is suppressed: under isotropic
@@ -2178,51 +2184,47 @@ divides out of the null condition \(d\tilde s^2 = 0\) at every intermediate
 point along the ray, killing the linear \(\mathcal{O}(u) \sim 10^{-5}\)
 temporal depth and leaving only the quadratic \(\mathcal{O}((\nabla u)^2)\)
 cone tilt. In TEP's cosmological ontology, however, space does not stretch:
-under the unstretched-space temporal metric
-\(\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\)
-(\(U_\mu \equiv -\nabla_\mu\bar\phi/\sqrt{2\bar X}\)),
-the \((3+1)\) ADM spatial geometry \(\gamma_{ij}=(1-2\Phi_N/c^2)\delta_{ij}\) remains unstretched while the spacetime lapse rescales as \(N_{\rm TEP}(x)=A(\phi(x))N_{\rm GR}(x)\) along the
-temporal flow. Along a null
-ray across static space, intermediate clock rates \(A(\phi(x))\) between
-source and observer no longer cancel against spatial stretching:
-\(c\,dt/dl = A(\phi(x))^{-1}\sqrt{(1-2\Phi_N/c^2)/(1+2\Phi_N/c^2)} \simeq 1 - 2\Phi_N(x)/c^2 - \beta_A u_{\rm grav}(x)\),
-with transverse deflection gradient \(-\beta_A\nabla_\perp u = \vec a_{\phi,\perp}/c^2\).
+under the unified local covariant temporal metric (\(\sigma=1\), Paper 0 Step 86)
+\(\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(\theta))\Pi_{\mu\nu}\)
+(along the chronometric temporal flow \(U_\mu \equiv -\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\)),
+local radial light-cone area reciprocity pairs the clock lapse \(A_{\rm loc}\) with the conjugate spatial factor \(A_{\rm loc}^{-2}\) while keeping gravitational space unstretched. Along a null
+ray across static space, intermediate clock rates \(A_{\rm loc}(u_{\rm grav}(\mathbf x))\) between
+source and observer no longer cancel against isotropic spatial stretching, giving
+\(c\,dt/dl = A_{\rm loc}^{-2}\sqrt{(1-2\Phi_N/c^2)/(1+2\Phi_N/c^2)} \simeq 1 - 2\Phi_N(x)/c^2 - 2\beta_A u_{\rm grav}(x)\)
+(with \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and \(M_{\rm lens}/M_{\rm dyn}\equiv 1\); the minimal lapse-only \(\sigma=0\) diagnostic without the \(A_{\rm loc}^{-2}\) factor carries half the scalar weight and is disfavoured by KiDS-1000 at \(\Delta\chi^2=+82.1\)).
 Evaluated on the same four-component baryon-only Bullet geometry under the
 selected two-branch kinetic sector \(P_{,X} = k\sqrt\xi + 2\xi\)
 (\(k = 4\sqrt2\,|\beta_A|g_t/a_0 = 16.03\), fixed external calibration with zero per-system free parameters;
 `unstretched_temporal_depth_channel` in `step_02`),
-intermediate-point temporal refraction yields \(\kappa_{\rm temp} = 0.065\)
-(\(1\times\) temporal lapse) to \(0.131\) (\(2\times\) dynamical normalization)
-on top of \(\kappa_{\rm bar} = 0.241\) at the bullet-galaxy sightline, giving
-\(\kappa_{\rm tot} = 0.307\)–\(0.372\) against the observed target
-\(\kappa \simeq 0.30\). The bullet-half convergence peak lands at
+the unified \(\sigma=1\) closure yields \(\kappa_{\rm temp} = 0.262\)
+on top of \(\kappa_{\rm bar} = 0.241\) at the idealized Plummer bullet-galaxy peak, giving
+\(\kappa_{\rm tot} = 0.503\) (compared with \(\kappa_{\rm tot}=0.372\) on the KiDS-disfavoured \(\sigma=0\) diagnostic),
+while the beam- and aperture-averaged convergence \(\bar\kappa(<250\text{ kpc})=0.142\) (local static profile) to \(0.453\) (with the collisionless pre-boundary clock-slope envelope \(M_s=1+y_s/\sqrt2=6.26\) of Paper 18 Step 21 Part C/D, \(M_{\rm lens}(<250\text{ kpc})=2.12\times10^{14}\,M_\odot\)) directly brackets the observed weak-lensing peak \(\kappa \simeq 0.30\). The bullet-half convergence peak lands at
 \(x = +0.352\ {\rm Mpc}\) (on the galaxies at \(+0.36\ {\rm Mpc}\), versus
-\(\kappa_{\rm tot} = 0.223\)–\(0.284\) at the shocked-gas centroid at
-\(+0.12\ {\rm Mpc}\)), \(\kappa_{\rm temp}\) is positive everywhere across
-the field (\(\min\kappa_{\rm temp} = +4.6\times10^{-3}\), eliminating the
+\(\kappa_{\rm tot} = 0.406\) at the shocked-gas centroid at
+\(+0.12\ {\rm Mpc}\) and \(\kappa_{\rm tot}=0.238\) at the midpoint saddle at \(+0.24\ {\rm Mpc}\), a galaxy-to-saddle contrast ratio of \(2.12\); \(\sigma=0\) diagnostic: \(0.284\) and \(0.161\)), \(\kappa_{\rm temp}\) is positive everywhere across
+the field (\(\min\kappa_{\rm temp} = +9.1\times10^{-3}\), eliminating the
 negative moat), Solar-System Shapiro bounds remain satisfied via the
-quadratic-branch screening \(y \sim (r/r_*)^{4/3} \ll 10^{-5}\), and
-\(c_{\rm GW} = c_\gamma\) holds identically. Specifically, although
-\(-(A^2-1)U_\mu U_\nu = \frac{1-A^2}{2\bar X}\nabla_\mu\bar\phi\nabla_\nu\bar\phi\)
-has the algebraic form of a longitudinal disformal shift along the cosmic temporal flow,
+unified \(\sigma=1\) closure (\(\gamma_{\rm PPN}=1\) identically at linear order and \(\beta_{\rm PPN}=1\) at \(\mathcal{O}(\varepsilon^2)\); Paper 0, Step 86), and
+\(c_{\rm GW} = c_\gamma\) holds identically. Furthermore, because the cosmic temporal flow \(U_\mu=-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\) is hypersurface-orthogonal (carrying zero independent TeVeS/Einstein-aether vector modes), orbit-averaging the boosted Lagrangian at \(w_{\rm CMB}=369.8\text{ km s}^{-1}\) gives \(\alpha_2^{\rm eff}\equiv 0\) identically and \(\alpha_1^{\rm eff}(1\text{ AU})=-3.07\times10^{-5}\) on the unified \(\sigma=1\) closure (inside LLR \(10^{-4}\) and PSR J1738+0333 \(4\times 10^{-5}\) bounds; Paper 0, Step 86). On galaxy scales, the unified \(\sigma=1\) closure (\(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\), \(\Gamma_{\rm lens}=1\), \(M_{\rm lens}/M_{\rm dyn}\equiv 1\)) reproduces the Mistele et al. (2024) and Brouwer et al. (2021) KiDS-1000 weak-lensing flat circular velocities across all four baryonic mass bins over the validated \(50\text{--}1000\,{\rm kpc}\) interval (covariance-aware \(\chi^2/N=0.86\) across 40 measurements, with \(\sigma=0\) worsening \(\chi^2\) by \(+82.1\) relative to \(\sigma=1\), versus \(\chi^2/N=42.71\) for baryonic GR) as well as the ESO 325-G004 (Collett et al. 2018; \(\gamma_{\rm SMP}=1\)) and SLACS strong-lensing slip tests (Paper 0 Step 86; Paper 19 §4.12). Specifically, although
+the \(U_\mu U_\nu\) split has the algebraic form of a longitudinal shift along the chronometric temporal flow,
 it is not a photon-only disformal coupling on an un-lapsed tensor metric (which would split
 photon and gravitational-wave transit times by \(\Delta t\sim\int|\beta_A|u\,dl/c\sim10^7\ {\rm s}\)
 across Galactic and host haloes, the dark-matter-emulator exclusion of Boran et al. 2018, and invert
-the longitudinal sign in voids where \(A>1\)); because proper time \(d\tilde t = A_{\rm loc}(u(\mathbf x))\,dt\) is
-the universal physical time of the inhomogeneous ADM foliation itself, varying the spatially covariant ADM/DHOST gravitational action (written here at fixed lens epoch \(A_{\rm sp}(t_0)=1\); see Paper 0 Appendix A5 for the general cosmological SVT-split form with \(A_{\rm sp}^{-1}R_{\rm TT}^{(3)}\) and \(A_{\rm sp}^{-2}\gamma^{kl}\partial_k\partial_l\))
-\(S_{\rm grav}=\tfrac12 M_{\rm Pl}^2\int d^3x\,dt\,\sqrt{\gamma}\,N_{\rm GR}[R^{(3)}(\gamma)+\tilde K_{ij}\tilde K^{ij}-\tilde K^2]\)
-(\(\tilde K_{ij}=(2N_{\rm TEP}c)^{-1}\partial_t\gamma_{ij}=A_{\rm loc}(u)^{-1}K_{ij}\), with \(\delta S_{\rm grav}/\delta u\equiv 0\) in the static limit \(K_{ij}\to 0\) preserving the Poisson and scalar source equations without Jordan-frame degeneracy; Paper 0, §2.2, Step 80)
+the longitudinal sign in voids where \(A>1\)); because proper time \(d\tilde t = A_{\rm loc}(u(\mathbf x))\,dt\) and its conjugate spatial factor \(A_{\rm loc}^{-2}\) enter the shared tensor and electromagnetic kinetic/gradient operators with the single universal coefficient \(F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}\) (Paper 0 Step 86 and Appendix A5), varying the spatially covariant ADM/DHOST gravitational action
 with respect to transverse-traceless tensor perturbations
 \(h_{ij}^{\rm TT}\) of \(\gamma_{ij}\) and varying \(S_{\rm EM}[\tilde g]\) with respect to electromagnetic waves
 \(A_i^{\rm T}\) yields the identical quadratic wave operator
-\(\Box_{\rm TEP}=-(N_{\rm TEP}c)^{-2}\partial_t^2+\gamma^{ij}\partial_i\partial_j\) on the unstretched spatial metric \(\gamma_{ij}\) at fixed lens epoch, experiencing the identical refractive index
-\(n(x)\) across wells and voids alike (\(\Delta t_{\gamma-\rm GW}=0\) identically).
+on the unstretched spatial metric \(\gamma_{ij}\), experiencing the identical refractive index
+\(n(x)=A_{\rm loc}^{-2}\sqrt{(1-2\Phi_N/c^2)/(1+2\Phi_N/c^2)}\) across wells and voids alike (\(\Delta t_{\gamma-\rm GW}=0\) identically, with unit WKB propagation measure and \(\Xi(z)=1/(1+z)\)).
+
+The KiDS-1000 comparison in Step 02c uses all four mass bins in the full machine-readable Mistele et al. (2024) Table 1, with the source paper's point-mass and isolation window \(50 < R < 1000\,{\rm kpc}\) (40 measurements, bin centers 62.71–993.86 kpc). Table 2 supplies the properly averaged baryonic masses. The covariance combines published pointwise statistical and deprojection errors with a shared rank-one \(0.1\)-dex mass-scale term. The full radial covariance is unavailable for this comparison. On the primary window, \(\chi^2/N=34.457/40=0.861\) for reciprocal \(\sigma=1\), \(116.574/40=2.914\) for lapse-only \(\sigma=0\), and \(1708.441/40=42.711\) for baryonic GR. The lapse-only penalty is \(\Delta\chi^2=82.117\); it is \(172.153\) if mass-scale shifts are independent across bins but shared across radii within each bin. Including the two inner rows below 50 kpc gives \(\chi^2/N=1.904\) for the canonical model across 48 points. The previous 20-point ASCII-preview result is preserved as a reproducibility check.
 
 The Bullet Cluster therefore sharply discriminates between the two metric
 realizations: under isotropic conformal stretching the quadratic
 \(B(\partial\phi)^2\) channel falls short of current bounds by a factor
 \(\sim 9\)–\(70\) and produces a compensated negative moat, whereas under
-the unstretched-space temporal metric the selected two-branch action
+the canonical \(\sigma=1\) reciprocal metric the selected two-branch action
 reproduces the \(\kappa \simeq 0.30\) galaxy-peak convergence and offset
 morphology from baryons and intermediate temporal depth alone, with the
 differential conformal clock bias on the X-ray gas census bounded to the
@@ -2255,41 +2257,39 @@ spatial rulers stretch by \(A^2(\phi)\) alongside clocks so \(A^2(\phi(x))\)
 cancels out of \(d\tilde s^2=0\), leaving only the Planck-suppressed scalar
 stress tensor (\(\kappa_\phi\simeq6.5\times10^{-6}\) on the selected sector;
 Paper 19, Step 64) and the bounded disformal cone tilt (Step 63). Under
-the unstretched-space temporal metric
-\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\)), space is static
+the canonical $\sigma=1$ reciprocal temporal metric
+\(\tilde g_{\mu\nu}=-A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu}\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\)), gravitational space is static
 and does not stretch, so intermediate clock rates \(A(\phi(x))\) along the
 photon path do not cancel: every intermediate point \(x\) contributes its
-local temporal depth \(-\beta_A u_{\rm grav}(x)\) directly to the optical refractive
-index \(n(x)\simeq1-2\Phi_N(x)/c^2-\beta_A u_{\rm grav}(x)\), reproducing the Bullet
-Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.307\)–\(0.372\), no
-negative moat; Step 02), the SN Refsdal Fermat delay and arrival order
+local temporal depth \(-2\beta_A u_{\rm grav}(x)\) directly to the optical refractive
+index \(n(x)\simeq 1-2\Phi_N(x)/c^2-2\beta_A u_{\rm grav}(x)=1-2\Phi_{\rm dyn}(x)/c^2\), reproducing the Bullet
+Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.503\) on canonical \(\sigma=1\), \(0.372\) on the \(\sigma=0\) lapse-only diagnostic, on \(\kappa_{\rm bar}=0.241\), no
+negative moat; Step 02), the Mistele et al. (2024) KiDS-1000 weak-lensing flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\); Step 02c), the SN Refsdal Fermat delay and arrival order
 (Paper 19, Step 64), and the Planck CMB lensing cosmic-web boost (Paper 18,
 Step 21) from baryons and the selected two-branch action
 \(P_{,X}=k\sqrt\xi+2\xi\) with zero particulate dark matter.
 
 ### 7.2 Summary of Findings
 
-**Unified Dynamical and Optical Refraction from Unstretched Space:**
+**Unified Dynamical and Optical Refraction from Causal Area Reciprocity:**
 While isotropic conformal rescaling cancels out of null geodesics and
 leaves only \(\mathcal{O}(u^2)\) scalar stress-energy, TEP's
-unstretched-space temporal metric retains the linear \(\mathcal{O}(u)\)
-intermediate temporal depth along every photon path. Sourced by baryons
+canonical \(\sigma=1\) reciprocal light-cone metric (\(\tilde\gamma_{ij} = A_{\rm loc}^{-2}A_{\rm sp}^2\gamma_{ij}\), \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\), \(M_{\rm lens}/M_{\rm dyn}\equiv 1\))
+restores full linear \(\mathcal{O}(u)\) optical refraction. Sourced by baryons
 on the zero-free-parameter selected two-branch action
 \(P_{,X}=k\sqrt\xi+2\xi\), it supplies both the dynamical Temporal Shear
 on slow matter and the source-independent optical convergence across
-galaxies, clusters (Step 02), strong-lensing delays (Paper 19, Step 64),
-and CMB lensing (Paper 18, Step 21), alongside the bounded
-source-dependent temporal-composite response for evolving sources.
+galaxies (KiDS-1000 \(\chi^2/N = 0.861\), Step 02c), clusters (Step 02),
+strong-lensing delays (Paper 19, Step 68), and CMB lensing (Paper 18, Step 21),
+alongside the bounded source-dependent temporal-composite response for evolving sources.
 
 **The GW170817 "Speed Limit" and Solar-System Screening:**
 While GW170817 constrains disformal cone-tilt propagation speeds to
-\(|c_\gamma - c_g|/c \lesssim 10^{-15}\), the unstretched-space temporal
-metric preserves \(c_{\rm GW}=c_\gamma\) identically because both tensor
-and electromagnetic wave sectors evolve in the same physical ADM lapse
-\(d\tilde t=A(\phi)\,dt\) on the unstretched spatial manifold (\(\Delta t_{\gamma-\rm GW}=0\)),
-and it satisfies Solar-System PPN
-Shapiro bounds via the quadratic-branch kinetic screening
-\(y\sim(r/r_*)^{4/3}\ll10^{-5}\) (Paper 0, Step 57).
+\(|c_\gamma - c_g|/c \lesssim 10^{-15}\), the \(\sigma=1\) metric
+preserves \(c_{\rm GW}=c_\gamma\) identically because both tensor
+and electromagnetic wave sectors share the same wave operator \(\Box_{\rm TEP}\)
+with unit tensor weight \(F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}\) on static \(\gamma_{ij}\) (\(\Delta t_{\gamma-\rm GW}=0\)),
+while exact linear \(\gamma_{\rm PPN}=1\) and \(\beta_{\rm PPN}=1\) at \(B=0\) satisfy Solar-System bounds without residual slip.
 
 **A New Observational Era:** Two regimes for testing the
 time-domain and optical channels are defined: millisecond-scale
@@ -2297,7 +2297,7 @@ multipath bounds on the disformal sector in high-time-resolution
 astrophysics (FRBs, pulsars), variability-conditioned shear residuals
 testing the bounded temporal-composite envelope, and direct cluster,
 strong-lens, and ensemble-stacked cluster gravitational-redshift tests
-of the unstretched-space temporal convergence and conformal potential
+of the reciprocal temporal convergence and conformal potential
 depth (Step 02).
 
 ### 7.3 Future Outlook: Time, Not Mass
@@ -2311,10 +2311,11 @@ to the true nature of the "dark" universe.
 The path forward lies in *Chronometric Lensing*. The field must move
 beyond static mass-mapping and towards
 *chronometric mapping*—measuring the detailed arrival-time structure
-of the universe. The dark-sector tests are the dynamical–lensing mass difference on
-matched low-acceleration systems and the absolute CDM-free lensing
-potential, including $C_\ell^{\phi\phi}$. Lensed-FRB residuals
-separately test the disformal transport sector. The focus of inquiry must shift from searching for missing mass
+of the universe. The dark-sector tests are radial-slope mass-sheet redistribution,
+core kinetic screening, environmental shear, and the absolute CDM-free lensing
+potential, including $C_\ell^{\phi\phi}$ (with $M_{\rm lens}/M_{\rm dyn}\equiv 1$ under Causal Area Reciprocity).
+Lensed-FRB residuals separately test the disformal transport sector.
+The focus of inquiry must shift from searching for missing mass
 to characterizing the dynamical structure of time.
 
 ### 7.4 The Paradigm Shift
@@ -2323,10 +2324,14 @@ Within the operational axioms adopted here, the dynamical and optical
 phenomenology traditionally attributed to a particulate dark sector is
 reinterpreted as the projection of two-metric time transport onto inference
 pipelines that assume isochrony: Temporal Shear governs slow matter
-trajectories, while intermediate temporal depth across unstretched space
-refracts photons (§6.9, Step 02; Papers 18, 19), predicting both the
-baryon-sourced static lensing convergence and a testable single-halo
-dynamical–lensing mass ratio \(M_{\rm lens}^{\rm u.s.}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\).
+trajectories, while under the canonical \(\sigma=1\) reciprocal light-cone
+matter metric (Paper 0 Appendix A5, Step 86), local radial light-cone area
+reciprocity fixes \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and
+\(M_{\rm lens}/M_{\rm dyn}\equiv 1\) identically from one action across
+weak lensing (KiDS-1000 over \(50\text{--}1000\,{\rm kpc}\), covariance-aware \(\chi^2/N=0.86\)), the Bullet Cluster
+(\(\kappa_{\rm tot}=0.503\)), CMB lensing (Paper 18), and strong-lens
+delays (Paper 19), while excluding the minimal lapse-only \(\sigma=0\)
+diagnostic (\(M_{\rm lens}/M_{\rm dyn}\to 1/2\)) at \(\Delta\chi^2=+82.1\).
 The anomalies are real; the claim is that their standard "missing mass"
 interpretation is not unique once the Isochrony Axiom is relaxed.
 
@@ -2336,7 +2341,7 @@ substance, but as the shadow of temporal transport on matter trajectories.
 The observational program outlined herein—time-domain lensing of fast
 transients, precision strong-lens residual timing, source-variability-dependent
 shear consistency tests, and above all the environment-resolved
-dynamical–lensing mass measurement—provides a viable route
+dynamical–lensing parity and baryon-excess suppression measurement ($M_{\rm lens}/M_{\rm dyn}\equiv 1$, with shared $M_{\rm lens}/M_{\rm bar}$ environmental suppression)—provides a viable route
 to distinguish particle dark matter from temporal transport while
 maintaining a conservative baseline anchored to existing
 multi-messenger constraints, thereby offering a decisive, falsifiable
@@ -2344,23 +2349,34 @@ avenue for confronting the dark matter problem.
 
 **Principle:**
 
-#### Updated Operational Interpretation
+#### Cross-Paper Synthesis with Strong-Lensing Time Delays
 
-The later dedicated strong-lensing analysis (TEP-LENS, Paper 19) refines
-the observational implementation used here. In particular, ordinary
-image-arrival delays remain algebraically integrable; the strong-lensing
-test is formulated as an observed-versus-GR-predicted transport residual
-rather than a literal closure violation. The framework presented here is
-consistent with that refinement: Axiom 3 already distinguishes open-path
-differential residuals (the GL observable) from closed-loop holonomy,
-and on the historical isotropic-conformal benchmark (\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)) the static clock-transfer contribution is identified as a
-clock-transfer discrepancy rather than a direct refraction of null
-geodesics. The two papers state one unified answer across both metric realizations: on the isotropic-conformal
-benchmark, the exact additional static-conformal inter-image residual is
-\(0.0\) d (Paper 19, step_56), and every year-scale figure quoted here
-is a reconstruction-space amplitude with the
-spatial-disformal differential channel bounded at the ms–s level; under the canonical unified unstretched-space temporal metric (\(\tilde{\gamma}_{ij}=\gamma_{ij}\) at fixed cosmic epoch; Paper 0 §2.2, §6.9 Step 02, and Paper 19 Step 64), intermediate temporal depth \(-\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch sector \(P_{,X}=k\sqrt\xi+2\xi\) (\(k=16.03\)) directly refracts photons along the line of sight, reproducing both the Bullet Cluster galaxy-peak convergence (\(\kappa_{\rm tot}=0.307\text{--}0.372\)) and the SN Refsdal Fermat delay (\(+330.9\text{ d}\) sheet and \(+221.6\text{--}443.2\text{ d}\) 3-D NFW ray) from \(f_b=0.16\) baryons alone. Readers should consult TEP-LENS for the current canonical
-strong-lensing time-delay formulation.
+Together with the dedicated strong-lensing time-delay analysis (TEP-LENS,
+Paper 19), this framework establishes one unified optical architecture.
+Ordinary image-arrival delays remain algebraically integrable, so the
+strong-lensing observable is formulated as an observed-versus-GR-predicted
+transport residual rather than a closed-loop holonomy violation, consistent
+with Axiom 3's separation between open-path differential residuals and
+closed-loop circulation. Across the metric realizations evaluated from the
+action: on the historical isotropic-conformal benchmark
+(\(\tilde{g}_{\mu\nu}=A^2 g_{\mu\nu}\)), the additional static-conformal
+inter-image residual vanishes identically (\(0.0\) d; Paper 19, Step 56),
+every year-scale figure is a reconstruction-space clock-transfer amplitude,
+and the spatial-disformal differential channel is bounded at the ms–s level;
+under the canonical unified $\sigma=1$ reciprocal temporal metric
+(\(\tilde{\gamma}_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})\gamma_{ij}\) on static
+gravitational 3-space \(\gamma_{ij}\) at fixed cosmic epoch; Paper 0 §2.2
+and Step 86, Section 6.9 Step 02, and Paper 19 Step 64), local radial
+light-cone area reciprocity enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\)
+and \(M_{\rm lens}/M_{\rm dyn}\equiv 1\), so intermediate temporal depth
+\(-2\beta_A u_{\rm grav}(\mathbf{x})\) on the selected two-branch sector
+\(P_{,X}=k\sqrt\xi+2\xi\) (\(k=16.03\)) directly refracts photons along the
+line of sight — reproducing Mistele et al. (2024) KiDS-1000 weak-lensing
+flat rotation curves over \(50\text{--}1000\,{\rm kpc}\) (covariance-aware \(\chi^2/N=0.86\)), the Bullet Cluster galaxy-peak
+convergence (\(\kappa_{\rm tot}=0.503\)), Planck cosmic-web CMB lensing
+(Paper 18, Step 21), and the scalar potential contribution at the supplied
+SN Refsdal image positions (\(+443.2\) d ray / \(+330.9\) d sheet; Paper 19)
+from baryons alone.
 
 ## References
 
@@ -2373,6 +2389,8 @@ Abbott, T. M. C., et al. (DES Collaboration) 2022,
 Abbott, T. M. C., et al. (DES Collaboration) 2026,
 arXiv:2601.14559 (DES Year 6 3×2pt cosmological constraints);
 see also arXiv:2602.10065 (DES Year 6 cosmic shear) and arXiv:2601.15175 (DES Year 6 galaxy–galaxy lensing)
+
+Amendola, L., Kunz, M., & Sapone, D. 2008, *JCAP*, 0804, 013 (arXiv:0704.2421)
 
 Asgari, M., et al. (KiDS Collaboration) 2021, *A&A*, 645, A104
 
@@ -2396,6 +2414,8 @@ Blandford, R. D., & Narayan, R. 1986, *ApJ*, 310, 568
 Boran, S., Desai, S., Kahya, E. O., & Woodard, R. P. 2018,
 *Phys. Rev. D*, 97, 041501 (arXiv:1710.06168)
 
+Brouwer, M. M., et al. 2021, *A&A*, 650, A113 (arXiv:2104.04511)
+
 Bullock, J. S., & Boylan-Kolchin, M. 2017, *ARA&A*, 55,
 343
 
@@ -2409,6 +2429,8 @@ Clifton, T., Ferreira, P. G., Padilla, A., & Skordis, C. 2012,
 
 Clowe, D., et al. 2006, *ApJ*, 648, L109
 
+Collett, T. E., et al. 2018, *Science*, 360, 1342 (arXiv:1806.08300)
+
 Creminelli, P., & Vernizzi, F. 2017, *Phys. Rev. Lett.*, 119,
 251302 (arXiv:1710.05877)
 
@@ -2418,6 +2440,8 @@ Damour, T., & Esposito-Farèse, G. 1992,
 Di Valentino, E., et al. 2021, *Classical Quantum Gravity*, 38,
 153001
 
+Eckert, D., et al. 2019, *A&A*, 621, A40 (arXiv:1810.04164)
+
 Eigenbrod, A., et al. 2008, *A&A*, 490, 933 (arXiv:0810.0011)
 
 Ezquiaga, J. M., & Zumalacárregui, M. 2017,
@@ -2425,6 +2449,8 @@ Ezquiaga, J. M., & Zumalacárregui, M. 2017,
 
 Fian, C., Jiménez-Vicente, J., Mediavilla, E., et al. 2018,
 *ApJ*, 859, 50 (arXiv:1805.09619)
+
+Ghirardini, V., et al. 2019, *A&A*, 627, A19 (arXiv:1810.04153)
 
 Gilman, D., et al. 2016, *MNRAS*, 462, 219 (arXiv:1601.01671)
 
@@ -2453,6 +2479,8 @@ Lintott, C. J., Schawinski, K., Keel, W., et al. 2009, *MNRAS*,
 McGaugh, S. S., et al. 2016, *Phys. Rev. Lett.*, 117, 201101
 
 Milgrom, M. 1983, *ApJ*, 270, 365
+
+Mistele, T., McGaugh, S., Lelli, F., Schombert, J., & Li, P. 2024, *ApJ*, 969, L3, "Indefinitely Flat Circular Velocities and the Baryonic Tully–Fisher Relation from Weak Lensing", doi:10.3847/2041-8213/ad54b0 (arXiv:2406.09685)
 
 Muñoz, J. B., Kovetz, E. D., Dai, L., & Kamionkowski, M. 2016,
 *Phys. Rev. Lett.*, 117, 091301 (arXiv:1605.00008)
@@ -2500,37 +2528,37 @@ J. 2012, *A&A*, 544, A62
 
 Smette, A., Surdej, J., et al. 1992, *ApJ*, 389, 39
 
-Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.18 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
+Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.19 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.28 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
+Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.29 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1)
 
-Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.22 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
+Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.23 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.9 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
+Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
 
-Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.10 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4 — this work)
+Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.11 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4 — this work)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.8 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
+Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.9 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
 
-Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.9 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
+Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.13 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
 
-Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.5 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
+Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.6 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
 
-Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.7 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
+Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.8 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
 
-Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.9 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
+Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.10 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.10 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.11 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
 
-Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.12 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
+Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.13 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.9 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.10 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.7 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.8 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Blind-Prediction Residual Test in Multiply-Imaged Supernovae*. Preprint v0.4 (Lisboa). Zenodo. DOI: [10.5281/zenodo.20572719](https://doi.org/10.5281/zenodo.20572719) (Paper 19)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Blind-Prediction Residual Test in Multiply-Imaged Supernovae*. Preprint v0.5 (Lisboa). Zenodo. DOI: [10.5281/zenodo.20572719](https://doi.org/10.5281/zenodo.20572719) (Paper 19)
 
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Black Holes and the Temporal Horizon*. Preprint v0.4 (Bahrain). Zenodo. DOI: [10.5281/zenodo.21677826](https://doi.org/10.5281/zenodo.21677826) (Paper 28)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Black Holes and the Temporal Horizon*. Preprint v0.5 (Bahrain). Zenodo. DOI: [10.5281/zenodo.21677826](https://doi.org/10.5281/zenodo.21677826) (Paper 28)
 
 Tie, S. S., & Kochanek, C. S. 2018, *MNRAS*, 473, 80
 (arXiv:1707.01908)
@@ -2569,7 +2597,7 @@ github.com/matthewsmawfield
 **License:** This work is licensed under a
 Creative Commons Attribution 4.0 International License.
 
-Version: v0.10 (Tortola) · First published: 19 December 2025 · Last updated: 24 October 2026
+Version: v0.11 (Tortola) · First published: 19 December 2025 · Last updated: 15 December 2026
 
 ## Data Availability & Reproducibility
 
@@ -2609,13 +2637,15 @@ TEP-GL/
 │   ├── steps/
 │   │   ├── step_01_amplitude_ledger.py     # temporal-composite amplitude
 │   │   │                                   # ledger (Boxes 3.2, 3.3, 5.1–5.3)
-│   │   ├── step_02_bullet_cluster_raytrace.py  # Bullet Cluster unstretched-space ray-tracing
-│   │   └── step_02b_bullet_plummer_scan.py     # Plummer gas-smoothing robustness scan
+│   │   ├── step_02_bullet_disformal_raytrace.py  # Bullet Cluster unstretched-space ray-tracing
+│   │   ├── step_02b_bullet_stress_test.py        # Bullet component-model stress test
+│   │   └── step_02c_mistele_covariance_validation.py  # provenance-locked KiDS covariance validation
 │   └── utils/
 ├── results/
 │   ├── step_01_amplitude_ledger.json       # machine-readable ledger output
-│   ├── step_02_bullet_cluster_raytrace.json
-│   └── step_02b_bullet_plummer_scan.json
+│   ├── step_02_bullet_disformal_raytrace.json
+│   ├── step_02b_bullet_stress_test.json
+│   └── step_02c_mistele_covariance_validation.json
 ├── requirements.txt           # Python dependencies
 ├── CITATION.cff               # Citation metadata
 └── README.md                  # Repository documentation
@@ -2632,6 +2662,15 @@ multipath rays of the Box-3.1 toy halo) — is reproduced by
 `scripts/steps/step_01_amplitude_ledger.py`, whose output is
 archived at `results/step_01_amplitude_ledger.json`.
 
+The KiDS-1000 weak-lensing closure quoted in §6.9 is reproduced by
+`scripts/steps/step_02c_mistele_covariance_validation.py`. The step parses the
+full machine-readable Mistele et al. Table 1 circular velocities and Table 2 properly averaged baryonic
+masses under embedded SHA-256 provenance locks, verifies the archived Brouwer et al. ESD
+release, constructs the diagonal published error covariance plus the coherent rank-one
+\(0.1\) dex mass-scale covariance, and archives the complete point-by-point validation at
+`results/step_02c_mistele_covariance_validation.json`. The validated rows span
+\(50\text{--}1000\,\mathrm{kpc}\); the legacy hard-coded Step 02 benchmark is superseded.
+
 ### Data Provenance
 
 This is a theoretical framework paper. Primary data references:
@@ -2639,6 +2678,8 @@ This is a theoretical framework paper. Primary data references:
 - **GW170817:** LIGO/Virgo gravitational wave and EM counterpart data (public)
 
 - **Dark matter phenomenology:** Established lensing results from the literature (fully cited)
+
+- **KiDS-1000 weak lensing:** Archived Mistele et al. (2024) ASCII tables and arXiv source bundles, together with the Brouwer et al. (2021) ESD release, are stored under `data/external/` and SHA-256-locked by Step 02c
 
 - **SPARC database:** For TEP-UCD cross-paper validation
 

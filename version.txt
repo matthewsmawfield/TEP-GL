@@ -1,4 +1,4 @@
-v0.10 (Tortola) — 24 October 2026 — Unstretched-space Bullet Cluster convergence reconstruction and DES Year 6 weak-lensing integration
+v0.11 (Tortola) — 15 December 2026 — Static spatial-extrinsic-curvature closure and shared-cone optical refraction alignment
 
-- Demonstrated that unstretched-space temporal refraction on the zero-free-parameter two-branch kinetic sector reproduces the Bullet Cluster convergence peak and offset morphology from baryons alone while preserving equal gravitational-wave and photon propagation speeds
-- Integrated the completed Dark Energy Survey Year 6 (DES Y6) cosmic-shear and 3x2pt weak-lensing constraints into the source-class shear analysis
+- Demonstrated that the spatial extrinsic-curvature contribution to the effective lapse vanishes identically in the stationary quasistatic limit (K_ij = 0), preserving baryon-only halo refraction while maintaining exact photon-graviton null-cone coincidence
+- Aligned lensing terminology with the standalone two-metric chronometric formulation and synchronized companion citation versions
