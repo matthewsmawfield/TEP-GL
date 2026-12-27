@@ -11,39 +11,41 @@
 
 <p><strong>Test Protocol.</strong> No securely multiply-imaged FRB with a published independent lens model is available at the time of writing, so no lensed-FRB residual is claimed here as evidence. The prediction is instead stated as an identifiable measurement, using the blind-prediction residual of Axiom 3 (Section 2.3):</p>
 
+<div class="equation">
 \[
 R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 \]
+</div>
 
 <p>where \(\Delta t_{ij}^{\rm GR}\) must be frozen from an independent lens model before the timing comparison is performed. Each element below is required for the test to be diagnostic; a measurement missing any one of them cannot discriminate TEP from astrophysical delay structure.</p>
 
 <table class="data-table" style="margin: 15px 0; font-size: 0.9em;">
 <thead>
 <tr>
-    <th>Required element</th>
-    <th>Specification</th>
+ <th>Required element</th>
+ <th>Specification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-    <td><strong>Secure multiple imaging</strong></td>
-    <td>Consistent sub-arcsecond localization and repeated burst morphology across images</td>
+ <td><strong>Secure multiple imaging</strong></td>
+ <td>Consistent sub-arcsecond localization and repeated burst morphology across images</td>
 </tr>
 <tr>
-    <td><strong>Independent lens model</strong></td>
-    <td>Frozen, pre-registered prediction \(\Delta t_{ij}^{\rm GR}\) with propagated model uncertainty</td>
+ <td><strong>Independent lens model</strong></td>
+ <td>Frozen, pre-registered prediction \(\Delta t_{ij}^{\rm GR}\) with propagated model uncertainty</td>
 </tr>
 <tr>
-    <td><strong>Observed delay</strong></td>
-    <td>\(\Delta t_{ij}^{\rm obs}\) at high time resolution, corrected for plasma dispersion</td>
+ <td><strong>Observed delay</strong></td>
+ <td>\(\Delta t_{ij}^{\rm obs}\) at high time resolution, corrected for plasma dispersion</td>
 </tr>
 <tr>
-    <td><strong>Residual</strong></td>
-    <td>\(R_{ij}\), with plasma, microlensing, and host-scattering budgets subtracted (Section 2.3)</td>
+ <td><strong>Residual</strong></td>
+ <td>\(R_{ij}\), with plasma, microlensing, and host-scattering budgets subtracted (Section 2.3)</td>
 </tr>
 <tr>
-    <td><strong>Discriminator</strong></td>
-    <td>Achromatic residual with non-zero ensemble mean, correlated with path environment</td>
+ <td><strong>Discriminator</strong></td>
+ <td>Achromatic residual with non-zero ensemble mean, correlated with path environment</td>
 </tr>
 </tbody>
 </table>
@@ -60,18 +62,18 @@ R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 <h4>Box 5.1: The Einstein Cross Test (Existing Data)</h4>
 <p>The Einstein Cross (Q2237+0305) provides a unique opportunity to test TEP with <em>existing</em> archival data. This quadruply-imaged quasar has:</p>
 <ul>
-    <li><strong>High variability:</strong> The background quasar shows significant optical variability on timescales of weeks to months.</li>
-    <li><strong>Anomalous flux ratios:</strong> The observed image flux ratios deviate from smooth lens model predictions, typically attributed to microlensing by stars in the lens galaxy.</li>
-    <li><strong>Extensive monitoring:</strong> Decades of photometric data exist (OGLE, Gaia, HST).</li>
+ <li><strong>High variability:</strong> The background quasar shows significant optical variability on timescales of weeks to months.</li>
+ <li><strong>Anomalous flux ratios:</strong> The observed image flux ratios deviate from smooth lens model predictions, typically attributed to microlensing by stars in the lens galaxy.</li>
+ <li><strong>Extensive monitoring:</strong> Decades of photometric data exist (OGLE, Gaia, HST).</li>
 </ul>
 
 <p><strong>Amplitude estimate.</strong> Two response routes connect the temporal field to the observed flux ratios, and the bookkeeping of Box 3.2 applies to both. The Jacobian route gives \(\delta\mu/\mu \sim \mu\,\gamma^{\rm TC}\): at magnification \(\mu \sim 10\) this is \(\sim 6\times10^{-6}\) at the reconstruction-space scale and \(\sim10^{-14}\) on the propagating carrier — four orders of magnitude below the observed 10–30% anomalies even at the envelope. The emission-time route gives \(\delta F/F \sim \dot{\nu}\,\delta t_{\rm em}\): for a quasar varying fractionally at \(\dot{\nu} \sim 10\%\) per month, the propagating-carrier delay (\(\lesssim 0.2\) s) contributes \(\delta F/F \sim 10^{-8}\), while a year-scale propagating reading of the clock-transfer map would produce order-unity phase-correlated flux swings that are not observed. The Einstein Cross anomalies therefore remain in the stellar-microlensing regime and are not claimed as a TEP signal at any admissible amplitude.</p>
 
 <p><strong>TEP Prediction:</strong> The discriminating content of this test is the correlation structure, not the anomaly amplitude. If a residual emission-time contrast \(\delta t_{\rm em}\) exists between the four sightlines, the apparent flux-ratio anomaly amplitude scales with the source's instantaneous variability rate:</p>
 <ul>
-    <li>During periods of rapid quasar variability, the temporal-composite contribution to flux ratios is <em>larger</em> (\(\delta F/F \propto \dot{\nu}\,\delta t_{\rm em}\)).</li>
-    <li>During quiescent periods, it regresses toward the smooth-lens prediction.</li>
-    <li>Unlike stellar microlensing, which is uncorrelated with the source's intrinsic state, the temporal contribution is coherent with the quasar's own variability phases—effectively turning "on" during violent source activity.</li>
+ <li>During periods of rapid quasar variability, the temporal-composite contribution to flux ratios is <em>larger</em> (\(\delta F/F \propto \dot{\nu}\,\delta t_{\rm em}\)).</li>
+ <li>During quiescent periods, it regresses toward the smooth-lens prediction.</li>
+ <li>Unlike stellar microlensing, which is uncorrelated with the source's intrinsic state, the temporal contribution is coherent with the quasar's own variability phases—effectively turning "on" during violent source activity.</li>
 </ul>
 
 <p><strong>Status:</strong> This test can be performed immediately using archival OGLE light curves cross-correlated with flux ratio measurements, and it functions quantitatively as a bound: at \(\sim 1\%\) photometric precision and \(\dot{\nu} \sim 10\%\) per month, the absence of a variability-phase-correlated residual bounds any coherent emission-time contrast at \(\delta t_{\rm em} \lesssim\) a few days — sitting between the millisecond propagating carrier and the excluded year-scale propagating reading. Detection of the conservative-baseline carrier itself requires the arrival-time residual protocol of §5.1. This is flagged as a priority archival analysis.</p>
@@ -86,17 +88,17 @@ R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 <h4>Box 5.2: Source-Class-Dependent Shear Covariance</h4>
 <p><strong>Observed Situation:</strong> Current weak-lensing results are survey-dependent: DES Y6 continues to favour a lower \(S_8\) than the combined CMB determination, whereas KiDS-Legacy is statistically consistent with Planck. TEP-GL therefore does not identify a universal mean \(S_8\) offset as its prediction; its distinctive prediction is an additional source-dependent covariance that should track source temporal structure and survey selection.</p>
 <ul>
-    <li><em>Planck</em> CMB (2018): \(S_8 = 0.834 \pm 0.016\)</li>
-    <li>DES Y6 (2026): \(S_8 = 0.789 \pm 0.012\), \(\sim 2.6\sigma\) in 1D \(S_8\) (\(1.8\sigma\) full parameter space) from combined Planck+ACT+SPT</li>
-    <li>KiDS-Legacy (2025): \(S_8 = 0.815^{+0.016}_{-0.021}\), \(0.73\sigma\) from Planck</li>
+ <li><em>Planck</em> CMB (2018): \(S_8 = 0.834 \pm 0.016\)</li>
+ <li>DES Y6 (2026): \(S_8 = 0.789 \pm 0.012\), \(\sim 2.6\sigma\) in 1D \(S_8\) (\(1.8\sigma\) full parameter space) from combined Planck+ACT+SPT</li>
+ <li>KiDS-Legacy (2025): \(S_8 = 0.815^{+0.016}_{-0.021}\), \(0.73\sigma\) from Planck</li>
 </ul>
 
 <p><strong>TEP Interpretation:</strong> Previous iterations of TEP considered secular source evolution as a driver for coherent shear offsets, but the magnitude (\(\sim 10^{-6}\)) is too small to explain the 5% tension. The stochastic-shear covariance term is likewise bounded: \(\gamma_{\rm TC}^{2}/\sigma_{\rm sh}^{2} \sim 4\times10^{-12}\) relative to shape noise at the reconstruction-space scale, so this channel does not resolve the \(S_8\) tension; its role is diagnostic — a source-dependent covariance signature whose presence, not its magnitude, is the observable.</p>
 
 <p><strong>Mechanism:</strong> Standard maximum-likelihood estimators weight data by the inverse covariance (\(C^{-1}\)). Standard analyses assume shear noise is dominated by random galaxy orientations ("shape noise"). If the covariance matrix omits a source-dependent kinematic term (\(\sigma^2_{\mu}\)), the relative weighting of high-variance regions such as cluster outskirts is misspecified, and the recovered clustering amplitude is biased.</p>
 <ul>
-    <li><strong>Source-Dependent:</strong> Correlated with galaxy type and redshift (via proper motion).</li>
-    <li><strong>Unmodeled:</strong> Not present in standard covariance matrices.</li>
+ <li><strong>Source-Dependent:</strong> Correlated with galaxy type and redshift (via proper motion).</li>
+ <li><strong>Unmodeled:</strong> Not present in standard covariance matrices.</li>
 </ul>
 
 <p><strong>Result:</strong> Unmodeled excess variance in the likelihood analysis acts as a potential source of systematic bias. However, a zero-mean covariance term does not by itself determine the sign of the inferred \(S_8\) shift; establishing the direction requires an explicit estimator-level calculation for each survey pipeline, which is not carried out here. The CMB, being static, carries no such kinematic covariance term.</p>
@@ -111,46 +113,46 @@ R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 <table class="comparison-table">
 <thead>
 <tr>
-    <th>Observable</th>
-    <th>Particle DM Prediction</th>
-    <th>TEP-GL Prediction</th>
+ <th>Observable</th>
+ <th>Particle DM Prediction</th>
+ <th>TEP-GL Prediction</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-    <td><strong>Lensed FRB timing</strong></td>
-    <td>GR lens delays from baryons, particle dark matter and substructure; no TEP-specific residual correlated with temporal-field environment after lens-model controls</td>
-    <td>Achromatic <em>residual</em> anomaly (ms-scale)</td>
+ <td><strong>Lensed FRB timing</strong></td>
+ <td>GR lens delays from baryons, particle dark matter and substructure; no TEP-specific residual correlated with temporal-field environment after lens-model controls</td>
+ <td>Achromatic <em>residual</em> anomaly (ms-scale)</td>
 </tr>
 <tr>
-    <td><strong>Source-dependent Shear</strong></td>
-    <td>No TEP-specific source-temporal correlation after intrinsic-alignment, selection and measurement-systematic controls</td>
-    <td><strong>Excess Scatter</strong> (noise scales with \(\mu_s\); bounded amplitude per Box 3.2)</td>
+ <td><strong>Source-dependent Shear</strong></td>
+ <td>No TEP-specific source-temporal correlation after intrinsic-alignment, selection and measurement-systematic controls</td>
+ <td><strong>Excess Scatter</strong> (noise scales with \(\mu_s\); bounded amplitude per Box 3.2)</td>
 </tr>
 <tr>
-    <td><strong>Source variability–lens mass correlation</strong></td>
-    <td>None (mass is source-independent)</td>
-    <td>Source-class-dependent reconstruction residual correlated with source temporal structure; amplitude determined by \(\kappa_{\rm lens}\) and the environmental transfer function</td>
+ <td><strong>Source variability–lens mass correlation</strong></td>
+ <td>None (mass is source-independent)</td>
+ <td>Source-class-dependent reconstruction residual correlated with source temporal structure; amplitude determined by \(\kappa_{\rm lens}\) and the environmental transfer function</td>
 </tr>
 <tr>
-    <td><strong>CMB lensing</strong></td>
-    <td>Standard convergence</td>
-    <td>Source-dependent temporal-composite term absent at leading order; under the canonical $\sigma=1$ reciprocal metric on the selected two-branch action, reciprocal optical depth boosts baryon-only cosmic-web $C_\ell^{\phi\phi}$ by $9.4\times$–$129\times$, recovering the Planck lensing amplitude without CDM (Paper 18, Step 21)</td>
+ <td><strong>CMB lensing</strong></td>
+ <td>Standard convergence</td>
+ <td>Source-dependent temporal-composite term absent at leading order; under the canonical $\sigma=1$ reciprocal metric on the selected two-branch action, reciprocal optical depth boosts baryon-only cosmic-web $C_\ell^{\phi\phi}$ by $9.4\times$–$129\times$, recovering the Planck lensing amplitude without CDM (Paper 18, Step 21)</td>
 </tr>
 <tr>
-    <td><strong>Galaxy weak lensing</strong></td>
-    <td>Source-independent shear consistent with the physical mass distribution; no TEP-specific source-temporal covariance</td>
-    <td>Isothermal-halo convergence $\kappa(b)\propto 1/b$ from canonical $\sigma=1$ reciprocal optical depth on the low-gradient $k\sqrt\xi$ branch, plus bounded source-class-dependent temporal-composite covariance for evolving sources</td>
+ <td><strong>Galaxy weak lensing</strong></td>
+ <td>Source-independent shear consistent with the physical mass distribution; no TEP-specific source-temporal covariance</td>
+ <td>Isothermal-halo convergence $\kappa(b)\propto 1/b$ from canonical $\sigma=1$ reciprocal optical depth on the low-gradient $k\sqrt\xi$ branch, plus bounded source-class-dependent temporal-composite covariance for evolving sources</td>
 </tr>
 <tr>
-    <td><strong>Chromatic dependence</strong></td>
-    <td>None</td>
-    <td>None (both achromatic)</td>
+ <td><strong>Chromatic dependence</strong></td>
+ <td>None</td>
+ <td>None (both achromatic)</td>
 </tr>
 <tr>
-    <td><strong>Direct detection experiments</strong></td>
-    <td>Expected signal (WIMP recoil accounting for lensing/rotation/CMB)</td>
-    <td>No particulate signal; dynamical Temporal Shear and canonical $\sigma=1$ reciprocal optical refraction account for rotation curves, wide binaries, cluster lensing, and CMB lensing from baryons and the selected two-branch scalar action</td>
+ <td><strong>Direct detection experiments</strong></td>
+ <td>Expected signal (WIMP recoil accounting for lensing/rotation/CMB)</td>
+ <td>No particulate signal; dynamical Temporal Shear and canonical $\sigma=1$ reciprocal optical refraction account for rotation curves, wide binaries, cluster lensing, and CMB lensing from baryons and the selected two-branch scalar action</td>
 </tr>
 </tbody>
 </table>
@@ -162,17 +164,17 @@ R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 <p>TEP-GL is a falsifiable hypothesis. The following observations would exclude specific regimes or the framework entirely:</p>
 
 <ol>
-    <li><strong>conservative baseline Exclusion:</strong> If precision timing of strongly lensed FRBs yields achromatic residuals consistent with zero to better than 0.1 ms across diverse lens environments, the conservative baseline parameter space is excluded.</li>
-    
-    <li><strong>Universal Shear Scatter:</strong> If the intrinsic scatter of weak-lensing shear measurements, after correcting for measurement noise, equals the standard delay-map prediction \(\gamma^{\rm std}=\mu_s\,\partial_j\Delta T_{\rm Fermat}\) across all source kinematic classes — i.e., no residual above the baseline — the stochastic temporal shear mechanism is excluded at that precision.</li>
+ <li><strong>Conservative Baseline Exclusion:</strong> If precision timing of strongly lensed FRBs yields achromatic residuals consistent with zero to better than 0.1 ms across diverse lens environments, the conservative baseline parameter space is excluded.</li>
+ 
+ <li><strong>Universal Shear Scatter:</strong> If the intrinsic scatter of weak-lensing shear measurements, after correcting for measurement noise, equals the standard delay-map prediction \(\gamma^{\rm std}=\mu_s\,\partial_j\Delta T_{\rm Fermat}\) across all source kinematic classes — i.e., no residual above the baseline — the stochastic temporal shear mechanism is excluded at that precision.</li>
 
-    <li><strong>CMB-Galaxy Agreement:</strong> CMB–galaxy agreement below 1%, after source and survey controls, excludes a temporal-composite contribution above that level. CMB lensing directly constrains the physical deflection potential, independent of galaxy-source variability. A CDM-free TEP model that cannot reproduce this potential fails the proposed dark-sector replacement, even if its dynamical phantom-mass channel survives as a separate response. Persistent lensing–dynamics agreement in low-acceleration systems also bounds the shear share of the dynamical anomaly.</li>
+ <li><strong>CMB-Galaxy Agreement:</strong> CMB–galaxy agreement below 1%, after source and survey controls, excludes a temporal-composite contribution above that level. CMB lensing directly constrains the physical deflection potential, independent of galaxy-source variability. A CDM-free TEP model that cannot reproduce this potential fails the proposed dark-sector replacement, even if its dynamical phantom-mass channel survives as a separate response. Persistent lensing–dynamics agreement in low-acceleration systems also bounds the shear share of the dynamical anomaly.</li>
 
-    <li><em>Phantom Mass and Dynamical–Lensing Parity (decisive):</em> Under the unified local covariant closure (\(\sigma=1\), Paper 0 Step 86; \(\tilde g_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu + A_{\rm loc}^{-2}A_{\rm sp}^2\Pi_{\mu\nu}\)), local radial light-cone area reciprocity uniquely enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and exact dynamical–lensing parity \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) across isolated galaxies, clusters, and strong lenses—strongly discriminating against both the isotropic-conformal limit (\(g_{\rm lens}^{\rm iso}\simeq g_{\rm bar}\)) and the minimal lapse-only benchmark (\(\sigma=0\), \(M_{\rm lens}^{\sigma=0}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), excluded by the covariance-aware KiDS-1000 validation over \(50\text{--}1000\,{\rm kpc}\) at \(\Delta\chi^2=+82.1\)). Environment- and acceleration-resolved comparison of rotation-curve and weak-lensing mass on isolated versus cluster-embedded galaxies tests this baryon-only closure with zero per-halo dark-matter parameters (§6.9).</li>
-    
-    <li><strong>Chromatic Anomaly:</strong> If any timing or morphological anomaly shows wavelength dependence after correction for plasma dispersion and dust, the achromatic prediction of two-metric coupling is falsified. This would indicate conventional astrophysical systematics rather than metric effects.</li>
-    
-    <li><strong>Direct Detection:</strong> A confirmed detection of dark matter particles that quantitatively accounts for the relevant lensing, rotation-curve, and CMB phenomenology would falsify the strong TEP dark-sector ontology. Detection of an exotic particle that does not account for these observations would not by itself falsify TEP; the particle would be an additional component, and TEP would then be tested by whether temporal-transport geometry still predicts residuals unaccounted for by the particle model.</li>
+ <li><em>Phantom Mass and Dynamical–Lensing Parity (decisive):</em> Under the unified local covariant closure (\(\sigma=1\), Paper 0 Step 86; \(\tilde g_{\mu\nu}=-A_{\rm loc}^2 U_\mu U_\nu + A_{\rm loc}^{-2}A_{\rm sp}^2\Pi_{\mu\nu}\)), local radial light-cone area reciprocity uniquely enforces \(\Psi_{\rm sp}\equiv\Phi_{\rm dyn}\) and exact dynamical–lensing parity \(M_{\rm lens}/M_{\rm dyn}\equiv 1\) across isolated galaxies, clusters, and strong lenses—strongly discriminating against both the isotropic-conformal limit (\(g_{\rm lens}^{\rm iso}\simeq g_{\rm bar}\)) and the minimal lapse-only benchmark (\(\sigma=0\), \(M_{\rm lens}^{\sigma=0}/M_{\rm dyn}=(1+\beta_A^2 y_{\rm eff})/(1+2\beta_A^2 y_{\rm eff})\to 1/2\), excluded by the covariance-aware KiDS-1000 validation over \(50\text{--}1000\,{\rm kpc}\) at \(\Delta\chi^2=+82.1\)). Environment- and acceleration-resolved comparison of rotation-curve and weak-lensing mass on isolated versus cluster-embedded galaxies tests this baryon-only closure with zero per-halo dark-matter parameters (§6.9).</li>
+ 
+ <li><strong>Chromatic Anomaly:</strong> If any timing or morphological anomaly shows wavelength dependence after correction for plasma dispersion and dust, the achromatic prediction of two-metric coupling is falsified. This would indicate conventional astrophysical systematics rather than metric effects.</li>
+ 
+ <li><strong>Direct Detection:</strong> A confirmed detection of dark matter particles that quantitatively accounts for the relevant lensing, rotation-curve, and CMB phenomenology would falsify the strong TEP dark-sector ontology. Detection of an exotic particle that does not account for these observations would not by itself falsify TEP; the particle would be an additional component, and TEP would then be tested by whether temporal-transport geometry still predicts residuals unaccounted for by the particle model.</li>
 </ol>
 
 <p>Joint satisfaction of these null thresholds excludes the distinctive chronometric and temporal-composite predictions at the amplitudes specified here. The coherent scalar-backreaction sector is separately tested by CMB and galaxy lensing consistency against its frozen HC/GL prediction. The framework does not claim immunity from observation; the claim is that the observations required to test TEP have not yet been performed with sufficient precision.</p>
@@ -187,32 +189,32 @@ R_{ij} = \Delta t_{ij}^{\rm obs} - \Delta t_{ij}^{\rm GR},
 </thead>
 <tbody>
 <tr>
-    <td><strong>Lensed FRB Timing</strong></td>
-    <td>≥10 lensed FRBs</td>
-    <td>&lt;0.1 ms timing</td>
-    <td>95% upper bound on ensemble achromatic residual amplitude below 0.1 ms</td>
-    <td>conservative baseline</td>
+ <td><strong>Lensed FRB Timing</strong></td>
+ <td>≥10 lensed FRBs</td>
+ <td>&lt;0.1 ms timing</td>
+ <td>95% upper bound on ensemble achromatic residual amplitude below 0.1 ms</td>
+ <td>Conservative baseline</td>
 </tr>
 <tr>
-    <td><strong>Shear-Variability Correlation</strong></td>
-    <td>≥1000 lenses per class</td>
-    <td>&lt;0.5% shear scatter</td>
-    <td>No correlation at &gt;3σ</td>
-    <td>temporal-composite dynamic channel</td>
+ <td><strong>Shear-Variability Correlation</strong></td>
+ <td>≥1000 lenses per class</td>
+ <td>&lt;0.5% shear scatter</td>
+ <td>No correlation at &gt;3σ</td>
+ <td>temporal-composite dynamic channel</td>
 </tr>
 <tr>
-    <td><strong>CMB-Galaxy \(S_8\) Tension</strong></td>
-    <td>CMB-S4 + LSST</td>
-    <td>&lt;1% \(S_8\) agreement</td>
-    <td>Statistically consistent agreement (&lt; 1\(\sigma\))</td>
-    <td>temporal-composite contribution above 1%</td>
+ <td><strong>CMB-Galaxy \(S_8\) Tension</strong></td>
+ <td>CMB-S4 + LSST</td>
+ <td>&lt;1% \(S_8\) agreement</td>
+ <td>Statistically consistent agreement (&lt; 1\(\sigma\))</td>
+ <td>temporal-composite contribution above 1%</td>
 </tr>
 <tr>
-    <td><strong>Variability-Mass Correlation</strong></td>
-    <td>≥100 lenses with varied sources</td>
-    <td>10% mass precision</td>
-    <td>No correlation at &gt;3σ</td>
-    <td>Source-dependent reconstruction channel</td>
+ <td><strong>Variability-Mass Correlation</strong></td>
+ <td>≥100 lenses with varied sources</td>
+ <td>10% mass precision</td>
+ <td>No correlation at &gt;3σ</td>
+ <td>Source-dependent reconstruction channel</td>
 </tr>
 </tbody>
 </table>

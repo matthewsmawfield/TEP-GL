@@ -140,95 +140,132 @@
       "kinetic_sector": "selected two-branch P_,X = k sqrt(xi) + 2 xi, k = 16.03 (zero free parameters)",
       "c_GW_equals_c_gamma": true,
       "negative_moat_present": false,
-      "kap_u_min_across_field": 0.009114539801985152,
+      "kap_u_min_across_field": 0.009085113371187363,
       "bullet_half_peak_x_mpc": 0.3520833333333333,
       "bullet_half_peak_y_mpc": 0.0,
       "sightlines": {
         "bullet_galaxy_peak": {
           "kappa_bar": 0.24131798447446434,
-          "kappa_temporal_1x": 0.13097063213098728,
-          "kappa_temporal_2x": 0.26194126426197456,
-          "kappa_total_1x": 0.37228861660545165,
-          "kappa_total_2x": 0.5032592487364389
+          "kappa_temporal_1x": 0.13091461001455187,
+          "kappa_temporal_2x": 0.26182922002910375,
+          "kappa_total_1x": 0.37223259448901624,
+          "kappa_total_2x": 0.5031472045035681
         },
         "bullet_gas_peak": {
           "kappa_bar": 0.1615821485156956,
-          "kappa_temporal_1x": 0.12206818225362895,
-          "kappa_temporal_2x": 0.2441363645072579,
-          "kappa_total_1x": 0.28365033076932455,
-          "kappa_total_2x": 0.4057185130229535
+          "kappa_temporal_1x": 0.12201072790542214,
+          "kappa_temporal_2x": 0.24402145581084428,
+          "kappa_total_1x": 0.28359287642111775,
+          "kappa_total_2x": 0.40560360432653986
         },
         "empty_midpoint": {
           "kappa_bar": 0.08437005657692996,
-          "kappa_temporal_1x": 0.07660178200699928,
-          "kappa_temporal_2x": 0.15320356401399857,
-          "kappa_total_1x": 0.16097183858392924,
-          "kappa_total_2x": 0.2375736205909285
+          "kappa_temporal_1x": 0.07655709499396846,
+          "kappa_temporal_2x": 0.1531141899879369,
+          "kappa_total_1x": 0.16092715157089843,
+          "kappa_total_2x": 0.23748424656486689
         },
         "main_galaxy_peak": {
           "kappa_bar": 0.4384409024026784,
-          "kappa_temporal_1x": 0.222363575560709,
-          "kappa_temporal_2x": 0.444727151121418,
-          "kappa_total_1x": 0.6608044779633874,
-          "kappa_total_2x": 0.8831680535240964
+          "kappa_temporal_1x": 0.22228806013077493,
+          "kappa_temporal_2x": 0.44457612026154986,
+          "kappa_total_1x": 0.6607289625334534,
+          "kappa_total_2x": 0.8830170226642282
         },
         "main_gas_peak": {
           "kappa_bar": 0.2609700587955476,
-          "kappa_temporal_1x": 0.16084274015798974,
-          "kappa_temporal_2x": 0.3216854803159795,
-          "kappa_total_1x": 0.4218127989535373,
-          "kappa_total_2x": 0.5826555391115271
+          "kappa_temporal_1x": 0.16077986474315825,
+          "kappa_temporal_2x": 0.3215597294863165,
+          "kappa_total_1x": 0.42174992353870583,
+          "kappa_total_2x": 0.5825297882818641
         }
       },
       "morphology_and_contrast": {
-        "galaxy_to_saddle_ratio_1x": 2.3127561931358804,
-        "galaxy_to_saddle_ratio_2x": 2.1183296675980166,
-        "galaxy_to_gas_ratio_1x": 1.312491388942575,
-        "galaxy_to_gas_ratio_2x": 1.2404148013525995,
-        "saddle_dip_below_linear_interp_2x": 0.21691526028876768
+        "galaxy_to_saddle_ratio_1x": 2.313050289248577,
+        "galaxy_to_saddle_ratio_2x": 2.1186550762058127,
+        "galaxy_to_gas_ratio_1x": 1.3125597482789872,
+        "galaxy_to_gas_ratio_2x": 1.240489973798405,
+        "saddle_dip_below_linear_interp_2x": 0.2168911578501871
       },
       "bullet_subcluster_aperture_profile": [
         {
           "R_aperture_kpc": 60.0,
           "mean_kappa_bar": 0.13209639879542495,
-          "mean_kappa_total_1x": 0.22320843897351134,
-          "mean_kappa_total_2x": 0.3143204791515977,
-          "mean_kappa_total_2x_plus_clock_slope_envelope": 1.136819036592084,
-          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.3156098675860773
+          "mean_kappa_total_1x": 0.22316253202359038,
+          "mean_kappa_total_2x": 0.31422866525175586,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 1.1367272226922422,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.3155843777131609
         },
         {
           "R_aperture_kpc": 100.0,
           "mean_kappa_bar": 0.08654930002735009,
-          "mean_kappa_total_1x": 0.15845675586525046,
-          "mean_kappa_total_2x": 0.2303642117031508,
-          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.9392983949710754,
-          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.6682311087590995
+          "mean_kappa_total_1x": 0.1584152552983169,
+          "mean_kappa_total_2x": 0.23028121056928372,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.9392153938372081,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 0.668172060494981
         },
         {
           "R_aperture_kpc": 150.0,
           "mean_kappa_bar": 0.0585047591009294,
-          "mean_kappa_total_1x": 0.11714141104505689,
-          "mean_kappa_total_2x": 0.17577806298918439,
-          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.7158008092187605,
-          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 1.2047673024657088
+          "mean_kappa_total_1x": 0.11710287761581448,
+          "mean_kappa_total_2x": 0.17570099613069956,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.7157237423602758,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 1.2046375909174536
         },
         {
           "R_aperture_kpc": 250.0,
           "mean_kappa_bar": 0.04269516274307412,
-          "mean_kappa_total_1x": 0.09213925848158001,
-          "mean_kappa_total_2x": 0.1415833542200859,
-          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.45295949856263873,
-          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 2.1220831078674194
+          "mean_kappa_total_1x": 0.09210304867769606,
+          "mean_kappa_total_2x": 0.141510934612318,
+          "mean_kappa_total_2x_plus_clock_slope_envelope": 0.4528870789548708,
+          "enclosed_lensing_mass_2x_plus_envelope_1e14_Msun": 2.1217438271440647
         }
       ],
       "gas_dominant_surface_density_control": {
-        "kappa_bar_at_bullet_gas": 0.4313649657376792,
-        "kappa_bar_at_bullet_galaxy": 0.15981142430969691,
+        "symmetric_pre_merger_envelopes": true,
+        "eps_reg": 0.001,
+        "clock_slope_multiplier_ys_over_sqrt2": 5.2586117103281165,
+        "kappa_bar_at_bullet_gas": 0.43088212818894434,
+        "kappa_bar_at_bullet_galaxy": 0.12843601170718846,
+        "kappa_bar_gas_to_galaxy_ratio": 3.3548388996326035,
+        "kappa_local_2x_at_bullet_gas": 0.4213577945247225,
+        "kappa_local_2x_at_bullet_galaxy": 0.17098489702935407,
+        "local_2x_gas_to_galaxy_ratio": 2.464298320174941,
+        "kappa_env_sym_at_bullet_gas": 0.16056602391490155,
+        "kappa_env_sym_at_bullet_galaxy": 0.8958590297285505,
+        "envelope_fraction_at_bullet_galaxy": 0.7494972524001022,
         "baryonic_gr_peaks_on_gas": true,
-        "kappa_tep_sigma1_plus_envelope_at_gas": 0.9587703633728607,
-        "kappa_tep_sigma1_plus_envelope_at_galaxy": 1.2593135468861023,
+        "kappa_tep_sigma1_plus_envelope_at_gas": 1.0128059466285684,
+        "kappa_tep_sigma1_plus_envelope_at_galaxy": 1.195279938465093,
+        "kappa_tep_sigma1_plus_envelope_at_main_galaxy": 1.7680365188552174,
+        "kappa_tep_sigma1_plus_envelope_at_main_gas": 1.6722949229984128,
         "tep_peak_relocated_to_galaxies": true,
-        "tep_bullet_half_peak_x_mpc": 0.3520833333333333
+        "tep_bullet_half_peak_x_mpc": 0.3520833333333333,
+        "tep_main_half_peak_x_mpc": -0.32499999999999996,
+        "bullet_enclosed_mass_lt250kpc_1e14_Msun": 2.1736703868420246,
+        "main_enclosed_mass_lt250kpc_1e14_Msun": 4.0758170367535875,
+        "bullet_mean_kappa_lt250kpc": 0.4639708241464095,
+        "main_mean_kappa_lt250kpc": 0.869984796710567
+      },
+      "exact_3d_nonlinear_aqual_pde_verification": {
+        "n_grid": 64,
+        "box_mpc": 3.2,
+        "grid_spacing_kpc": 50.00000000000001,
+        "eps_reg": 0.001,
+        "periodic_zero_mean_box": true,
+        "scope_note": "Matched-BC differential curl test (exact 3D nonlinear AQUAL PDE vs algebraic QUMOND on identical periodic 64^3 discrete operators) for the local post-merger static two-branch shear only; excludes the collisionless pre-merger clock-slope envelope.",
+        "iterations": 27,
+        "relative_pde_residual": 0.0004978364872816563,
+        "core_1p6mpc_rel_rms_pde_vs_qumond": 0.02494350433465076,
+        "bullet_galaxy_kappa_2x_pde": 0.12260761512758044,
+        "bullet_galaxy_kappa_2x_qumond": 0.12537049999302832,
+        "bullet_galaxy_ratio_pde_over_qumond": 0.9779622409928849,
+        "bullet_gas_kappa_2x_pde": 0.30493499215238373,
+        "bullet_gas_kappa_2x_qumond": 0.32341308200518726,
+        "bullet_gas_over_galaxy_ratio_pde": 2.4870803647479884,
+        "main_galaxy_kappa_2x_pde": 0.3299501353276877,
+        "main_galaxy_kappa_2x_qumond": 0.34092933147411303,
+        "main_galaxy_ratio_pde_over_qumond": 0.9677962699807805
       },
       "mistele_2024_kids1000_weak_lensing_benchmark": {
         "status": "provenance_locked_rank_one_mass_covariance",

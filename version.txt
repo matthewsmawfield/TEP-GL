@@ -1,4 +1,5 @@
-v0.11 (Tortola) — 15 December 2026 — Static spatial-extrinsic-curvature closure and shared-cone optical refraction alignment
+v0.12 (Tortola) — 27 December 2026 — 3D nonlinear AQUAL PDE verification and symmetric Bullet Cluster closure
 
-- Demonstrated that the spatial extrinsic-curvature contribution to the effective lapse vanishes identically in the stationary quasistatic limit (K_ij = 0), preserving baryon-only halo refraction while maintaining exact photon-graviton null-cone coincidence
-- Aligned lensing terminology with the standalone two-metric chronometric formulation and synchronized companion citation versions
+- Added a matched-boundary-condition 64^3 3D convex nonlinear two-branch AQUAL PDE curl test for the local post-merger static shear in the Bullet Cluster, confirming 4.98e-4 relative residual convergence and 2.49% RMS agreement with algebraic QUMOND across the central 1.6 Mpc core, with consistent eps_reg = 1e-3 across solvers.
+- Applied Paper 18's zero-parameter collisionless clock-slope envelope symmetrically to both clusters in a gas-dominant Clowe et al. (2006) geometry, relocating both lensing peaks onto the galaxy centroids and matching enclosed lensing masses.
+- Aligned cross-paper references with the unified sigma = 1 reciprocal lensing framework of Paper 0 (Jakarta) and standardized equation boxing and numbering.

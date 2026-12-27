@@ -1,25 +1,25 @@
-    <h2>Data Availability & Reproducibility</h2>
-    
-    <div class="reproducibility-box" style="background: #f5f5f5; padding: 1.5em; margin: 1em 0; border-left: 4px solid #2c5aa0;">
-        <p>
-            This work follows open-science practices. This is a theoretical framework paper developing 
-            the TEP-GL (Temporal Equivalence Principle - Gravitational Lensing) model. The analysis builds 
-            upon established dark matter phenomenology from the literature and derives new observational 
-            predictions from first principles.
-        </p>
-    </div>
+ <h2>Data Availability & Reproducibility</h2>
+ 
+ <div class="reproducibility-box" style="background: #f5f5f5; padding: 1.5em; margin: 1em 0; border-left: 4px solid #2c5aa0;">
+ <p>
+ This work follows open-science practices. This is a theoretical framework paper developing 
+ the TEP-GL (Temporal Equivalence Principle - Gravitational Lensing) model. The analysis builds 
+ upon established dark matter phenomenology from the literature and derives new observational 
+ predictions from first principles.
+ </p>
+ </div>
 
-    <h3>Repository & Code</h3>
-    <p>
-        <strong>GitHub Repository:</strong> <a href="https://github.com/matthewsmawfield/TEP-GL">github.com/matthewsmawfield/TEP-GL</a>
-    </p>
-    <p>
-        The repository contains the complete theoretical framework, mathematical derivations, 
-        and observational predictions for the TEP-GL model.
-    </p>
+ <h3>Repository & Code</h3>
+ <p>
+ <strong>GitHub Repository:</strong> <a href="https://github.com/matthewsmawfield/TEP-GL">github.com/matthewsmawfield/TEP-GL</a>
+ </p>
+ <p>
+ The repository contains the complete theoretical framework, mathematical derivations, 
+ and observational predictions for the TEP-GL model.
+ </p>
 
-    <h4>Repository Structure</h4>
-    <pre><code>TEP-GL/
+ <h4>Repository Structure</h4>
+ <pre><code>TEP-GL/
 ├── manuscripts/               # Markdown manuscript sources
 │   └── manuscript-tep-gl.md
 ├── site/
@@ -53,45 +53,45 @@
 ├── CITATION.cff               # Citation metadata
 └── README.md                  # Repository documentation</code></pre>
 
-    <p>
-        The amplitude bookkeeping quoted in Boxes 3.2, 3.3 and 5.1–5.3 — the
-        source proper motion, the reconstruction-space and propagating-carrier
-        temporal-composite amplitudes, the standard delay-map baseline
-        \(\gamma^{\rm std}=\mu_s\,\partial_\theta\Delta T_{\rm Fermat}\) of
-        §3.4/§5.2, the delay-field amplitude probed by
-        each falsification threshold, and the exact-one-form cancellation audit
-        of §3.1.3 (the endpoint-determination of the shear integral on two
-        multipath rays of the Box-3.1 toy halo) — is reproduced by
-        <code>scripts/steps/step_01_amplitude_ledger.py</code>, whose output is
-        archived at <code>results/step_01_amplitude_ledger.json</code>.
-    </p>
+ <p>
+ The amplitude bookkeeping quoted in Boxes 3.2, 3.3 and 5.1–5.3 — the
+ source proper motion, the reconstruction-space and propagating-carrier
+ temporal-composite amplitudes, the standard delay-map baseline
+ \(\gamma^{\rm std}=\mu_s\,\partial_\theta\Delta T_{\rm Fermat}\) of
+ §3.4/§5.2, the delay-field amplitude probed by
+ each falsification threshold, and the exact-one-form cancellation audit
+ of §3.1.3 (the endpoint-determination of the shear integral on two
+ multipath rays of the Box-3.1 toy halo) — is reproduced by
+ <code>scripts/steps/step_01_amplitude_ledger.py</code>, whose output is
+ archived at <code>results/step_01_amplitude_ledger.json</code>.
+ </p>
 
-    <p>
-        The KiDS-1000 weak-lensing closure quoted in §6.9 is reproduced by
-        <code>scripts/steps/step_02c_mistele_covariance_validation.py</code>. The step parses the
-        full machine-readable Mistele et al. Table 1 circular velocities and Table 2 properly averaged baryonic
-        masses under embedded SHA-256 provenance locks, verifies the archived Brouwer et al. ESD
-        release, constructs the diagonal published error covariance plus the coherent rank-one
-        \(0.1\) dex mass-scale covariance, and archives the complete point-by-point validation at
-        <code>results/step_02c_mistele_covariance_validation.json</code>. The validated rows span
-        \(50\text{--}1000\,\mathrm{kpc}\); the legacy hard-coded Step 02 benchmark is superseded.
-    </p>
+ <p>
+ The KiDS-1000 weak-lensing closure quoted in §6.9 is reproduced by
+ <code>scripts/steps/step_02c_mistele_covariance_validation.py</code>. The step parses the
+ full machine-readable Mistele et al. Table 1 circular velocities and Table 2 properly averaged baryonic
+ masses under embedded SHA-256 provenance locks, verifies the archived Brouwer et al. ESD
+ release, constructs the diagonal published error covariance plus the coherent rank-one
+ \(0.1\) dex mass-scale covariance, and archives the complete point-by-point validation at
+ <code>results/step_02c_mistele_covariance_validation.json</code> across
+ \(50\text{--}1000\,\mathrm{kpc}\).
+ </p>
 
-    <h3>Data Provenance</h3>
-    <p>
-        This is a theoretical framework paper. Primary data references:
-    </p>
-    <ul>
-        <li><strong>GW170817:</strong> LIGO/Virgo gravitational wave and EM counterpart data (public)</li>
-        <li><strong>Dark matter phenomenology:</strong> Established lensing results from the literature (fully cited)</li>
-        <li><strong>KiDS-1000 weak lensing:</strong> Archived Mistele et al. (2024) ASCII tables and arXiv source bundles, together with the Brouwer et al. (2021) ESD release, are stored under <code>data/external/</code> and SHA-256-locked by Step 02c</li>
-        <li><strong>SPARC database:</strong> For TEP-UCD cross-paper validation</li>
-    </ul>
+ <h3>Data Provenance</h3>
+ <p>
+ This is a theoretical framework paper. Primary data references:
+ </p>
+ <ul>
+ <li><strong>GW170817:</strong> LIGO/Virgo gravitational wave and EM counterpart data (public)</li>
+ <li><strong>Dark matter phenomenology:</strong> Established lensing results from the literature (fully cited)</li>
+ <li><strong>KiDS-1000 weak lensing:</strong> Archived Mistele et al. (2024) ASCII tables and arXiv source bundles, together with the Brouwer et al. (2021) ESD release, are stored under <code>data/external/</code> and SHA-256-locked by Step 02c</li>
+ <li><strong>SPARC database:</strong> For TEP-UCD cross-paper validation</li>
+ </ul>
 
-    <h3>Reproduction Instructions</h3>
-    
-    <h4>Quick Start (Manuscript Build)</h4>
-    <pre><code># 1. Clone repository
+ <h3>Reproduction Instructions</h3>
+ 
+ <h4>Quick Start (Manuscript Build)</h4>
+ <pre><code># 1. Clone repository
 git clone https://github.com/matthewsmawfield/TEP-GL.git
 cd TEP-GL
 
@@ -102,24 +102,24 @@ npm run build
 
 # 3. Output in site/dist/</code></pre>
 
-    <h4>System Requirements</h4>
-    <ul>
-        <li><strong>Node.js</strong> 16+ (for site building)</li>
-        <li><strong>Storage:</strong> &lt; 50 MB</li>
-    </ul>
+ <h4>System Requirements</h4>
+ <ul>
+ <li><strong>Node.js</strong> 16+ (for site building)</li>
+ <li><strong>Storage:</strong> &lt; 50 MB</li>
+ </ul>
 
-    <h3>Theoretical Framework Documentation</h3>
-    <p>
-        The TEP-GL framework derives from three foundational postulates:
-    </p>
-    <ol>
-        <li><strong>Two-Metric Postulate:</strong> Gravitational dynamics and universal causal matter coupling are distinguished by \(g_{\mu\nu}\) and \(\tilde{g}_{\mu\nu}\).</li>
-        <li><strong>Temporal Transport:</strong> Conformal structure produces open-path clock/frequency transport, while residual closed-loop synchronization non-integrability requires a disformal or otherwise non-exact sector.</li>
-        <li><strong>Chronometric Reconstruction:</strong> Temporal-field transport and scalar-induced geometry can project into conventionally inferred spatial mass.</li>
-    </ol>
+ <h3>Theoretical Framework Documentation</h3>
+ <p>
+ The TEP-GL framework derives from three foundational postulates:
+ </p>
+ <ol>
+ <li><strong>Two-Metric Postulate:</strong> Gravitational dynamics and universal causal matter coupling are distinguished by \(g_{\mu\nu}\) and \(\tilde{g}_{\mu\nu}\).</li>
+ <li><strong>Temporal Transport:</strong> Conformal structure produces open-path clock/frequency transport, while residual closed-loop synchronization non-integrability requires a disformal or otherwise non-exact sector.</li>
+ <li><strong>Chronometric Reconstruction:</strong> Temporal-field transport and scalar-induced geometry can project into conventionally inferred spatial mass.</li>
+ </ol>
 
-    <h3>Software Versions</h3>
-    <ul>
-        <li><strong>Node.js</strong> 16+</li>
-        <li><strong>Python</strong> 3.8+ (optional utilities)</li>
-    </ul>
+ <h3>Software Versions</h3>
+ <ul>
+ <li><strong>Node.js</strong> 16+</li>
+ <li><strong>Python</strong> 3.8+ (optional utilities)</li>
+ </ul>
